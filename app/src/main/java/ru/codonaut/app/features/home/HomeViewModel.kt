@@ -52,15 +52,24 @@ class HomeViewModel(
                     val base = inputs.state
                     val completedIds = inputs.progress.filter { it.completedAt != null }.map { it.lessonId }.toSet()
                     val selectedIds = base.selectedLanguages
-                    val lesson = withContext(Dispatchers.IO) {
-                        selectedIds.asSequence().mapNotNull { language ->
+                    val courseData = withContext(Dispatchers.IO) {
+                        selectedIds.mapNotNull { language ->
                             val lessons = courseRepository.getLessons(language.id)
-                            val next = LessonAccessRules.firstAvailable(lessons, completedIds)
-                            next?.let { language to it }
-                        }.firstOrNull()
+                            if (lessons.isEmpty()) null else language to lessons
+                        }
                     }
+                    val languageProgress = courseData.associate { (language, lessons) ->
+                        language to calculateLanguageLessonProgress(
+                            courseLessonIds = lessons.map { it.id },
+                            completedLessonIds = completedIds
+                        )
+                    }
+                    val lesson = courseData.asSequence().mapNotNull { (language, lessons) ->
+                        LessonAccessRules.firstAvailable(lessons, completedIds)?.let { language to it }
+                    }.firstOrNull()
                     val level = LearningProgressRules.level(base.totalXp)
                     base.copy(
+                        languageProgress = languageProgress,
                         currentLesson = lesson?.let { (language, content) ->
                             CurrentLessonUiModel(language, content.order, content.title, content.id)
                         },

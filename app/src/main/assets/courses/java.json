@@ -1,0 +1,957 @@
+{
+  "schemaVersion": 1,
+  "languageId": "java",
+  "title": "Java",
+  "lessons": [
+    {
+      "id": "java.lesson_01",
+      "order": 1,
+      "title": "Первые команды",
+      "objective": "Понимать роль класса Main и метода main, выводить текст через System.out.println().",
+      "theoryBlocks": [
+        {
+          "id": "java.lesson_01.theory_01",
+          "order": 1,
+          "title": "Точка входа",
+          "text": "Учебная программа Java размещает команды в классе. Запуск начинается с метода main.",
+          "codeExample": "public class Main {\n    public static void main(String[] args) {\n        System.out.println(\"Старт\");\n    }\n}",
+          "expectedOutput": "Старт",
+          "rememberNote": "Для начала достаточно знать, где расположить команду.",
+          "exampleExplanation": "Фигурные скобки задают границы класса и метода."
+        },
+        {
+          "id": "java.lesson_01.theory_02",
+          "order": 2,
+          "title": "Вывод строки",
+          "text": "System.out.println() печатает значение и переходит на новую строку.",
+          "codeExample": "System.out.println(\"Привет, космонавт!\");",
+          "expectedOutput": "Привет, космонавт!",
+          "rememberNote": "Текст берётся в кавычки, команда заканчивается точкой с запятой.",
+          "exampleExplanation": "В Java учитывается регистр букв в имени метода."
+        },
+        {
+          "id": "java.lesson_01.theory_03",
+          "order": 3,
+          "title": "Порядок команд",
+          "text": "Инструкции внутри main выполняются сверху вниз. Каждый println создаёт отдельную строку.",
+          "codeExample": "System.out.println(\"Курс задан\");\nSystem.out.println(\"Пуск\");",
+          "expectedOutput": "Курс задан\nПуск",
+          "rememberNote": "Порядок строк программы определяет порядок сообщений.",
+          "exampleExplanation": "println переводит вывод на новую строку."
+        }
+      ],
+      "tasks": [
+        {
+          "id": "java.lesson_01.task_01",
+          "order": 1,
+          "type": "SINGLE_CHOICE",
+          "role": "REQUIRED",
+          "question": "Как вывести строку внутри main?",
+          "options": [
+            {
+              "id": "a",
+              "text": "System.out.println(\"Орбита\");"
+            },
+            {
+              "id": "b",
+              "text": "console.log(\"Орбита\");"
+            },
+            {
+              "id": "c",
+              "text": "System.out.println(Орбита);"
+            }
+          ],
+          "correctOptionId": "a",
+          "correctExplanation": "System.out.println() — метод Java для вывода текста; он находится внутри main.",
+          "incorrectExplanation": "console.log() относится к JavaScript, а текст без кавычек не является строковым значением."
+        },
+        {
+          "id": "java.lesson_01.task_02",
+          "order": 2,
+          "type": "OUTPUT_PREDICTION",
+          "role": "REQUIRED",
+          "question": "Что появится в консоли?",
+          "codeSnippet": "System.out.println(\"Связь\");\nSystem.out.println(\"Есть\");",
+          "options": [
+            {
+              "id": "a",
+              "text": "Есть\nСвязь"
+            },
+            {
+              "id": "b",
+              "text": "Связь\nЕсть"
+            },
+            {
+              "id": "c",
+              "text": "Связь Есть"
+            }
+          ],
+          "correctOptionId": "b",
+          "correctExplanation": "Сначала выполняется println со словом «Связь», затем — println со словом «Есть».",
+          "incorrectExplanation": "println сохраняет порядок вызовов и переносит следующий вывод на новую строку."
+        },
+        {
+          "id": "java.lesson_01.task_03",
+          "order": 3,
+          "type": "CODE_COMPLETION",
+          "role": "REQUIRED",
+          "question": "Вставь имя метода после System.out., чтобы вывести строку с переводом строки.",
+          "codeTemplate": "System.out.____(\"Готов\");",
+          "acceptedAnswers": [
+            "println"
+          ],
+          "comparisonMode": "TRIM_OUTER_WHITESPACE",
+          "correctExplanation": "println печатает переданное значение и завершает строку.",
+          "incorrectExplanation": "Не меняй регистр в имени метода: в Java он важен."
+        },
+        {
+          "id": "java.lesson_01.task_04",
+          "order": 4,
+          "type": "ORDER_STEPS",
+          "role": "REQUIRED",
+          "question": "Расположи строки метода: начало main, вывод, закрывающая скобка.",
+          "steps": [
+            {
+              "id": "s1",
+              "text": "}"
+            },
+            {
+              "id": "s2",
+              "text": "System.out.println(\"На борту\");"
+            },
+            {
+              "id": "s3",
+              "text": "public static void main(String[] args) {"
+            }
+          ],
+          "correctOrder": [
+            "s3",
+            "s2",
+            "s1"
+          ],
+          "correctExplanation": "Метод main открывается до команды вывода и закрывается после неё.",
+          "incorrectExplanation": "Команда должна находиться внутри фигурных скобок метода."
+        },
+        {
+          "id": "java.lesson_01.task_05",
+          "order": 5,
+          "type": "SINGLE_CHOICE",
+          "role": "REINFORCEMENT",
+          "question": "Где размещают исполняемые команды учебной Java-программы?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Внутри main класса"
+            },
+            {
+              "id": "b",
+              "text": "После закрытия класса"
+            },
+            {
+              "id": "c",
+              "text": "Внутри кавычек строки"
+            }
+          ],
+          "correctOptionId": "a",
+          "correctExplanation": "Команды учебного примера запускаются из метода main внутри класса.",
+          "incorrectExplanation": "После класса команды уже не принадлежат выполняемому методу."
+        }
+      ]
+    },
+    {
+      "id": "java.lesson_02",
+      "order": 2,
+      "title": "Переменные и типы данных",
+      "objective": "Объявлять переменные Java с типами int, double, boolean и String.",
+      "theoryBlocks": [
+        {
+          "id": "java.lesson_02.theory_01",
+          "order": 1,
+          "title": "Указываем тип",
+          "text": "Java требует указать тип перед именем переменной. int хранит целые числа.",
+          "codeExample": "int fuel = 100;\nSystem.out.println(fuel);",
+          "expectedOutput": "100",
+          "rememberNote": "Объявление содержит тип, имя и значение.",
+          "exampleExplanation": "Переменная fuel имеет тип int."
+        },
+        {
+          "id": "java.lesson_02.theory_02",
+          "order": 2,
+          "title": "Текст и дроби",
+          "text": "String хранит текст, double — число с дробной частью. Имя String начинается с заглавной буквы.",
+          "codeExample": "String ship = \"Астра\";\ndouble speed = 2.5;\nSystem.out.println(ship);",
+          "expectedOutput": "Астра",
+          "rememberNote": "Строка записывается в кавычках.",
+          "exampleExplanation": "Разные данные требуют подходящего типа."
+        },
+        {
+          "id": "java.lesson_02.theory_03",
+          "order": 3,
+          "title": "Логический тип",
+          "text": "boolean хранит true или false. Переменной того же типа можно присвоить новое значение.",
+          "codeExample": "int fuel = 100;\nfuel = 80;\nboolean ready = true;\nSystem.out.println(fuel);",
+          "expectedOutput": "80",
+          "rememberNote": "Новое присваивание заменяет старое значение fuel.",
+          "exampleExplanation": "Значение должно подходить объявленному типу."
+        }
+      ],
+      "tasks": [
+        {
+          "id": "java.lesson_02.task_01",
+          "order": 1,
+          "type": "SINGLE_CHOICE",
+          "role": "REQUIRED",
+          "question": "Как объявить целое число топлива?",
+          "options": [
+            {
+              "id": "a",
+              "text": "fuel = 100;"
+            },
+            {
+              "id": "b",
+              "text": "int fuel = 100;"
+            },
+            {
+              "id": "c",
+              "text": "let fuel = 100;"
+            }
+          ],
+          "correctOptionId": "b",
+          "correctExplanation": "Для целого значения указывается тип int до имени fuel.",
+          "incorrectExplanation": "Локальному объявлению Java нужен тип; let не используется для переменных Java."
+        },
+        {
+          "id": "java.lesson_02.task_02",
+          "order": 2,
+          "type": "OUTPUT_PREDICTION",
+          "role": "REQUIRED",
+          "question": "Что напечатает этот фрагмент?",
+          "codeSnippet": "String ship = \"Астра\";\nint crew = 3;\nSystem.out.println(ship);\nSystem.out.println(crew);",
+          "options": [
+            {
+              "id": "a",
+              "text": "3\nАстра"
+            },
+            {
+              "id": "b",
+              "text": "Астра\n3"
+            },
+            {
+              "id": "c",
+              "text": "Астра 3"
+            }
+          ],
+          "correctOptionId": "b",
+          "correctExplanation": "Первый println получает String ship, второй — целое значение crew.",
+          "incorrectExplanation": "Сохрани порядок вызовов и помни, что println выводит каждое значение отдельно."
+        },
+        {
+          "id": "java.lesson_02.task_03",
+          "order": 3,
+          "type": "CODE_COMPLETION",
+          "role": "REQUIRED",
+          "question": "Объяви логическую переменную ready со значением true.",
+          "codeTemplate": "____",
+          "acceptedAnswers": [
+            "boolean ready = true;"
+          ],
+          "comparisonMode": "TRIM_OUTER_WHITESPACE",
+          "correctExplanation": "boolean хранит логическое true или false.",
+          "incorrectExplanation": "Запиши тип boolean, имя ready, знак = и точку с запятой."
+        },
+        {
+          "id": "java.lesson_02.task_04",
+          "order": 4,
+          "type": "ORDER_STEPS",
+          "role": "REQUIRED",
+          "question": "Объяви целое число, обнови его, затем выведи значение.",
+          "steps": [
+            {
+              "id": "s1",
+              "text": "System.out.println(fuel);"
+            },
+            {
+              "id": "s2",
+              "text": "fuel = 40;"
+            },
+            {
+              "id": "s3",
+              "text": "int fuel = 90;"
+            }
+          ],
+          "correctOrder": [
+            "s3",
+            "s2",
+            "s1"
+          ],
+          "correctExplanation": "Переменная fuel объявляется с типом, затем меняется и выводится.",
+          "incorrectExplanation": "До изменения и вывода локальная переменная должна быть объявлена."
+        },
+        {
+          "id": "java.lesson_02.task_05",
+          "order": 5,
+          "type": "SINGLE_CHOICE",
+          "role": "REINFORCEMENT",
+          "question": "Какой тип подходит для имени корабля?",
+          "options": [
+            {
+              "id": "a",
+              "text": "int"
+            },
+            {
+              "id": "b",
+              "text": "String"
+            },
+            {
+              "id": "c",
+              "text": "boolean"
+            }
+          ],
+          "correctOptionId": "b",
+          "correctExplanation": "String предназначен для текста, например имени корабля.",
+          "incorrectExplanation": "int хранит целые числа, boolean — логические значения."
+        }
+      ]
+    },
+    {
+      "id": "java.lesson_03",
+      "order": 3,
+      "title": "Выражения и операции",
+      "objective": "Выполнять арифметику и числовые сравнения, учитывая целочисленное деление.",
+      "theoryBlocks": [
+        {
+          "id": "java.lesson_03.theory_01",
+          "order": 1,
+          "title": "Считаем выражение",
+          "text": "Операторы +, -, * и / выполняют арифметику.",
+          "codeExample": "int remaining = 12 / 3;\nSystem.out.println(remaining);",
+          "expectedOutput": "4",
+          "rememberNote": "Выражение вычисляется перед присваиванием.",
+          "exampleExplanation": "12 делится на 3 без остатка."
+        },
+        {
+          "id": "java.lesson_03.theory_02",
+          "order": 2,
+          "title": "Деление int",
+          "text": "Когда оба числа имеют тип int, дробная часть деления отбрасывается.",
+          "codeExample": "int result = 7 / 2;\nSystem.out.println(result);",
+          "expectedOutput": "3",
+          "rememberNote": "Целочисленный результат 7 / 2 равен 3.",
+          "exampleExplanation": "Тип операндов влияет на результат деления."
+        },
+        {
+          "id": "java.lesson_03.theory_03",
+          "order": 3,
+          "title": "Сравниваем числа",
+          "text": "Для примитивных чисел == проверяет равенство, а = выполняет присваивание.",
+          "codeExample": "int fuel = 5;\nSystem.out.println(fuel == 5);",
+          "expectedOutput": "true",
+          "rememberNote": "Значение fuel равно пяти.",
+          "exampleExplanation": "В этом примере сравниваются числа типа int."
+        }
+      ],
+      "tasks": [
+        {
+          "id": "java.lesson_03.task_01",
+          "order": 1,
+          "type": "SINGLE_CHOICE",
+          "role": "REQUIRED",
+          "question": "Что проверяет fuel == 10, если fuel имеет тип int?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Присваивает 10"
+            },
+            {
+              "id": "b",
+              "text": "Проверяет равенство чисел"
+            },
+            {
+              "id": "c",
+              "text": "Сравнивает текст"
+            }
+          ],
+          "correctOptionId": "b",
+          "correctExplanation": "Для примитивного int оператор == проверяет равенство, а = присваивает.",
+          "incorrectExplanation": "Один знак выполняет присваивание, а int не хранит текст."
+        },
+        {
+          "id": "java.lesson_03.task_02",
+          "order": 2,
+          "type": "OUTPUT_PREDICTION",
+          "role": "REQUIRED",
+          "question": "Что выведет программа?",
+          "codeSnippet": "int fuel = 17;\nint used = 5;\nSystem.out.println(fuel - used);",
+          "options": [
+            {
+              "id": "a",
+              "text": "12"
+            },
+            {
+              "id": "b",
+              "text": "12.0"
+            },
+            {
+              "id": "c",
+              "text": "22"
+            }
+          ],
+          "correctOptionId": "a",
+          "correctExplanation": "17 - 5 равно 12.",
+          "incorrectExplanation": "В выражении выполняется вычитание, а не сложение или деление."
+        },
+        {
+          "id": "java.lesson_03.task_03",
+          "order": 3,
+          "type": "CODE_COMPLETION",
+          "role": "REQUIRED",
+          "question": "Вставь оператор для проверки равенства чисел count и 3.",
+          "codeTemplate": "if (count ____ 3) { System.out.println(\"Три\"); }",
+          "acceptedAnswers": [
+            "=="
+          ],
+          "comparisonMode": "TRIM_OUTER_WHITESPACE",
+          "correctExplanation": "Для сравнения числовых значений Java использует два знака ==.",
+          "incorrectExplanation": "Один знак = изменил бы значение вместо проверки."
+        },
+        {
+          "id": "java.lesson_03.task_04",
+          "order": 4,
+          "type": "ORDER_STEPS",
+          "role": "REQUIRED",
+          "question": "Задай целые значения, вычисли остаток, затем выведи его.",
+          "steps": [
+            {
+              "id": "s1",
+              "text": "System.out.println(remaining);"
+            },
+            {
+              "id": "s2",
+              "text": "int remaining = fuel - used;"
+            },
+            {
+              "id": "s3",
+              "text": "int fuel = 20; int used = 6;"
+            }
+          ],
+          "correctOrder": [
+            "s3",
+            "s2",
+            "s1"
+          ],
+          "correctExplanation": "Сначала задаются fuel и used, затем вычисляется remaining и выводится.",
+          "incorrectExplanation": "Не обращайся к remaining до объявления результата."
+        },
+        {
+          "id": "java.lesson_03.task_05",
+          "order": 5,
+          "type": "SINGLE_CHOICE",
+          "role": "REINFORCEMENT",
+          "question": "Чему равно 9 / 2, если оба значения имеют тип int?",
+          "options": [
+            {
+              "id": "a",
+              "text": "4"
+            },
+            {
+              "id": "b",
+              "text": "4.5"
+            },
+            {
+              "id": "c",
+              "text": "5"
+            }
+          ],
+          "correctOptionId": "a",
+          "correctExplanation": "При делении двух int остаток отбрасывается: 9 / 2 даёт 4.",
+          "incorrectExplanation": "Целочисленное деление не сохраняет дробную часть .5."
+        }
+      ]
+    },
+    {
+      "id": "java.lesson_04",
+      "order": 4,
+      "title": "Условия и ветвления",
+      "objective": "Проверять логические условия в if и выбирать нужную ветку.",
+      "theoryBlocks": [
+        {
+          "id": "java.lesson_04.theory_01",
+          "order": 1,
+          "title": "Условие if",
+          "text": "После if условие пишется в круглых скобках, а команды блока — в фигурных.",
+          "codeExample": "int fuel = 80;\nif (fuel >= 50) {\n    System.out.println(\"Можно лететь\");\n}",
+          "expectedOutput": "Можно лететь",
+          "rememberNote": "Условие if должно иметь значение boolean.",
+          "exampleExplanation": "80 больше или равно 50."
+        },
+        {
+          "id": "java.lesson_04.theory_02",
+          "order": 2,
+          "title": "Ветка else",
+          "text": "Если условие ложно, выполняется блок else.",
+          "codeExample": "int fuel = 20;\nif (fuel >= 50) {\n    System.out.println(\"Старт\");\n} else {\n    System.out.println(\"Заправка\");\n}",
+          "expectedOutput": "Заправка",
+          "rememberNote": "Выполняется только подходящая ветка.",
+          "exampleExplanation": "20 меньше 50, поэтому выводит else."
+        },
+        {
+          "id": "java.lesson_04.theory_03",
+          "order": 3,
+          "title": "Граничное значение",
+          "text": "Оператор <= включает порог и значения меньше него.",
+          "codeExample": "int oxygen = 30;\nif (oxygen <= 30) {\n    System.out.println(\"Проверить запас\");\n} else {\n    System.out.println(\"Всё в норме\");\n}",
+          "expectedOutput": "Проверить запас",
+          "rememberNote": "Значение 30 подходит условию <= 30.",
+          "exampleExplanation": "Равенство включено в условие."
+        }
+      ],
+      "tasks": [
+        {
+          "id": "java.lesson_04.task_01",
+          "order": 1,
+          "type": "SINGLE_CHOICE",
+          "role": "REQUIRED",
+          "question": "Какое выражение можно использовать в условии if Java?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Логическое выражение boolean"
+            },
+            {
+              "id": "b",
+              "text": "Текст в кавычках"
+            },
+            {
+              "id": "c",
+              "text": "Точку с запятой"
+            }
+          ],
+          "correctOptionId": "a",
+          "correctExplanation": "Условие if в Java должно иметь логический тип boolean.",
+          "incorrectExplanation": "Строка не является логическим условием."
+        },
+        {
+          "id": "java.lesson_04.task_02",
+          "order": 2,
+          "type": "OUTPUT_PREDICTION",
+          "role": "REQUIRED",
+          "question": "Что выведет фрагмент?",
+          "codeSnippet": "int cargo = 2;\n\nif (cargo > 3) {\n    System.out.println(\"Полный\");\n} else {\n    System.out.println(\"Есть место\");\n}",
+          "options": [
+            {
+              "id": "a",
+              "text": "Полный"
+            },
+            {
+              "id": "b",
+              "text": "Есть место"
+            },
+            {
+              "id": "c",
+              "text": "Обе строки"
+            }
+          ],
+          "correctOptionId": "b",
+          "correctExplanation": "cargo равно 2; сравнение 2 > 3 ложно, поэтому выводится ветка else.",
+          "incorrectExplanation": "Условия if и else взаимоисключающие; при ложном сравнении выбери else."
+        },
+        {
+          "id": "java.lesson_04.task_03",
+          "order": 3,
+          "type": "CODE_COMPLETION",
+          "role": "REQUIRED",
+          "question": "Заполни оператор, чтобы условие срабатывало при fuel = 50 и выше.",
+          "codeTemplate": "if (fuel ____ 50) { System.out.println(\"Готов\"); }",
+          "acceptedAnswers": [
+            ">="
+          ],
+          "comparisonMode": "TRIM_OUTER_WHITESPACE",
+          "correctExplanation": ">= включает порог 50.",
+          "incorrectExplanation": "Оператор > не срабатывает при значении ровно 50."
+        },
+        {
+          "id": "java.lesson_04.task_04",
+          "order": 4,
+          "type": "ORDER_STEPS",
+          "role": "REQUIRED",
+          "question": "Сначала объяви кислород, затем проверь условие и помести команду в блок.",
+          "steps": [
+            {
+              "id": "s1",
+              "text": "if (oxygen < 20) {"
+            },
+            {
+              "id": "s2",
+              "text": "int oxygen = 15;"
+            },
+            {
+              "id": "s3",
+              "text": "    System.out.println(\"Мало кислорода\");"
+            },
+            {
+              "id": "s4",
+              "text": "}"
+            }
+          ],
+          "correctOrder": [
+            "s2",
+            "s1",
+            "s3",
+            "s4"
+          ],
+          "correctExplanation": "Сначала объявляется oxygen, затем if проверяет его, и команда находится внутри блока.",
+          "incorrectExplanation": "Переменная должна быть объявлена до условия, а вывод — между фигурными скобками."
+        },
+        {
+          "id": "java.lesson_04.task_05",
+          "order": 5,
+          "type": "SINGLE_CHOICE",
+          "role": "REINFORCEMENT",
+          "question": "Если fuel равен 40, условие fuel >= 40…",
+          "options": [
+            {
+              "id": "a",
+              "text": "истинно"
+            },
+            {
+              "id": "b",
+              "text": "ложно"
+            },
+            {
+              "id": "c",
+              "text": "не имеет значения"
+            }
+          ],
+          "correctOptionId": "a",
+          "correctExplanation": "40 >= 40 истинно, потому что >= включает равенство.",
+          "incorrectExplanation": "На границе 40 условие остаётся истинным."
+        }
+      ]
+    },
+    {
+      "id": "java.lesson_05",
+      "order": 5,
+      "title": "Циклы",
+      "objective": "Повторять инструкции циклом for и понимать счётчик, условие и шаг.",
+      "theoryBlocks": [
+        {
+          "id": "java.lesson_05.theory_01",
+          "order": 1,
+          "title": "Повторяем блок",
+          "text": "Цикл for выполняет блок несколько раз. Счётчик показывает номер прохода.",
+          "codeExample": "for (int i = 1; i <= 3; i++) {\n    System.out.println(\"Сигнал\");\n}",
+          "expectedOutput": "Сигнал\nСигнал\nСигнал",
+          "rememberNote": "Команда повторяется для каждого значения i.",
+          "exampleExplanation": "Счётчик проходит от 1 до 3."
+        },
+        {
+          "id": "java.lesson_05.theory_02",
+          "order": 2,
+          "title": "Части заголовка",
+          "text": "В заголовке for указаны начало, условие продолжения и обновление счётчика.",
+          "codeExample": "for (int i = 1; i <= 3; i++) {\n    System.out.println(i);\n}",
+          "expectedOutput": "1\n2\n3",
+          "rememberNote": "Точки с запятой разделяют три части заголовка.",
+          "exampleExplanation": "После вывода 3 счётчик станет 4, и цикл завершится."
+        },
+        {
+          "id": "java.lesson_05.theory_03",
+          "order": 3,
+          "title": "Строгая граница",
+          "text": "Условие i < 4 допускает 1, 2 и 3, но исключает 4.",
+          "codeExample": "for (int i = 1; i < 4; i++) {\n    System.out.println(i);\n}",
+          "expectedOutput": "1\n2\n3",
+          "rememberNote": "Условие проверяется перед каждым проходом.",
+          "exampleExplanation": "При i = 4 условие становится ложным."
+        }
+      ],
+      "tasks": [
+        {
+          "id": "java.lesson_05.task_01",
+          "order": 1,
+          "type": "SINGLE_CHOICE",
+          "role": "REQUIRED",
+          "question": "Что делает i++ в цикле?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Увеличивает i на единицу"
+            },
+            {
+              "id": "b",
+              "text": "Объявляет строку"
+            },
+            {
+              "id": "c",
+              "text": "Завершает приложение"
+            }
+          ],
+          "correctOptionId": "a",
+          "correctExplanation": "i++ увеличивает значение счётчика на единицу после прохода.",
+          "incorrectExplanation": "Объявление счётчика и условие цикла заданы отдельно."
+        },
+        {
+          "id": "java.lesson_05.task_02",
+          "order": 2,
+          "type": "OUTPUT_PREDICTION",
+          "role": "REQUIRED",
+          "question": "Какие числа выведет цикл?",
+          "codeSnippet": "for (int i = 2; i <= 4; i++) {\n    System.out.println(i);\n}",
+          "options": [
+            {
+              "id": "a",
+              "text": "2, 3, 4"
+            },
+            {
+              "id": "b",
+              "text": "2, 3"
+            },
+            {
+              "id": "c",
+              "text": "1, 2, 3, 4"
+            }
+          ],
+          "correctOptionId": "a",
+          "correctExplanation": "Счётчик принимает 2, 3 и 4; условие <= включает четвёрку.",
+          "incorrectExplanation": "Начало равно 2, а граница цикла включительная."
+        },
+        {
+          "id": "java.lesson_05.task_03",
+          "order": 3,
+          "type": "CODE_COMPLETION",
+          "role": "REQUIRED",
+          "question": "Заполни условие, чтобы счётчик дошёл до 3 включительно.",
+          "codeTemplate": "for (int i = 1; i ____ 3; i++) { System.out.println(i); }",
+          "acceptedAnswers": [
+            "<="
+          ],
+          "comparisonMode": "TRIM_OUTER_WHITESPACE",
+          "correctExplanation": "<= позволяет циклу выполнить итерацию при i равном 3.",
+          "incorrectExplanation": "С оператором < значение 3 не было бы выведено."
+        },
+        {
+          "id": "java.lesson_05.task_04",
+          "order": 4,
+          "type": "ORDER_STEPS",
+          "role": "REQUIRED",
+          "question": "Расположи этапы заголовка: начало, условие, шаг.",
+          "steps": [
+            {
+              "id": "s1",
+              "text": "i++"
+            },
+            {
+              "id": "s2",
+              "text": "int i = 1;"
+            },
+            {
+              "id": "s3",
+              "text": "i < 3;"
+            }
+          ],
+          "correctOrder": [
+            "s2",
+            "s3",
+            "s1"
+          ],
+          "correctExplanation": "Части заголовка for идут как начало, условие, обновление.",
+          "incorrectExplanation": "Сначала задаётся int i, затем условие, после итерации выполняется i++."
+        },
+        {
+          "id": "java.lesson_05.task_05",
+          "order": 5,
+          "type": "SINGLE_CHOICE",
+          "role": "REINFORCEMENT",
+          "question": "Сколько проходов будет от i = 1 до i <= 4?",
+          "options": [
+            {
+              "id": "a",
+              "text": "3"
+            },
+            {
+              "id": "b",
+              "text": "4"
+            },
+            {
+              "id": "c",
+              "text": "5"
+            }
+          ],
+          "correctOptionId": "b",
+          "correctExplanation": "Получаются четыре прохода для значений 1, 2, 3 и 4.",
+          "incorrectExplanation": "Посчитай каждое значение от начального до включённой границы."
+        }
+      ]
+    },
+    {
+      "id": "java.lesson_06",
+      "order": 6,
+      "title": "Алгоритмические задачи",
+      "objective": "Собирать небольшой алгоритм из типизированных переменных, вычислений, условий и циклов.",
+      "theoryBlocks": [
+        {
+          "id": "java.lesson_06.theory_01",
+          "order": 1,
+          "title": "Данные и расчёт",
+          "text": "Сначала объяви исходные значения, затем вычисли результат и выведи его.",
+          "codeExample": "int fuel = 70;\nint used = 20;\nint left = fuel - used;\nSystem.out.println(left);",
+          "expectedOutput": "50",
+          "rememberNote": "Остаток — запас минус расход.",
+          "exampleExplanation": "Тип int указан для каждого целого числа."
+        },
+        {
+          "id": "java.lesson_06.theory_02",
+          "order": 2,
+          "title": "Решение по порогу",
+          "text": "После расчёта можно сравнить остаток с порогом и вывести нужное сообщение.",
+          "codeExample": "int left = 45;\nif (left >= 30) {\n    System.out.println(\"Продолжаем путь\");\n} else {\n    System.out.println(\"Возвращаемся\");\n}",
+          "expectedOutput": "Продолжаем путь",
+          "rememberNote": "45 >= 30, поэтому выбирается первая ветка.",
+          "exampleExplanation": "Проверка использует вычисленное значение."
+        },
+        {
+          "id": "java.lesson_06.theory_03",
+          "order": 3,
+          "title": "Повтори действия циклом",
+          "text": "Когда команда нужна несколько раз, используй for со счётчиком.",
+          "codeExample": "for (int i = 1; i <= 3; i++) {\n    System.out.println(i);\n}",
+          "expectedOutput": "1\n2\n3",
+          "rememberNote": "Блок выполняется для каждого значения счётчика.",
+          "exampleExplanation": "Переменная i объявляется как int."
+        }
+      ],
+      "tasks": [
+        {
+          "id": "java.lesson_06.task_01",
+          "order": 1,
+          "type": "SINGLE_CHOICE",
+          "role": "REQUIRED",
+          "question": "Как определить, хватит ли топлива после расхода?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Объявить int fuel и used, вычислить left, сравнить left с порогом"
+            },
+            {
+              "id": "b",
+              "text": "Вывести left до объявления fuel"
+            },
+            {
+              "id": "c",
+              "text": "Сравнить текст топлива оператором =="
+            }
+          ],
+          "correctOptionId": "a",
+          "correctExplanation": "Алгоритм сначала объявляет числовые исходные данные, вычисляет left и проверяет порог.",
+          "incorrectExplanation": "Значение нельзя использовать до объявления; топливо здесь хранится как число int."
+        },
+        {
+          "id": "java.lesson_06.task_02",
+          "order": 2,
+          "type": "OUTPUT_PREDICTION",
+          "role": "REQUIRED",
+          "question": "Что напечатает код?",
+          "codeSnippet": "int fuel = 55;\nint used = 10;\nint left = fuel - used;\n\nif (left >= 40) {\n    System.out.println(\"Маршрут открыт\");\n} else {\n    System.out.println(\"Пауза\");\n}",
+          "options": [
+            {
+              "id": "a",
+              "text": "Маршрут открыт"
+            },
+            {
+              "id": "b",
+              "text": "Пауза"
+            },
+            {
+              "id": "c",
+              "text": "45"
+            }
+          ],
+          "correctOptionId": "a",
+          "correctExplanation": "55 - 10 = 45; 45 >= 40, поэтому печатается сообщение первой ветки.",
+          "incorrectExplanation": "Сначала вычисли остаток, а затем выбери текст по результату сравнения."
+        },
+        {
+          "id": "java.lesson_06.task_03",
+          "order": 3,
+          "type": "CODE_COMPLETION",
+          "role": "REQUIRED",
+          "question": "Вставь оператор сравнения, чтобы условие выполнялось при left = 25 и любом большем значении.",
+          "codeTemplate": "if (left ____ 25) { System.out.println(\"Продолжаем\"); }",
+          "acceptedAnswers": [
+            ">="
+          ],
+          "comparisonMode": "TRIM_OUTER_WHITESPACE",
+          "correctExplanation": ">= включает остаток, равный 25.",
+          "incorrectExplanation": "Строгий > исключил бы граничное значение 25."
+        },
+        {
+          "id": "java.lesson_06.task_04",
+          "order": 4,
+          "type": "ORDER_STEPS",
+          "role": "REQUIRED",
+          "question": "Задай данные, рассчитай остаток, проверь его и оформи ветку else.",
+          "steps": [
+            {
+              "id": "s1",
+              "text": "} else {"
+            },
+            {
+              "id": "s2",
+              "text": "int fuel = 50; int used = 15;"
+            },
+            {
+              "id": "s3",
+              "text": "int left = fuel - used;"
+            },
+            {
+              "id": "s4",
+              "text": "if (left >= 25) { System.out.println(\"Продолжаем\"); }"
+            },
+            {
+              "id": "s5",
+              "text": "    System.out.println(\"Нужно вернуться\");"
+            },
+            {
+              "id": "s6",
+              "text": "}"
+            }
+          ],
+          "correctOrder": [
+            "s2",
+            "s3",
+            "s4",
+            "s1",
+            "s5",
+            "s6"
+          ],
+          "correctExplanation": "Сначала объявляются числа, затем расчёт и блок if/else используют результат.",
+          "incorrectExplanation": "Расположи объявления до формулы, а тело else — между его скобками."
+        },
+        {
+          "id": "java.lesson_06.task_05",
+          "order": 5,
+          "type": "SINGLE_CHOICE",
+          "role": "REINFORCEMENT",
+          "question": "Для четырёх одинаковых проверок подходит…",
+          "options": [
+            {
+              "id": "a",
+              "text": "цикл for"
+            },
+            {
+              "id": "b",
+              "text": "переменная String"
+            },
+            {
+              "id": "c",
+              "text": "оператор присваивания ="
+            }
+          ],
+          "correctOptionId": "a",
+          "correctExplanation": "Цикл for подходит для четырёх одинаковых проходов.",
+          "incorrectExplanation": "String хранит текст, а присваивание = само по себе не повторяет команду."
+        }
+      ]
+    }
+  ]
+}

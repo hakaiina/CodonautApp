@@ -10,6 +10,15 @@ import ru.codonaut.app.data.local.entity.TaskAttemptEntity
 @Dao
 interface TaskAttemptDao {
 
+    @Query(
+        """
+        SELECT * FROM task_attempts
+        WHERE profile_id = :profileId
+        ORDER BY answered_at
+        """
+    )
+    fun observeForProfile(profileId: String): Flow<List<TaskAttemptEntity>>
+
     @Insert(onConflict = OnConflictStrategy.ABORT)
     suspend fun insert(
         attempt: TaskAttemptEntity

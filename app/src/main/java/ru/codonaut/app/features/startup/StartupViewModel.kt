@@ -60,20 +60,7 @@ class StartupViewModel(
     private fun loadDestination() {
         viewModelScope.launch {
             try {
-                val profile = coordinator.restoreSession()
-
-                _uiState.value = when {
-                    profile == null && appStartupRepository.isOnboardingCompleted() ->
-                        StartupUiState.Login
-
-                    profile == null -> StartupUiState.Onboarding
-
-                    selectedLanguageRepository
-                        .getSelectedLanguageIds(profile.profileId).isEmpty() ->
-                        StartupUiState.LanguageSelection
-
-                    else -> StartupUiState.Session
-                }
+                _uiState.value = resolveDestination()
             } catch (e: CancellationException) {
                 throw e
             } catch (e: Exception) {
@@ -90,12 +77,26 @@ class StartupViewModel(
         viewModelScope.launch {
             try {
                 appStartupRepository.completeOnboarding()
-                _uiState.value = StartupUiState.Login
+                _uiState.value = resolveDestination()
             } catch (e: CancellationException) {
                 throw e
             } catch (e: Exception) {
                 _uiState.value = StartupUiState.Error
             }
+        }
+    }
+
+    private suspend fun resolveDestination(): StartupUiState {
+        if (!appStartupRepository.isOnboardingCompleted()) {
+            return StartupUiState.Onboarding
+        }
+
+        val profile = coordinator.restoreSession() ?: return StartupUiState.Login
+        return if (selectedLanguageRepository
+                .getSelectedLanguageIds(profile.profileId).isEmpty()) {
+            StartupUiState.LanguageSelection
+        } else {
+            StartupUiState.Session
         }
     }
 

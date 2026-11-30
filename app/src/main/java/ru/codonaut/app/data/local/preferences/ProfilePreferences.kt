@@ -18,8 +18,14 @@ private val Context.sessionDataStore by preferencesDataStore(
     name = "codonaut_session"
 )
 
+private val Context.onboardingDataStore by preferencesDataStore(
+    name = "codonaut_onboarding"
+)
+
 class ProfilePreferences(context: Context) {
     private val dataStore = context.applicationContext.sessionDataStore
+    private val onboardingDataStore = context.applicationContext.onboardingDataStore
+    private val onboardingCompletedKey = booleanPreferencesKey("onboarding_completed")
 
     private object Keys {
         val ACTIVE_PROFILE_ID =
@@ -37,9 +43,6 @@ class ProfilePreferences(context: Context) {
         val PENDING_NICKNAME =
             stringPreferencesKey("pending_link_nickname")
 
-        // онбординг пройден
-        val ONBOARDING_COMPLETED =
-            booleanPreferencesKey("onboarding_completed")
     }
 
     val activeProfileId: Flow<String?> =
@@ -113,12 +116,12 @@ class ProfilePreferences(context: Context) {
 
     // данные функции запоминают, что пользователь прошел онбординг не показывают его вновь
     suspend fun isOnboardingCompleted(): Boolean {
-        return dataStore.data.first()[Keys.ONBOARDING_COMPLETED] ?: false
+        return onboardingDataStore.data.first()[onboardingCompletedKey] ?: false
     }
 
     suspend fun completeOnboarding() {
-        dataStore.edit { preferences ->
-            preferences[Keys.ONBOARDING_COMPLETED] = true
+        onboardingDataStore.edit { preferences ->
+            preferences[onboardingCompletedKey] = true
         }
     }
 }

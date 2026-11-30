@@ -62,6 +62,7 @@ fun LessonScreen(
     languageId: String,
     lessonId: String,
     onBack: () -> Unit,
+    onCompleted: (String) -> Unit,
     viewModel: LessonViewModel = viewModel(
         key = "lesson-$languageId-$lessonId",
         factory = LessonViewModel.factory(languageId, lessonId)
@@ -73,6 +74,10 @@ fun LessonScreen(
     var answer by remember { mutableStateOf("") }
     var order by remember { mutableStateOf(emptyList<String>()) }
     val task = viewModel.currentTask
+
+    LaunchedEffect(run?.phase) {
+        if (run?.phase == "COMPLETE") onCompleted(languageId)
+    }
 
     LaunchedEffect(state.answeredTask, task?.id, run?.phase) {
         if (state.answeredTask == null) answer = ""
@@ -91,7 +96,7 @@ fun LessonScreen(
             val steps = if (isTheory) lesson.theoryBlocks.size
                 else lesson.tasks.count { it.role == TaskRole.REQUIRED }
             val step = if (isTheory) run.theoryIndex + 1
-                else if (run.phase == "REINFORCEMENT") 1 else run.taskOrder + 1
+                else if (run.phase == "REINFORCEMENT") 1 else (run.taskOrder + 1).coerceAtMost(steps)
             LessonTopBar(
                 title = "${if (isTheory) "Теория" else if (run.phase == "REINFORCEMENT") "Закрепление" else "Практика"} · " +
                     "${ProgrammingLanguage.fromId(languageId)?.displayName ?: languageId} · Урок ${lesson.order}",
@@ -106,12 +111,7 @@ fun LessonScreen(
                 Text("Загрузка урока…", color = CodonautColors.MochaGray)
             }
             state.error != null -> CenterMessage(state.error!!, "Вернуться", onBack)
-            lesson != null && run?.phase == "COMPLETE" && state.answerCorrect == null -> CenterMessage(
-                "Урок завершён!",
-                if (state.xpAwarded > 0) "+${state.xpAwarded} XP" else "Можно пройти урок ещё раз",
-                onBack,
-                result = true
-            )
+            lesson != null && run?.phase == "COMPLETE" -> Box(Modifier.fillMaxSize())
             lesson != null && run?.phase == "THEORY" -> {
                 val block = lesson.theoryBlocks.getOrNull(run.theoryIndex)
                 if (block != null) {
@@ -174,7 +174,6 @@ fun LessonScreen(
                                 onValueChange = { answer = it },
                                 modifier = Modifier.fillMaxWidth(),
                                 label = { Text("Недостающий фрагмент") },
-                                placeholder = { Text(task.placeholder.orEmpty()) },
                                 singleLine = true,
                                 enabled = state.answerCorrect == null,
                                 shape = RoundedCornerShape(14.dp)
@@ -211,11 +210,14 @@ fun LessonScreen(
                         correct = state.answerCorrect!!,
                         explanation = state.explanation.orEmpty(),
                         text = when {
+                            state.isSubmitting -> "Сохраняем…"
                             run.reinforcementPending -> "Пройти закрепление"
                             !state.answerCorrect!! -> "Попробовать ещё"
                             else -> "Продолжить"
                         },
-                        onClick = viewModel::continueAfterAnswer
+                        onClick = viewModel::continueAfterAnswer,
+                        error = state.completionError,
+                        enabled = !state.isSubmitting
                     )
                 }
             }
@@ -250,13 +252,16 @@ private fun LessonTopBar(title: String, step: Int, total: Int, onBack: () -> Uni
 private fun LessonCodeBlock(code: String, languageId: String) {
     Box(Modifier.fillMaxWidth().clip(RoundedCornerShape(14.dp)).background(CodonautColors.DarkCocoa)) {
         Text(code, Modifier.fillMaxWidth().horizontalScroll(rememberScrollState())
-            .padding(start = 14.dp, top = 26.dp, end = 14.dp, bottom = 14.dp),
+            .padding(start = 14.dp, top = 26.dp, end = 14.dp, bottom = 24.dp),
             style = CodonautCodeStyle.copy(fontSize = 13.sp, lineHeight = 19.sp),
             color = CodonautColors.SoftCream, softWrap = false)
         Text(ProgrammingLanguage.fromId(languageId)?.displayName ?: languageId,
             Modifier.align(Alignment.TopEnd).padding(top = 8.dp, end = 12.dp),
             fontFamily = JetBrainsMono, fontWeight = FontWeight.Medium, fontSize = 10.sp,
             color = CodonautColors.WarmStone)
+        Text("↔ прокрутите код при необходимости",
+            Modifier.align(Alignment.BottomEnd).padding(end = 10.dp, bottom = 4.dp),
+            fontFamily = JetBrainsMono, fontSize = 8.sp, color = CodonautColors.WarmStone)
     }
 }
 
@@ -363,7 +368,9 @@ private fun TaskFeedbackBottomSheet(
     correct: Boolean,
     explanation: String,
     text: String,
-    onClick: () -> Unit
+    onClick: () -> Unit,
+    error: String? = null,
+    enabled: Boolean = true
 ) {
     val accent = if (correct) CodonautColors.Success else CodonautColors.Error
     val sheetShape = RoundedCornerShape(topStart = 22.dp, topEnd = 22.dp)
@@ -388,11 +395,14 @@ private fun TaskFeedbackBottomSheet(
                         fontWeight = FontWeight.Bold, fontSize = 14.sp, color = accent)
                     Text(explanation, fontFamily = Rubik, fontSize = 14.sp, lineHeight = 19.sp,
                         color = CodonautColors.EspressoBlack)
+                    error?.let { Text(it, fontFamily = Rubik, fontSize = 12.sp, lineHeight = 17.sp,
+                        color = CodonautColors.Error) }
                 }
             }
             LessonBottomButton(
                 text = text,
                 onClick = onClick,
+                enabled = enabled,
                 containerColor = if (correct) CodonautColors.DeepTeal else CodonautColors.Error
             )
         }

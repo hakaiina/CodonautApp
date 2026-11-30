@@ -248,7 +248,15 @@ private fun CodonautNavigation() {
                     LessonScreen(
                         languageId = key.languageId,
                         lessonId = key.lessonId,
-                        onBack = ::navigateBack
+                        onBack = ::navigateBack,
+                        onCompleted = { languageId ->
+                            val parentStack = backStack.dropLast(1)
+                            backStack = if (parentStack.lastOrNull() == CourseMapRoute(languageId)) {
+                                parentStack
+                            } else {
+                                parentStack + CourseMapRoute(languageId)
+                            }
+                        }
                     )
                 }
 
