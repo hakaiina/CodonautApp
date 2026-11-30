@@ -56,6 +56,7 @@ import ru.codonaut.app.core.ui.theme.CodonautColors
 import ru.codonaut.app.core.ui.theme.CodonautTheme
 import ru.codonaut.app.domain.model.ProgrammingLanguage
 import ru.codonaut.app.features.debug.SessionDebugScreen
+import ru.codonaut.app.features.progress.ProgressScreen
 
 enum class MainSection { Learning, Progress, Profile, Settings }
 
@@ -92,9 +93,8 @@ fun MainAppScreen(
                     },
                     onOpenCourseMap = onOpenCourseMap
                 )
-                MainSection.Progress -> TemporarySectionScreen(
-                    title = stringResource(R.string.main_nav_progress),
-                    message = stringResource(R.string.home_section_coming_soon)
+                MainSection.Progress -> ProgressScreen(
+                    onOpenCourseMap = onOpenCourseMap
                 )
                 MainSection.Profile -> SessionDebugScreen(
                     onSignedOut = onSignedOut,
@@ -187,7 +187,10 @@ private fun HomeScreen(
                     horizontalArrangement = Arrangement.spacedBy(10.dp)
                 ) {
                     state.selectedLanguages.forEach { language ->
-                        LanguageProgressCard(language = language) { onOpenCourseMap(language.id) }
+                        LanguageProgressCard(
+                            language = language,
+                            progress = state.languageProgress[language] ?: LanguageLessonProgress(0, 0)
+                        ) { onOpenCourseMap(language.id) }
                     }
                 }
             }
@@ -347,7 +350,11 @@ private fun CurrentLessonCard(
 }
 
 @Composable
-private fun LanguageProgressCard(language: ProgrammingLanguage, onClick: () -> Unit) {
+private fun LanguageProgressCard(
+    language: ProgrammingLanguage,
+    progress: LanguageLessonProgress,
+    onClick: () -> Unit
+) {
     Column(
         modifier = Modifier
             .width(148.dp)
@@ -374,7 +381,7 @@ private fun LanguageProgressCard(language: ProgrammingLanguage, onClick: () -> U
             )
         }
         Text(
-            text = stringResource(R.string.home_no_lesson_progress),
+            text = "${progress.completedLessons} из ${progress.totalLessons} уроков",
             style = MaterialTheme.typography.labelSmall.copy(fontSize = 9.sp),
             color = CodonautColors.MochaGray,
             maxLines = 1,
@@ -386,7 +393,15 @@ private fun LanguageProgressCard(language: ProgrammingLanguage, onClick: () -> U
                 .height(5.dp)
                 .clip(CircleShape)
                 .background(CodonautColors.WarmMist)
-        )
+        ) {
+            Box(
+                modifier = Modifier
+                    .fillMaxWidth(progress.fraction.coerceIn(0f, 1f))
+                    .height(5.dp)
+                    .clip(CircleShape)
+                    .background(CodonautColors.DeepTeal)
+            )
+        }
     }
 }
 

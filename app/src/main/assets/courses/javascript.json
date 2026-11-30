@@ -1,0 +1,949 @@
+{
+  "schemaVersion": 1,
+  "languageId": "javascript",
+  "title": "JavaScript",
+  "lessons": [
+    {
+      "id": "javascript.lesson_01",
+      "order": 1,
+      "title": "Первые команды",
+      "objective": "Выполнять инструкции JavaScript по порядку и выводить строки в консоль.",
+      "theoryBlocks": [
+        {
+          "id": "javascript.lesson_01.theory_01",
+          "order": 1,
+          "title": "Команды идут по порядку",
+          "text": "JavaScript выполняет инструкции сверху вниз.",
+          "codeExample": "console.log(\"Проверка систем\");\nconsole.log(\"Старт!\");",
+          "expectedOutput": "Проверка систем\nСтарт!",
+          "rememberNote": "Верхняя команда выполняется первой.",
+          "exampleExplanation": "Каждый вызов выводит отдельную строку."
+        },
+        {
+          "id": "javascript.lesson_01.theory_02",
+          "order": 2,
+          "title": "Вывод в консоль",
+          "text": "Метод console.log() показывает значение. В имени важен регистр букв.",
+          "codeExample": "console.log(\"Связь установлена\");",
+          "expectedOutput": "Связь установлена",
+          "rememberNote": "Пиши console.log строчными буквами.",
+          "exampleExplanation": "Текст передаётся методу в круглых скобках."
+        },
+        {
+          "id": "javascript.lesson_01.theory_03",
+          "order": 3,
+          "title": "Строки",
+          "text": "Текст в кавычках называется строкой. Подойдут одинаковые одинарные или двойные кавычки.",
+          "codeExample": "console.log(\"Привет!\");\nconsole.log('Готов!');",
+          "expectedOutput": "Привет!\nГотов!",
+          "rememberNote": "Кавычки ограничивают строку и не печатаются.",
+          "exampleExplanation": "Каждый вызов выводит сообщение на новой строке."
+        }
+      ],
+      "tasks": [
+        {
+          "id": "javascript.lesson_01.task_01",
+          "order": 1,
+          "type": "SINGLE_CHOICE",
+          "role": "REQUIRED",
+          "question": "Какая команда выведет текст «Орбита»?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Console.log(\"Орбита\");"
+            },
+            {
+              "id": "b",
+              "text": "console.log(\"Орбита\");"
+            },
+            {
+              "id": "c",
+              "text": "console.log(Орбита);"
+            }
+          ],
+          "correctOptionId": "b",
+          "correctExplanation": "console.log() записывается с маленькой буквы, а выводимый текст заключён в кавычки.",
+          "incorrectExplanation": "JavaScript различает заглавные и строчные буквы; без кавычек слово не станет строкой."
+        },
+        {
+          "id": "javascript.lesson_01.task_02",
+          "order": 2,
+          "type": "OUTPUT_PREDICTION",
+          "role": "REQUIRED",
+          "question": "Что появится в консоли?",
+          "codeSnippet": "console.log(\"Маяк\");\nconsole.log(\"Сигнал\");",
+          "options": [
+            {
+              "id": "a",
+              "text": "Сигнал\nМаяк"
+            },
+            {
+              "id": "b",
+              "text": "Маяк\nСигнал"
+            },
+            {
+              "id": "c",
+              "text": "\"Маяк\" \"Сигнал\""
+            }
+          ],
+          "correctOptionId": "b",
+          "correctExplanation": "Сначала выполняется вызов с «Маяк», затем — с «Сигнал»; каждый console.log начинает новую строку.",
+          "incorrectExplanation": "Команды не меняются местами, а кавычки обозначают текст и не входят в вывод."
+        },
+        {
+          "id": "javascript.lesson_01.task_03",
+          "order": 3,
+          "type": "CODE_COMPLETION",
+          "role": "REQUIRED",
+          "question": "Дополни команду так, чтобы в консоль выводился текст «Комета».",
+          "codeTemplate": "console.log(____);",
+          "acceptedAnswers": [
+            "\"Комета\"",
+            "'Комета'"
+          ],
+          "comparisonMode": "TRIM_OUTER_WHITESPACE",
+          "correctExplanation": "Для вывода строки нужны кавычки; принимаются оба варианта кавычек.",
+          "incorrectExplanation": "Без кавычек JavaScript будет искать переменную с именем Комета."
+        },
+        {
+          "id": "javascript.lesson_01.task_04",
+          "order": 4,
+          "type": "ORDER_STEPS",
+          "role": "REQUIRED",
+          "question": "Расположи команды по этапам: готовность, отсчёт, пуск.",
+          "steps": [
+            {
+              "id": "s1",
+              "text": "console.log(\"Пуск\");"
+            },
+            {
+              "id": "s2",
+              "text": "console.log(\"Отсчёт\");"
+            },
+            {
+              "id": "s3",
+              "text": "console.log(\"Готовность\");"
+            }
+          ],
+          "correctOrder": [
+            "s3",
+            "s2",
+            "s1"
+          ],
+          "correctExplanation": "Порядок сообщений задаётся порядком команд: готовность, отсчёт, пуск.",
+          "incorrectExplanation": "Сопоставь каждую строку с требуемым этапом старта."
+        },
+        {
+          "id": "javascript.lesson_01.task_05",
+          "order": 5,
+          "type": "SINGLE_CHOICE",
+          "role": "REINFORCEMENT",
+          "question": "Какая программа сначала выводит «Курс задан», затем «Вперёд»?",
+          "options": [
+            {
+              "id": "a",
+              "text": "console.log(\"Вперёд\");\nconsole.log(\"Курс задан\");"
+            },
+            {
+              "id": "b",
+              "text": "console.log(\"Курс задан\");\nconsole.log(\"Вперёд\");"
+            },
+            {
+              "id": "c",
+              "text": "console.log(Курс задан);\nconsole.log(\"Вперёд\");"
+            }
+          ],
+          "correctOptionId": "b",
+          "correctExplanation": "Обе команды корректны, и сообщение о курсе стоит перед сообщением «Вперёд».",
+          "incorrectExplanation": "Проверь последовательность команд и кавычки вокруг обеих строк."
+        }
+      ]
+    },
+    {
+      "id": "javascript.lesson_02",
+      "order": 2,
+      "title": "Переменные и значения",
+      "objective": "Создавать переменные let и const, хранить значения и использовать их в выводе.",
+      "theoryBlocks": [
+        {
+          "id": "javascript.lesson_02.theory_01",
+          "order": 1,
+          "title": "Объявляем let",
+          "text": "let создаёт переменную, а = присваивает ей значение.",
+          "codeExample": "let fuel = 100;\nconsole.log(fuel);",
+          "expectedOutput": "100",
+          "rememberNote": "Слева от = имя, справа значение.",
+          "exampleExplanation": "console.log получает переменную и показывает её значение."
+        },
+        {
+          "id": "javascript.lesson_02.theory_02",
+          "order": 2,
+          "title": "Меняем значение",
+          "text": "Переменную let можно обновить повторным присваиванием.",
+          "codeExample": "let fuel = 100;\nfuel = 80;\nconsole.log(fuel);",
+          "expectedOutput": "80",
+          "rememberNote": "Выводится последнее присвоенное значение.",
+          "exampleExplanation": "В fuel сначала было 100, потом стало 80."
+        },
+        {
+          "id": "javascript.lesson_02.theory_03",
+          "order": 3,
+          "title": "Постоянное значение",
+          "text": "const объявляет переменную, которой нельзя присвоить другое значение.",
+          "codeExample": "const ship = \"Луна\";\nconsole.log(ship);",
+          "expectedOutput": "Луна",
+          "rememberNote": "Используй const, если значение не переназначается.",
+          "exampleExplanation": "Строковое значение записано в кавычках."
+        }
+      ],
+      "tasks": [
+        {
+          "id": "javascript.lesson_02.task_01",
+          "order": 1,
+          "type": "SINGLE_CHOICE",
+          "role": "REQUIRED",
+          "question": "Как сохранить топливо и позже изменить его на 60?",
+          "options": [
+            {
+              "id": "a",
+              "text": "const fuel = 100; fuel = 60;"
+            },
+            {
+              "id": "b",
+              "text": "let fuel = 100; fuel = 60;"
+            },
+            {
+              "id": "c",
+              "text": "let = fuel 100;"
+            }
+          ],
+          "correctOptionId": "b",
+          "correctExplanation": "let разрешает повторно присвоить fuel значение 60.",
+          "incorrectExplanation": "Переназначение const вызовет ошибку, а объявление let требует имя перед знаком =."
+        },
+        {
+          "id": "javascript.lesson_02.task_02",
+          "order": 2,
+          "type": "OUTPUT_PREDICTION",
+          "role": "REQUIRED",
+          "question": "Что напечатает код?",
+          "codeSnippet": "let oxygen = 5;\noxygen = 3;\nconsole.log(oxygen);",
+          "options": [
+            {
+              "id": "a",
+              "text": "5"
+            },
+            {
+              "id": "b",
+              "text": "3"
+            },
+            {
+              "id": "c",
+              "text": "8"
+            }
+          ],
+          "correctOptionId": "b",
+          "correctExplanation": "После второй строки oxygen хранит 3, поэтому именно это значение выводится.",
+          "incorrectExplanation": "Вторая команда заменяет 5 на 3 до вызова console.log."
+        },
+        {
+          "id": "javascript.lesson_02.task_03",
+          "order": 3,
+          "type": "CODE_COMPLETION",
+          "role": "REQUIRED",
+          "question": "Объяви const crew со строкой «Экипаж».",
+          "codeTemplate": "____",
+          "acceptedAnswers": [
+            "const crew = \"Экипаж\";",
+            "const crew = 'Экипаж';"
+          ],
+          "comparisonMode": "TRIM_OUTER_WHITESPACE",
+          "correctExplanation": "const создаёт переменную crew и сразу получает строковое значение в кавычках.",
+          "incorrectExplanation": "Проверь слово const, имя crew, знак = и кавычки вокруг текста."
+        },
+        {
+          "id": "javascript.lesson_02.task_04",
+          "order": 4,
+          "type": "ORDER_STEPS",
+          "role": "REQUIRED",
+          "question": "Расположи команды: создай fuel, обнови значение, выведи его.",
+          "steps": [
+            {
+              "id": "s1",
+              "text": "console.log(fuel);"
+            },
+            {
+              "id": "s2",
+              "text": "fuel = 40;"
+            },
+            {
+              "id": "s3",
+              "text": "let fuel = 70;"
+            }
+          ],
+          "correctOrder": [
+            "s3",
+            "s2",
+            "s1"
+          ],
+          "correctExplanation": "Сначала объявляется fuel, затем получает новое значение 40, и только после этого выводится.",
+          "incorrectExplanation": "До изменения переменная должна быть объявлена; вывод поставь последним."
+        },
+        {
+          "id": "javascript.lesson_02.task_05",
+          "order": 5,
+          "type": "SINGLE_CHOICE",
+          "role": "REINFORCEMENT",
+          "question": "Как объявить значение, которое не переназначается?",
+          "options": [
+            {
+              "id": "a",
+              "text": "let ship = \"Астра\";"
+            },
+            {
+              "id": "b",
+              "text": "const ship = \"Астра\"; ship = \"Комета\";"
+            },
+            {
+              "id": "c",
+              "text": "const ship = \"Астра\";"
+            }
+          ],
+          "correctOptionId": "c",
+          "correctExplanation": "const подходит, если значение ship останется «Астра» и его не переназначают.",
+          "incorrectExplanation": "Вариант с повторным присваиванием const некорректен."
+        }
+      ]
+    },
+    {
+      "id": "javascript.lesson_03",
+      "order": 3,
+      "title": "Выражения и операции",
+      "objective": "Выполнять простую арифметику и различать присваивание = и сравнение ===.",
+      "theoryBlocks": [
+        {
+          "id": "javascript.lesson_03.theory_01",
+          "order": 1,
+          "title": "Арифметика",
+          "text": "Операторы +, -, * и / означают сложение, вычитание, умножение и деление.",
+          "codeExample": "console.log(6 + 2);\nconsole.log(9 - 4);",
+          "expectedOutput": "8\n5",
+          "rememberNote": "Звёздочка умножает, косая черта делит.",
+          "exampleExplanation": "Сначала выражение вычисляется, потом выводится."
+        },
+        {
+          "id": "javascript.lesson_03.theory_02",
+          "order": 2,
+          "title": "Сохраняем результат",
+          "text": "Результат выражения можно присвоить переменной.",
+          "codeExample": "let distance = 7 + 3;\nconsole.log(distance);",
+          "expectedOutput": "10",
+          "rememberNote": "Знак = записывает результат справа в переменную слева.",
+          "exampleExplanation": "7 + 3 вычисляется до присваивания."
+        },
+        {
+          "id": "javascript.lesson_03.theory_03",
+          "order": 3,
+          "title": "Сравнение",
+          "text": "> и < сравнивают числа, а === проверяет строгое равенство значения и типа.",
+          "codeExample": "console.log(5 > 3);\nconsole.log(5 === \"5\");",
+          "expectedOutput": "true\nfalse",
+          "rememberNote": "Один = присваивает; три === сравнивают.",
+          "exampleExplanation": "Число 5 и строка \"5\" имеют разные типы."
+        }
+      ],
+      "tasks": [
+        {
+          "id": "javascript.lesson_03.task_01",
+          "order": 1,
+          "type": "SINGLE_CHOICE",
+          "role": "REQUIRED",
+          "question": "Какой оператор проверяет строгое равенство?",
+          "options": [
+            {
+              "id": "a",
+              "text": "="
+            },
+            {
+              "id": "b",
+              "text": "=="
+            },
+            {
+              "id": "c",
+              "text": "==="
+            }
+          ],
+          "correctOptionId": "c",
+          "correctExplanation": "=== проверяет равенство и значения, и их типов; = используется для присваивания.",
+          "incorrectExplanation": "Два знака не дают строгой проверки типов, один знак вообще выполняет присваивание."
+        },
+        {
+          "id": "javascript.lesson_03.task_02",
+          "order": 2,
+          "type": "OUTPUT_PREDICTION",
+          "role": "REQUIRED",
+          "question": "Что выведет программа?",
+          "codeSnippet": "let signal = 4 * 2;\nconsole.log(signal > 7);",
+          "options": [
+            {
+              "id": "a",
+              "text": "8"
+            },
+            {
+              "id": "b",
+              "text": "true"
+            },
+            {
+              "id": "c",
+              "text": "false"
+            }
+          ],
+          "correctOptionId": "b",
+          "correctExplanation": "4 * 2 даёт 8; сравнение 8 > 7 возвращает true.",
+          "incorrectExplanation": "Сначала вычисли произведение, затем сравни результат с 7."
+        },
+        {
+          "id": "javascript.lesson_03.task_03",
+          "order": 3,
+          "type": "CODE_COMPLETION",
+          "role": "REQUIRED",
+          "question": "Вставь оператор строгого сравнения.",
+          "codeTemplate": "console.log(6 ____ 6);",
+          "acceptedAnswers": [
+            "==="
+          ],
+          "comparisonMode": "TRIM_OUTER_WHITESPACE",
+          "correctExplanation": "Три знака равенства выполняют строгое сравнение в JavaScript.",
+          "incorrectExplanation": "Один знак присваивает, а для строгого сравнения нужны все три."
+        },
+        {
+          "id": "javascript.lesson_03.task_04",
+          "order": 4,
+          "type": "ORDER_STEPS",
+          "role": "REQUIRED",
+          "question": "Задай расход, вычисли остаток, затем выведи его.",
+          "steps": [
+            {
+              "id": "s1",
+              "text": "console.log(remaining);"
+            },
+            {
+              "id": "s2",
+              "text": "let remaining = fuel - used;"
+            },
+            {
+              "id": "s3",
+              "text": "let used = 20;"
+            }
+          ],
+          "correctOrder": [
+            "s3",
+            "s2",
+            "s1"
+          ],
+          "correctExplanation": "Сначала известен расход used, затем вычисляется remaining, после чего значение выводится.",
+          "incorrectExplanation": "Не используй remaining до присваивания результата fuel - used."
+        },
+        {
+          "id": "javascript.lesson_03.task_05",
+          "order": 5,
+          "type": "SINGLE_CHOICE",
+          "role": "REINFORCEMENT",
+          "question": "Какое выражение истинно?",
+          "options": [
+            {
+              "id": "a",
+              "text": "3 < 2"
+            },
+            {
+              "id": "b",
+              "text": "4 === \"4\""
+            },
+            {
+              "id": "c",
+              "text": "6 > 1"
+            }
+          ],
+          "correctOptionId": "c",
+          "correctExplanation": "6 больше 1, поэтому это сравнение истинно; два других выражения ложны.",
+          "incorrectExplanation": "Число 3 не меньше 2, а число 4 не строго равно строке \"4\"."
+        }
+      ]
+    },
+    {
+      "id": "javascript.lesson_04",
+      "order": 4,
+      "title": "Условия и ветвления",
+      "objective": "Выбирать действие с помощью условий if и else.",
+      "theoryBlocks": [
+        {
+          "id": "javascript.lesson_04.theory_01",
+          "order": 1,
+          "title": "Проверка if",
+          "text": "Блок if выполняется, если условие в круглых скобках истинно.",
+          "codeExample": "let fuel = 80;\nif (fuel >= 50) {\n  console.log(\"Можно лететь\");\n}",
+          "expectedOutput": "Можно лететь",
+          "rememberNote": "Фигурные скобки отмечают блок.",
+          "exampleExplanation": "80 больше или равно 50."
+        },
+        {
+          "id": "javascript.lesson_04.theory_02",
+          "order": 2,
+          "title": "Ветка else",
+          "text": "Когда условие if ложно, выполняется блок else.",
+          "codeExample": "let fuel = 20;\nif (fuel >= 50) {\n  console.log(\"Старт\");\n} else {\n  console.log(\"Заправка\");\n}",
+          "expectedOutput": "Заправка",
+          "rememberNote": "Срабатывает одна из двух веток.",
+          "exampleExplanation": "20 меньше 50, поэтому выполнится else."
+        },
+        {
+          "id": "javascript.lesson_04.theory_03",
+          "order": 3,
+          "title": "Логические значения",
+          "text": "Сравнение даёт true или false — эти значения можно проверять в if.",
+          "codeExample": "let oxygen = 60;\nif (oxygen < 30) {\n  console.log(\"Пополнить\");\n} else {\n  console.log(\"Запас достаточный\");\n}",
+          "expectedOutput": "Запас достаточный",
+          "rememberNote": "Сначала вычисли условие сравнения.",
+          "exampleExplanation": "60 < 30 ложно, поэтому срабатывает else."
+        }
+      ],
+      "tasks": [
+        {
+          "id": "javascript.lesson_04.task_01",
+          "order": 1,
+          "type": "SINGLE_CHOICE",
+          "role": "REQUIRED",
+          "question": "Когда выполняется блок if?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Когда условие истинно"
+            },
+            {
+              "id": "b",
+              "text": "Всегда вместе с else"
+            },
+            {
+              "id": "c",
+              "text": "Только если внутри console.log"
+            }
+          ],
+          "correctOptionId": "a",
+          "correctExplanation": "Блок if выполняется тогда, когда проверка в скобках истинна.",
+          "incorrectExplanation": "else является альтернативой, а наличие console.log не определяет истинность условия."
+        },
+        {
+          "id": "javascript.lesson_04.task_02",
+          "order": 2,
+          "type": "OUTPUT_PREDICTION",
+          "role": "REQUIRED",
+          "question": "Что напечатает программа?",
+          "codeSnippet": "let cargo = 4;\n\nif (cargo > 5) {\n    console.log(\"Много\");\n} else {\n    console.log(\"Норма\");\n}",
+          "options": [
+            {
+              "id": "a",
+              "text": "Много"
+            },
+            {
+              "id": "b",
+              "text": "Норма"
+            },
+            {
+              "id": "c",
+              "text": "Ничего"
+            }
+          ],
+          "correctOptionId": "b",
+          "correctExplanation": "cargo равно 4, поэтому условие 4 > 5 ложно и выполняется ветка else.",
+          "incorrectExplanation": "Сравни cargo с 5; при ложном условии запускается else."
+        },
+        {
+          "id": "javascript.lesson_04.task_03",
+          "order": 3,
+          "type": "CODE_COMPLETION",
+          "role": "REQUIRED",
+          "question": "Заполни условие для топлива не меньше 50.",
+          "codeTemplate": "if (fuel ____ 50) { console.log(\"Можно лететь\"); }",
+          "acceptedAnswers": [
+            ">="
+          ],
+          "comparisonMode": "TRIM_OUTER_WHITESPACE",
+          "correctExplanation": ">= включает ровно 50 и любое значение выше 50.",
+          "incorrectExplanation": "Строгий оператор > исключил бы случай, когда fuel равен 50."
+        },
+        {
+          "id": "javascript.lesson_04.task_04",
+          "order": 4,
+          "type": "ORDER_STEPS",
+          "role": "REQUIRED",
+          "question": "Задай топливо, проверь условие, иначе выведи предупреждение.",
+          "steps": [
+            {
+              "id": "s1",
+              "text": "} else {"
+            },
+            {
+              "id": "s2",
+              "text": "let fuel = 20;"
+            },
+            {
+              "id": "s3",
+              "text": "if (fuel >= 50) {"
+            },
+            {
+              "id": "s4",
+              "text": "  console.log(\"Заправься\");"
+            }
+          ],
+          "correctOrder": [
+            "s2",
+            "s3",
+            "s1",
+            "s4"
+          ],
+          "correctExplanation": "fuel объявляется до if; закрыв фигурный блок if, программа переходит к else.",
+          "incorrectExplanation": "Сохрани порядок объявления, проверки и альтернативной команды."
+        },
+        {
+          "id": "javascript.lesson_04.task_05",
+          "order": 5,
+          "type": "SINGLE_CHOICE",
+          "role": "REINFORCEMENT",
+          "question": "При oxygen = 25 и условии oxygen < 30 выполнится…",
+          "options": [
+            {
+              "id": "a",
+              "text": "ветка if"
+            },
+            {
+              "id": "b",
+              "text": "ветка else"
+            },
+            {
+              "id": "c",
+              "text": "обе ветки"
+            }
+          ],
+          "correctOptionId": "a",
+          "correctExplanation": "25 < 30 истинно, поэтому выполняется тело if.",
+          "incorrectExplanation": "Сравни 25 с порогом 30: запас меньше порога."
+        }
+      ]
+    },
+    {
+      "id": "javascript.lesson_05",
+      "order": 5,
+      "title": "Циклы",
+      "objective": "Повторять команды с помощью цикла for и считать его итерации.",
+      "theoryBlocks": [
+        {
+          "id": "javascript.lesson_05.theory_01",
+          "order": 1,
+          "title": "Повторение",
+          "text": "Цикл повторяет блок команд, чтобы не копировать одинаковую инструкцию.",
+          "codeExample": "for (let i = 1; i <= 3; i++) {\n  console.log(\"Сигнал\");\n}",
+          "expectedOutput": "Сигнал\nСигнал\nСигнал",
+          "rememberNote": "Команды в фигурных скобках повторяются.",
+          "exampleExplanation": "Счётчик проходит 1, 2 и 3."
+        },
+        {
+          "id": "javascript.lesson_05.theory_02",
+          "order": 2,
+          "title": "Три части for",
+          "text": "Заголовок содержит старт счётчика, условие продолжения и шаг после итерации.",
+          "codeExample": "for (let i = 1; i <= 3; i++) {\n  console.log(i);\n}",
+          "expectedOutput": "1\n2\n3",
+          "rememberNote": "i++ увеличивает счётчик на один.",
+          "exampleExplanation": "Цикл выводит числа от 1 до 3 включительно."
+        },
+        {
+          "id": "javascript.lesson_05.theory_03",
+          "order": 3,
+          "title": "Условие завершения",
+          "text": "Условие проверяется перед каждым проходом. При i < 5 значение 5 уже не войдёт в цикл.",
+          "codeExample": "for (let i = 2; i < 5; i++) {\n  console.log(i);\n}",
+          "expectedOutput": "2\n3\n4",
+          "rememberNote": "Оператор < не включает верхнюю границу.",
+          "exampleExplanation": "При i равном 5 условие становится ложным."
+        }
+      ],
+      "tasks": [
+        {
+          "id": "javascript.lesson_05.task_01",
+          "order": 1,
+          "type": "SINGLE_CHOICE",
+          "role": "REQUIRED",
+          "question": "Что делает i++?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Увеличивает i на один"
+            },
+            {
+              "id": "b",
+              "text": "Сбрасывает i в ноль"
+            },
+            {
+              "id": "c",
+              "text": "Завершает программу"
+            }
+          ],
+          "correctOptionId": "a",
+          "correctExplanation": "i++ увеличивает счётчик на один после каждой итерации.",
+          "incorrectExplanation": "Начало и условие находятся в других частях заголовка for."
+        },
+        {
+          "id": "javascript.lesson_05.task_02",
+          "order": 2,
+          "type": "OUTPUT_PREDICTION",
+          "role": "REQUIRED",
+          "question": "Какие значения выведет цикл?",
+          "codeSnippet": "for (let i = 1; i < 4; i++) {\n    console.log(i);\n}",
+          "options": [
+            {
+              "id": "a",
+              "text": "1, 2, 3, 4"
+            },
+            {
+              "id": "b",
+              "text": "1, 2, 3"
+            },
+            {
+              "id": "c",
+              "text": "0, 1, 2, 3"
+            }
+          ],
+          "correctOptionId": "b",
+          "correctExplanation": "Счётчик принимает 1, 2 и 3; при 4 условие i < 4 уже ложно.",
+          "incorrectExplanation": "Условие строгое: четвёрка в вывод не попадёт."
+        },
+        {
+          "id": "javascript.lesson_05.task_03",
+          "order": 3,
+          "type": "CODE_COMPLETION",
+          "role": "REQUIRED",
+          "question": "Заполни условие, чтобы вывести числа от 1 до 3 включительно.",
+          "codeTemplate": "for (let i = 1; i ____ 3; i++) { console.log(i); }",
+          "acceptedAnswers": [
+            "<="
+          ],
+          "comparisonMode": "TRIM_OUTER_WHITESPACE",
+          "correctExplanation": "<= включает тройку в диапазон цикла.",
+          "incorrectExplanation": "С оператором < цикл остановился бы до вывода 3."
+        },
+        {
+          "id": "javascript.lesson_05.task_04",
+          "order": 4,
+          "type": "ORDER_STEPS",
+          "role": "REQUIRED",
+          "question": "Расположи части цикла: старт, условие, шаг.",
+          "steps": [
+            {
+              "id": "s1",
+              "text": "i++"
+            },
+            {
+              "id": "s2",
+              "text": "let i = 1;"
+            },
+            {
+              "id": "s3",
+              "text": "i < 4;"
+            }
+          ],
+          "correctOrder": [
+            "s2",
+            "s3",
+            "s1"
+          ],
+          "correctExplanation": "Заголовок цикла выполняется в порядке: начальное значение, проверка, шаг.",
+          "incorrectExplanation": "Сначала нужен старт счётчика, затем условие, а увеличение происходит после прохода."
+        },
+        {
+          "id": "javascript.lesson_05.task_05",
+          "order": 5,
+          "type": "SINGLE_CHOICE",
+          "role": "REINFORCEMENT",
+          "question": "Сколько раз выполнится цикл от 1 до 3 включительно?",
+          "options": [
+            {
+              "id": "a",
+              "text": "1"
+            },
+            {
+              "id": "b",
+              "text": "2"
+            },
+            {
+              "id": "c",
+              "text": "3"
+            }
+          ],
+          "correctOptionId": "c",
+          "correctExplanation": "Счётчик проходит три значения: 1, 2 и 3.",
+          "incorrectExplanation": "Перечисли значения включительно до верхней границы."
+        }
+      ]
+    },
+    {
+      "id": "javascript.lesson_06",
+      "order": 6,
+      "title": "Алгоритмические задачи",
+      "objective": "Объединять переменные, вычисления, условия и циклы в небольших программах.",
+      "theoryBlocks": [
+        {
+          "id": "javascript.lesson_06.theory_01",
+          "order": 1,
+          "title": "Спланируй решение",
+          "text": "Сначала задай данные, затем вычисли результат и после этого выбери действие.",
+          "codeExample": "let fuel = 70;\nlet used = 20;\nlet left = fuel - used;\nconsole.log(left);",
+          "expectedOutput": "50",
+          "rememberNote": "Остаток равен запасу минус расход.",
+          "exampleExplanation": "Каждая переменная хранит отдельное значение."
+        },
+        {
+          "id": "javascript.lesson_06.theory_02",
+          "order": 2,
+          "title": "Проверь результат",
+          "text": "После вычисления сравни результат с порогом и выведи подходящее сообщение.",
+          "codeExample": "let left = 50;\nif (left >= 30) {\n  console.log(\"Продолжаем путь\");\n} else {\n  console.log(\"Возвращаемся\");\n}",
+          "expectedOutput": "Продолжаем путь",
+          "rememberNote": "50 >= 30, поэтому условие истинно.",
+          "exampleExplanation": "Сначала вычисляется сравнение, затем выбирается ветка."
+        },
+        {
+          "id": "javascript.lesson_06.theory_03",
+          "order": 3,
+          "title": "Повтори шаги",
+          "text": "Цикл удобен для нескольких одинаковых действий. Счётчик можно добавить к тексту через +.",
+          "codeExample": "for (let i = 1; i <= 3; i++) {\n  console.log(\"Проверка \" + i);\n}",
+          "expectedOutput": "Проверка 1\nПроверка 2\nПроверка 3",
+          "rememberNote": "На каждом проходе i принимает новое значение.",
+          "exampleExplanation": "В JavaScript + соединяет строку и число."
+        }
+      ],
+      "tasks": [
+        {
+          "id": "javascript.lesson_06.task_01",
+          "order": 1,
+          "type": "SINGLE_CHOICE",
+          "role": "REQUIRED",
+          "question": "Как посчитать остаток топлива?",
+          "options": [
+            {
+              "id": "a",
+              "text": "let left = fuel - used; console.log(left);"
+            },
+            {
+              "id": "b",
+              "text": "const left = fuel; left = fuel - used;"
+            },
+            {
+              "id": "c",
+              "text": "console.log(used - fuel);"
+            }
+          ],
+          "correctOptionId": "a",
+          "correctExplanation": "Остаток вычисляется вычитанием использованного топлива из исходного и затем выводится.",
+          "incorrectExplanation": "Операнды вычитания перепутаны во втором подходе, а const нельзя переназначать."
+        },
+        {
+          "id": "javascript.lesson_06.task_02",
+          "order": 2,
+          "type": "OUTPUT_PREDICTION",
+          "role": "REQUIRED",
+          "question": "Что выведет фрагмент?",
+          "codeSnippet": "let fuel = 60;\nlet used = 15;\nlet left = fuel - used;\n\nif (left >= 40) {\n    console.log(\"Путь открыт\");\n} else {\n    console.log(\"Разворот\");\n}",
+          "options": [
+            {
+              "id": "a",
+              "text": "45 и Разворот"
+            },
+            {
+              "id": "b",
+              "text": "Путь открыт"
+            },
+            {
+              "id": "c",
+              "text": "Разворот"
+            }
+          ],
+          "correctOptionId": "b",
+          "correctExplanation": "60 - 15 = 45; число 45 не меньше 40, значит выводится «Путь открыт».",
+          "incorrectExplanation": "Сначала посчитай left, затем сравни его с порогом 40."
+        },
+        {
+          "id": "javascript.lesson_06.task_03",
+          "order": 3,
+          "type": "CODE_COMPLETION",
+          "role": "REQUIRED",
+          "question": "Вставь оператор для условия «left равен 30 или больше».",
+          "codeTemplate": "if (left ____ 30) { console.log(\"Ресурса достаточно\"); }",
+          "acceptedAnswers": [
+            ">="
+          ],
+          "comparisonMode": "TRIM_OUTER_WHITESPACE",
+          "correctExplanation": ">= позволяет считать достаточным и значение ровно 30, и любое большее.",
+          "incorrectExplanation": "Оператор > не включил бы ровно 30."
+        },
+        {
+          "id": "javascript.lesson_06.task_04",
+          "order": 4,
+          "type": "ORDER_STEPS",
+          "role": "REQUIRED",
+          "question": "Задай данные, вычисли остаток, проверь условие и выведи значение.",
+          "steps": [
+            {
+              "id": "s1",
+              "text": "if (left >= 20) { console.log(\"Продолжаем\"); }"
+            },
+            {
+              "id": "s2",
+              "text": "let left = fuel - used;"
+            },
+            {
+              "id": "s3",
+              "text": "let fuel = 50; let used = 10;"
+            },
+            {
+              "id": "s4",
+              "text": "console.log(left);"
+            }
+          ],
+          "correctOrder": [
+            "s3",
+            "s2",
+            "s1",
+            "s4"
+          ],
+          "correctExplanation": "Данные задаются до вычисления; условие проверяется после расчёта остатка.",
+          "incorrectExplanation": "Объяви fuel и used до формулы, которая использует их."
+        },
+        {
+          "id": "javascript.lesson_06.task_05",
+          "order": 5,
+          "type": "SINGLE_CHOICE",
+          "role": "REINFORCEMENT",
+          "question": "Для трёх повторных проверок лучше применить…",
+          "options": [
+            {
+              "id": "a",
+              "text": "цикл for"
+            },
+            {
+              "id": "b",
+              "text": "переменную String"
+            },
+            {
+              "id": "c",
+              "text": "оператор ==="
+            }
+          ],
+          "correctOptionId": "a",
+          "correctExplanation": "for повторяет команду заданное количество раз, здесь можно выполнить три проверки.",
+          "incorrectExplanation": "String хранит текст, а === сравнивает значения и не повторяет действие."
+        }
+      ]
+    }
+  ]
+}

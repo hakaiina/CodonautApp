@@ -35,12 +35,14 @@ class LearningRulesTest {
     }
 
     @Test fun onlyFirstIncompleteLessonIsAvailable() {
-        val lessons = listOf(lesson("l1", 1), lesson("l2", 2), lesson("l3", 3))
+        val lessons = (1..6).map { lesson("l$it", it) }
         assertEquals("l1", LessonAccessRules.firstAvailable(lessons, emptySet())?.id)
-        assertNull(LessonAccessRules.firstAvailable(lessons, setOf("l1", "l2", "l3")))
         assertEquals("l2", LessonAccessRules.firstAvailable(lessons, setOf("l1"))?.id)
         assertFalse(LessonAccessRules.isAccessible(lessons[2], lessons, emptySet()))
         assertTrue(LessonAccessRules.isAccessible(lessons[0], lessons, setOf("l1")))
+        val allCompleted = lessons.map { it.id }.toSet()
+        assertNull(LessonAccessRules.firstAvailable(lessons, allCompleted))
+        assertTrue(lessons.all { LessonAccessRules.isAccessible(it, lessons, allCompleted) })
     }
 
     private fun lesson(id: String, order: Int) = LessonContent(

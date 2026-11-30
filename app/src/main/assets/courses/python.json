@@ -161,6 +161,809 @@
           "incorrectExplanation": "Проверь порядок двух строк и регистр букв в имени функции print()."
         }
       ]
+    },
+    {
+      "id": "python.lesson_02",
+      "order": 2,
+      "title": "Переменные и значения",
+      "objective": "Создавать переменные, присваивать им значения и использовать их в программах.",
+      "theoryBlocks": [
+        {
+          "id": "python.lesson_02.theory_01",
+          "order": 1,
+          "title": "Переменная хранит значение",
+          "text": "Переменная — имя, под которым программа запоминает значение. Знак = присваивает значение переменной.",
+          "codeExample": "ship = \"Луна\"\nprint(ship)",
+          "expectedOutput": "Луна",
+          "exampleExplanation": "Сначала имя ship получает строковое значение «Луна», затем print() выводит его.",
+          "rememberNote": "Слева от = пишут имя переменной, справа — её значение.",
+          "infoCard": {
+            "title": "Имена переменных",
+            "text": "В имени можно использовать латинские буквы, цифры и подчёркивание.",
+            "detail": "Имя не должно начинаться с цифры. Например: player_score."
+          }
+        },
+        {
+          "id": "python.lesson_02.theory_02",
+          "order": 2,
+          "title": "Строки и числа",
+          "text": "Текст в кавычках — строка, а число без кавычек — числовое значение. Внешне они могут выглядеть похоже, но это разные типы данных.",
+          "codeExample": "fuel_text = \"10\"\nfuel = 10\nprint(fuel_text)\nprint(fuel)",
+          "expectedOutput": "10\n10",
+          "exampleExplanation": "В первой строке хранится текст, во второй — число. Кавычки не появляются в выводе.",
+          "rememberNote": "Значения \"10\" и 10 различаются: первое — текст, второе — число.",
+          "infoCard": {
+            "title": "Смотри на кавычки",
+            "text": "Кавычки показывают Python, что внутри записан текст.",
+            "detail": "Для вычислений используй числа без кавычек."
+          }
+        },
+        {
+          "id": "python.lesson_02.theory_03",
+          "order": 3,
+          "title": "Обновляем значение",
+          "text": "Переменная хранит текущее значение. Если присвоить ей новое значение, старое заменится.",
+          "codeExample": "fuel = 100\nfuel = 80\nprint(fuel)",
+          "expectedOutput": "80",
+          "exampleExplanation": "Сначала fuel равна 100, затем получает 80. Поэтому print() выводит последнее значение.",
+          "rememberNote": "Повторное присваивание заменяет предыдущее значение переменной."
+        }
+      ],
+      "tasks": [
+        {
+          "id": "python.lesson_02.task_01",
+          "order": 1,
+          "type": "SINGLE_CHOICE",
+          "role": "REQUIRED",
+          "question": "Как правильно сохранить число топлива в переменную fuel?",
+          "options": [
+            {
+              "id": "a",
+              "text": "fuel = 100"
+            },
+            {
+              "id": "b",
+              "text": "100 = fuel"
+            },
+            {
+              "id": "c",
+              "text": "fuel == 100"
+            }
+          ],
+          "correctOptionId": "a",
+          "correctExplanation": "Слева указано имя переменной, а справа — присваиваемое число.",
+          "incorrectExplanation": "Для присваивания ставят один знак =, имя переменной записывают слева."
+        },
+        {
+          "id": "python.lesson_02.task_02",
+          "order": 2,
+          "type": "OUTPUT_PREDICTION",
+          "role": "REQUIRED",
+          "question": "Что выведет программа?",
+          "codeSnippet": "fuel = 100\nfuel = 80\nprint(fuel)",
+          "options": [
+            {
+              "id": "a",
+              "text": "100"
+            },
+            {
+              "id": "b",
+              "text": "80"
+            },
+            {
+              "id": "c",
+              "text": "100\n80"
+            }
+          ],
+          "correctOptionId": "b",
+          "correctExplanation": "После второго присваивания в fuel хранится 80.",
+          "incorrectExplanation": "Переменная хранит последнее присвоенное значение."
+        },
+        {
+          "id": "python.lesson_02.task_03",
+          "order": 3,
+          "type": "CODE_COMPLETION",
+          "role": "REQUIRED",
+          "question": "Заполни пропуск, чтобы сохранить строку «Луна» в переменной ship.",
+          "codeTemplate": "ship = ____\nprint(ship)",
+          "placeholder": "Например: \"Луна\"",
+          "acceptedAnswers": [
+            "\"Луна\"",
+            "'Луна'"
+          ],
+          "comparisonMode": "TRIM_OUTER_WHITESPACE",
+          "correctExplanation": "Строку можно записать в одинарных или двойных кавычках.",
+          "incorrectExplanation": "Добавь кавычки вокруг текста и не вводи имя переменной повторно."
+        },
+        {
+          "id": "python.lesson_02.task_04",
+          "order": 4,
+          "type": "ORDER_STEPS",
+          "role": "REQUIRED",
+          "question": "Расположи команды: сначала сохрани название корабля, затем выведи его.",
+          "steps": [
+            {
+              "id": "s1",
+              "text": "print(ship)"
+            },
+            {
+              "id": "s2",
+              "text": "ship = \"Луна\""
+            }
+          ],
+          "correctOrder": [
+            "s2",
+            "s1"
+          ],
+          "correctExplanation": "Сначала Python должен получить значение ship, и только потом его можно вывести.",
+          "incorrectExplanation": "Нельзя вывести значение переменной до того, как оно присвоено."
+        },
+        {
+          "id": "python.lesson_02.task_05",
+          "order": 5,
+          "type": "OUTPUT_PREDICTION",
+          "role": "REINFORCEMENT",
+          "question": "Какое значение покажет программа после обновления переменной?",
+          "codeSnippet": "crew = 3\ncrew = 4\nprint(crew)",
+          "options": [
+            {
+              "id": "a",
+              "text": "3"
+            },
+            {
+              "id": "b",
+              "text": "4"
+            },
+            {
+              "id": "c",
+              "text": "3\n4"
+            }
+          ],
+          "correctOptionId": "b",
+          "correctExplanation": "После второго присваивания в crew хранится число 4.",
+          "incorrectExplanation": "Проверь, какое значение присвоено последним."
+        }
+      ]
+    },
+    {
+      "id": "python.lesson_03",
+      "order": 3,
+      "title": "Выражения и операции",
+      "objective": "Вычислять простые выражения и сравнивать значения.",
+      "theoryBlocks": [
+        {
+          "id": "python.lesson_03.theory_01",
+          "order": 1,
+          "title": "Арифметические операции",
+          "text": "Числа можно складывать знаком +, вычитать знаком - и умножать знаком *. Python вычисляет такие выражения.",
+          "codeExample": "fuel = 80 - 20\nprint(fuel)",
+          "expectedOutput": "60",
+          "exampleExplanation": "Из 80 единиц топлива вычитаются 20, поэтому результат равен 60.",
+          "rememberNote": "Знак * в Python означает умножение."
+        },
+        {
+          "id": "python.lesson_03.theory_02",
+          "order": 2,
+          "title": "Сохраняем результат вычисления",
+          "text": "Результат выражения можно присвоить переменной и использовать дальше как обычное число.",
+          "codeExample": "supplies = 6 + 4\nprint(supplies)",
+          "expectedOutput": "10",
+          "exampleExplanation": "Сначала Python складывает 6 и 4, затем сохраняет результат в supplies.",
+          "rememberNote": "В правой части = можно записать выражение."
+        },
+        {
+          "id": "python.lesson_03.theory_03",
+          "order": 3,
+          "title": "Сравниваем значения",
+          "text": "Операторы > и < проверяют, какое число больше. Оператор == проверяет равенство. Результат сравнения — True или False.",
+          "codeExample": "fuel = 60\nprint(fuel > 50)\nprint(fuel == 60)",
+          "expectedOutput": "True\nTrue",
+          "exampleExplanation": "60 больше 50, а также равно 60, поэтому обе проверки дают True.",
+          "rememberNote": "Один знак = присваивает значение, а два знака == сравнивают значения.",
+          "infoCard": {
+            "title": "Два разных действия",
+            "text": "fuel = 60 сохраняет число. fuel == 60 задаёт вопрос, равно ли ему значение.",
+            "detail": "Сравнение само по себе не меняет переменную."
+          }
+        }
+      ],
+      "tasks": [
+        {
+          "id": "python.lesson_03.task_01",
+          "order": 1,
+          "type": "SINGLE_CHOICE",
+          "role": "REQUIRED",
+          "question": "Какое выражение вычислит, сколько топлива останется после расхода 20 единиц?",
+          "options": [
+            {
+              "id": "a",
+              "text": "fuel - 20"
+            },
+            {
+              "id": "b",
+              "text": "fuel == 20"
+            },
+            {
+              "id": "c",
+              "text": "fuel = 20"
+            }
+          ],
+          "correctOptionId": "a",
+          "correctExplanation": "Операция вычитания возвращает разницу между fuel и 20.",
+          "incorrectExplanation": "Выбери арифметическое выражение: = присваивает, а == сравнивает."
+        },
+        {
+          "id": "python.lesson_03.task_02",
+          "order": 2,
+          "type": "OUTPUT_PREDICTION",
+          "role": "REQUIRED",
+          "question": "Что выведет программа?",
+          "codeSnippet": "fuel = 80\nfuel = fuel - 20\nprint(fuel)\nprint(fuel > 50)",
+          "options": [
+            {
+              "id": "a",
+              "text": "60\nTrue"
+            },
+            {
+              "id": "b",
+              "text": "80\nTrue"
+            },
+            {
+              "id": "c",
+              "text": "60\nFalse"
+            }
+          ],
+          "correctOptionId": "a",
+          "correctExplanation": "После вычитания остаётся 60, а 60 больше 50.",
+          "incorrectExplanation": "Сначала вычисли новое значение fuel, затем проверь сравнение."
+        },
+        {
+          "id": "python.lesson_03.task_03",
+          "order": 3,
+          "type": "CODE_COMPLETION",
+          "role": "REQUIRED",
+          "question": "Вставь оператор умножения, чтобы посчитать запас для четырёх отсеков.",
+          "codeTemplate": "total = 6 ____ 4\nprint(total)",
+          "placeholder": "Например: *",
+          "acceptedAnswers": [
+            "*"
+          ],
+          "comparisonMode": "TRIM_OUTER_WHITESPACE",
+          "correctExplanation": "Звёздочка * выполняет умножение: 6 × 4 = 24.",
+          "incorrectExplanation": "В Python для умножения используют *, а не знак ×."
+        },
+        {
+          "id": "python.lesson_03.task_04",
+          "order": 4,
+          "type": "ORDER_STEPS",
+          "role": "REQUIRED",
+          "question": "Сначала задай запас, затем вычисли сумму и выведи результат.",
+          "steps": [
+            {
+              "id": "s1",
+              "text": "print(total)"
+            },
+            {
+              "id": "s2",
+              "text": "total = fuel + reserve"
+            },
+            {
+              "id": "s3",
+              "text": "fuel = 5\nreserve = 3"
+            }
+          ],
+          "correctOrder": [
+            "s3",
+            "s2",
+            "s1"
+          ],
+          "correctExplanation": "Сначала нужны исходные числа, затем вычисление, затем вывод.",
+          "incorrectExplanation": "Убедись, что fuel и reserve уже получили значения до вычисления total."
+        },
+        {
+          "id": "python.lesson_03.task_05",
+          "order": 5,
+          "type": "SINGLE_CHOICE",
+          "role": "REINFORCEMENT",
+          "question": "Как проверить, равны ли запас и 12, не меняя значение переменной?",
+          "options": [
+            {
+              "id": "a",
+              "text": "reserve = 12"
+            },
+            {
+              "id": "b",
+              "text": "reserve == 12"
+            },
+            {
+              "id": "c",
+              "text": "reserve > 12"
+            }
+          ],
+          "correctOptionId": "b",
+          "correctExplanation": "Два знака == проверяют равенство и не присваивают новое значение.",
+          "incorrectExplanation": "Один знак = меняет значение переменной, а > проверяет только «больше»."
+        }
+      ]
+    },
+    {
+      "id": "python.lesson_04",
+      "order": 4,
+      "title": "Условия и ветвления",
+      "objective": "Проверять условия и выполнять подходящую ветку программы.",
+      "theoryBlocks": [
+        {
+          "id": "python.lesson_04.theory_01",
+          "order": 1,
+          "title": "Условие if",
+          "text": "Условие позволяет программе проверить факт и выполнить команду, если проверка истинна. После if записывают условие и двоеточие.",
+          "codeExample": "fuel = 80\nif fuel >= 50:\n    print(\"Можно лететь\")",
+          "expectedOutput": "Можно лететь",
+          "exampleExplanation": "Проверка 80 >= 50 истинна, поэтому выполняется команда внутри if.",
+          "rememberNote": "После строки if с условием ставится двоеточие."
+        },
+        {
+          "id": "python.lesson_04.theory_02",
+          "order": 2,
+          "title": "Две ветки: if и else",
+          "text": "Если условие истинно, выполняется ветка if. Иначе выполняется ветка else. За один проход выбирается только одна ветка.",
+          "codeExample": "fuel = 30\nif fuel >= 50:\n    print(\"Можно лететь\")\nelse:\n    print(\"Нужно топливо\")",
+          "expectedOutput": "Нужно топливо",
+          "exampleExplanation": "Условие 30 >= 50 ложно, поэтому программа выполняет ветку else.",
+          "rememberNote": "if и else выбирают одно действие из двух."
+        },
+        {
+          "id": "python.lesson_04.theory_03",
+          "order": 3,
+          "title": "Двоеточие и отступ",
+          "text": "Двоеточие начинает блок команд. Команды внутри блока сдвигают вправо на одинаковый отступ. В Python отступ показывает, какие команды относятся к условию.",
+          "codeExample": "fuel = 80\nif fuel >= 50:\n    print(\"Пуск разрешён\")",
+          "expectedOutput": "Пуск разрешён",
+          "exampleExplanation": "Команда с отступом относится к if и выполняется, только когда условие истинно.",
+          "rememberNote": "Не убирай отступ у команды внутри if или else.",
+          "infoCard": {
+            "title": "Отступ — часть синтаксиса",
+            "text": "Без отступа Python не поймёт, какую команду выполнять по условию.",
+            "detail": "В примерах используется четыре пробела."
+          }
+        }
+      ],
+      "tasks": [
+        {
+          "id": "python.lesson_04.task_01",
+          "order": 1,
+          "type": "SINGLE_CHOICE",
+          "role": "REQUIRED",
+          "question": "Как записана корректная проверка: если топлива не меньше 50, вывести сообщение?",
+          "options": [
+            {
+              "id": "a",
+              "text": "if fuel >= 50:\n    print(\"Можно лететь\")"
+            },
+            {
+              "id": "b",
+              "text": "if fuel >= 50\n    print(\"Можно лететь\")"
+            },
+            {
+              "id": "c",
+              "text": "if fuel >= 50:\nprint(\"Можно лететь\")"
+            }
+          ],
+          "correctOptionId": "a",
+          "correctExplanation": "После условия стоит двоеточие, а команда внутри if имеет отступ.",
+          "incorrectExplanation": "Проверь наличие двоеточия и отступ команды внутри блока."
+        },
+        {
+          "id": "python.lesson_04.task_02",
+          "order": 2,
+          "type": "OUTPUT_PREDICTION",
+          "role": "REQUIRED",
+          "question": "Что выведет программа?",
+          "codeSnippet": "fuel = 40\nif fuel >= 50:\n    print(\"Можно лететь\")\nelse:\n    print(\"Нужно топливо\")",
+          "options": [
+            {
+              "id": "a",
+              "text": "Можно лететь"
+            },
+            {
+              "id": "b",
+              "text": "Нужно топливо"
+            },
+            {
+              "id": "c",
+              "text": "Обе строки"
+            }
+          ],
+          "correctOptionId": "b",
+          "correctExplanation": "Число 40 меньше 50, поэтому условие ложно и выполняется else.",
+          "incorrectExplanation": "Выполняется только ветка, соответствующая результату проверки."
+        },
+        {
+          "id": "python.lesson_04.task_03",
+          "order": 3,
+          "type": "CODE_COMPLETION",
+          "role": "REQUIRED",
+          "question": "Заполни условие: полёт разрешён, если топлива не меньше 50.",
+          "codeTemplate": "if fuel ____ 50:\n    print(\"Можно лететь\")",
+          "placeholder": "Например: >=",
+          "acceptedAnswers": [
+            ">="
+          ],
+          "comparisonMode": "TRIM_OUTER_WHITESPACE",
+          "correctExplanation": "Оператор >= проверяет, что значение больше или равно 50.",
+          "incorrectExplanation": "Нужна проверка «больше или равно», а не присваивание."
+        },
+        {
+          "id": "python.lesson_04.task_04",
+          "order": 4,
+          "type": "ORDER_STEPS",
+          "role": "REQUIRED",
+          "question": "Сначала задай запас, затем проверь его и выведи результат при достатке топлива.",
+          "steps": [
+            {
+              "id": "s1",
+          "text": "    print(\"Можно лететь\")"
+            },
+            {
+              "id": "s2",
+              "text": "if fuel >= 50:"
+            },
+            {
+              "id": "s3",
+              "text": "fuel = 80"
+            }
+          ],
+          "correctOrder": [
+            "s3",
+            "s2",
+            "s1"
+          ],
+          "correctExplanation": "Сначала переменная получает значение, затем условие проверяет его, после чего выполняется команда ветки.",
+          "incorrectExplanation": "Условие не может проверить fuel раньше, чем переменная получила значение."
+        },
+        {
+          "id": "python.lesson_04.task_05",
+          "order": 5,
+          "type": "OUTPUT_PREDICTION",
+          "role": "REINFORCEMENT",
+          "question": "Какую строку выведет проверка минимального запаса?",
+          "codeSnippet": "fuel = 50\nif fuel > 50:\n    print(\"Запаса достаточно\")\nelse:\n    print(\"Нужно пополнить\")",
+          "options": [
+            {
+              "id": "a",
+              "text": "Запаса достаточно"
+            },
+            {
+              "id": "b",
+              "text": "Нужно пополнить"
+            },
+            {
+              "id": "c",
+              "text": "Ничего"
+            }
+          ],
+          "correctOptionId": "b",
+          "correctExplanation": "50 не больше 50, поэтому условие с > ложно и срабатывает else.",
+          "incorrectExplanation": "Оператор > не включает равенство; при равных числах проверка ложна."
+        }
+      ]
+    },
+    {
+      "id": "python.lesson_05",
+      "order": 5,
+      "title": "Циклы",
+      "objective": "Повторять команды с помощью for и задавать диапазон через range().",
+      "theoryBlocks": [
+        {
+          "id": "python.lesson_05.theory_01",
+          "order": 1,
+          "title": "Повторяем команды циклом",
+          "text": "Цикл нужен, когда одну и ту же команду требуется выполнить несколько раз. Вместо копирования команды Python повторяет блок.",
+          "codeExample": "for i in range(3):\n    print(\"Старт!\")",
+          "expectedOutput": "Старт!\nСтарт!\nСтарт!",
+          "exampleExplanation": "range(3) задаёт три прохода, и на каждом выполняется команда print().",
+          "rememberNote": "Команды цикла записывают с отступом после двоеточия."
+        },
+        {
+          "id": "python.lesson_05.theory_02",
+          "order": 2,
+          "title": "Цикл for и range()",
+          "text": "Конструкция for получает значения по очереди из range(). В range(1, 4) начало включено, а верхняя граница 4 не включена.",
+          "codeExample": "for i in range(1, 4):\n    print(i)",
+          "expectedOutput": "1\n2\n3",
+          "exampleExplanation": "Переменная i последовательно получает 1, 2 и 3. Значение 4 уже не входит в диапазон.",
+          "rememberNote": "В range(начало, конец) конец не включается."
+        },
+        {
+          "id": "python.lesson_05.theory_03",
+          "order": 3,
+          "title": "Сколько будет повторений",
+          "text": "На каждом проходе переменная цикла получает следующее число диапазона. Тело выполняется один раз для каждого числа.",
+          "codeExample": "for i in range(2, 5):\n    print(i)",
+          "expectedOutput": "2\n3\n4",
+          "exampleExplanation": "В диапазоне три значения, значит тело цикла выполняется три раза.",
+          "rememberNote": "Чтобы узнать число повторений, перечисли значения range()."
+        }
+      ],
+      "tasks": [
+        {
+          "id": "python.lesson_05.task_01",
+          "order": 1,
+          "type": "SINGLE_CHOICE",
+          "role": "REQUIRED",
+          "question": "Как повторить сообщение «Проверка» три раза?",
+          "options": [
+            {
+              "id": "a",
+              "text": "for i in range(3):\n    print(\"Проверка\")"
+            },
+            {
+              "id": "b",
+              "text": "for i in range(3)\n    print(\"Проверка\")"
+            },
+            {
+              "id": "c",
+              "text": "for i in range(1):\n    print(\"Проверка\")"
+            }
+          ],
+          "correctOptionId": "a",
+          "correctExplanation": "range(3) задаёт три прохода, а тело цикла имеет отступ.",
+          "incorrectExplanation": "Проверь двоеточие, отступ и количество значений в range()."
+        },
+        {
+          "id": "python.lesson_05.task_02",
+          "order": 2,
+          "type": "OUTPUT_PREDICTION",
+          "role": "REQUIRED",
+          "question": "Что выведет программа?",
+          "codeSnippet": "for i in range(1, 4):\n    print(i)",
+          "options": [
+            {
+              "id": "a",
+              "text": "1\n2\n3"
+            },
+            {
+              "id": "b",
+              "text": "1\n2\n3\n4"
+            },
+            {
+              "id": "c",
+              "text": "0\n1\n2\n3"
+            }
+          ],
+          "correctOptionId": "a",
+          "correctExplanation": "Начало 1 входит в диапазон, а конец 4 не входит.",
+          "incorrectExplanation": "В range(1, 4) будут числа 1, 2 и 3."
+        },
+        {
+          "id": "python.lesson_05.task_03",
+          "order": 3,
+          "type": "CODE_COMPLETION",
+          "role": "REQUIRED",
+          "question": "Заполни конец диапазона, чтобы цикл вывел числа 1, 2 и 3.",
+          "codeTemplate": "for i in range(1, ____):\n    print(i)",
+          "placeholder": "Например: 4",
+          "acceptedAnswers": [
+            "4"
+          ],
+          "comparisonMode": "TRIM_OUTER_WHITESPACE",
+          "correctExplanation": "Конец диапазона не включается, поэтому для чисел до 3 нужно указать 4.",
+          "incorrectExplanation": "Укажи первое число, которое не должно попасть в вывод."
+        },
+        {
+          "id": "python.lesson_05.task_04",
+          "order": 4,
+          "type": "ORDER_STEPS",
+          "role": "REQUIRED",
+          "question": "Сначала задай начало счёта, затем запусти цикл и выведи номер на каждом проходе.",
+          "steps": [
+            {
+              "id": "s1",
+              "text": "for i in range(start, 4):"
+            },
+            {
+              "id": "s2",
+              "text": "start = 1"
+            },
+            {
+              "id": "s3",
+              "text": "    print(i)"
+            }
+          ],
+          "correctOrder": [
+            "s2",
+            "s1",
+            "s3"
+          ],
+          "correctExplanation": "Цикл использует start, а команда с отступом выполняется внутри него.",
+          "incorrectExplanation": "Сначала создай start, затем начни цикл, затем выполняй его тело."
+        },
+        {
+          "id": "python.lesson_05.task_05",
+          "order": 5,
+          "type": "SINGLE_CHOICE",
+          "role": "REINFORCEMENT",
+          "question": "Сколько раз выполнится тело цикла?",
+          "options": [
+            {
+              "id": "a",
+              "text": "3 раза"
+            },
+            {
+              "id": "b",
+              "text": "4 раза"
+            },
+            {
+              "id": "c",
+              "text": "5 раз"
+            }
+          ],
+          "correctOptionId": "b",
+          "correctExplanation": "Диапазон содержит 1, 2, 3 и 4 — всего четыре значения.",
+          "incorrectExplanation": "Посчитай все числа от начала до числа перед концом диапазона."
+        }
+      ]
+    },
+    {
+      "id": "python.lesson_06",
+      "order": 6,
+      "title": "Алгоритмические задачи",
+      "objective": "Собирать небольшие алгоритмы из переменных, вычислений, условий и циклов.",
+      "theoryBlocks": [
+        {
+          "id": "python.lesson_06.theory_01",
+          "order": 1,
+          "title": "Разбей задачу на шаги",
+          "text": "Сложную задачу проще решить по порядку: сохранить исходные данные, выполнить вычисление и показать результат.",
+          "codeExample": "fuel = 90\nused = 20\nremaining = fuel - used\nprint(remaining)",
+          "expectedOutput": "70",
+          "exampleExplanation": "Программа сохраняет запас и расход, вычисляет остаток и выводит его.",
+          "rememberNote": "Сначала найди данные, затем вычисли, после этого выведи ответ."
+        },
+        {
+          "id": "python.lesson_06.theory_02",
+          "order": 2,
+          "title": "Соедини переменные и условие",
+          "text": "Вычисленное значение можно проверить условием. Тогда программа выберет сообщение на основе результата вычисления.",
+          "codeExample": "remaining = 70\nif remaining >= 50:\n    print(\"Можно лететь\")\nelse:\n    print(\"Нужно топливо\")",
+          "expectedOutput": "Можно лететь",
+          "exampleExplanation": "Остаток 70 не меньше 50, поэтому выполняется ветка if.",
+          "rememberNote": "Условие может проверять значение, которое раньше вычислила программа."
+        },
+        {
+          "id": "python.lesson_06.theory_03",
+          "order": 3,
+          "title": "Объедини вычисление и цикл",
+          "text": "Знакомые конструкции можно сочетать: сначала вычислить число повторений, а затем выполнить действие для каждого значения цикла.",
+          "codeExample": "checks = 2 + 1\nfor i in range(checks):\n    print(\"Проверка\")",
+          "expectedOutput": "Проверка\nПроверка\nПроверка",
+          "exampleExplanation": "Сначала checks получает значение 3, затем цикл выполняет команду три раза.",
+          "rememberNote": "В итоговой программе соблюдай порядок: вычисление перед использованием."
+        }
+      ],
+      "tasks": [
+        {
+          "id": "python.lesson_06.task_01",
+          "order": 1,
+          "type": "SINGLE_CHOICE",
+          "role": "REQUIRED",
+          "question": "Какой алгоритм проверит, хватит ли топлива после расхода 20 единиц, если нужно не меньше 50?",
+          "options": [
+            {
+              "id": "a",
+              "text": "fuel = 80\nremaining = fuel - 20\nif remaining >= 50:\n    print(\"Можно лететь\")"
+            },
+            {
+              "id": "b",
+              "text": "if fuel >= 50:\n    remaining = fuel - 20\n    print(\"Можно лететь\")"
+            },
+            {
+              "id": "c",
+              "text": "remaining = fuel - 20\nif remaining = 50:\n    print(\"Можно лететь\")"
+            }
+          ],
+          "correctOptionId": "a",
+          "correctExplanation": "Сначала вычисляется остаток, затем он сравнивается с минимальным запасом.",
+          "incorrectExplanation": "Вычисление должно предшествовать проверке, а для сравнения используй >=."
+        },
+        {
+          "id": "python.lesson_06.task_02",
+          "order": 2,
+          "type": "OUTPUT_PREDICTION",
+          "role": "REQUIRED",
+          "question": "Что выведет программа?",
+          "codeSnippet": "fuel = 70\nused = 15\nremaining = fuel - used\nif remaining >= 50:\n    print(\"Можно лететь\")\nelse:\n    print(\"Нужно топливо\")",
+          "options": [
+            {
+              "id": "a",
+              "text": "Можно лететь"
+            },
+            {
+              "id": "b",
+              "text": "Нужно топливо"
+            },
+            {
+              "id": "c",
+              "text": "85"
+            }
+          ],
+          "correctOptionId": "a",
+          "correctExplanation": "После расхода остаётся 55, а это не меньше 50.",
+          "incorrectExplanation": "Сначала вычисли 70 - 15, затем проверь результат условия."
+        },
+        {
+          "id": "python.lesson_06.task_03",
+          "order": 3,
+          "type": "CODE_COMPLETION",
+          "role": "REQUIRED",
+          "question": "Вставь оператор, чтобы вычислить остаток топлива после расхода.",
+          "codeTemplate": "remaining = fuel ____ used",
+          "placeholder": "Например: -",
+          "acceptedAnswers": [
+            "-"
+          ],
+          "comparisonMode": "TRIM_OUTER_WHITESPACE",
+          "correctExplanation": "Чтобы найти остаток после расхода, нужно вычесть использованное количество.",
+          "incorrectExplanation": "Выбери операцию, которая уменьшает исходный запас."
+        },
+        {
+          "id": "python.lesson_06.task_04",
+          "order": 4,
+          "type": "ORDER_STEPS",
+          "role": "REQUIRED",
+          "question": "Собери программу: сохрани запас, вычисли остаток, проверь условие и выведи сообщение.",
+          "steps": [
+            {
+              "id": "s1",
+              "text": "    print(\"Можно лететь\")"
+            },
+            {
+              "id": "s2",
+              "text": "if remaining >= 50:"
+            },
+            {
+              "id": "s3",
+              "text": "remaining = fuel - 20"
+            },
+            {
+              "id": "s4",
+              "text": "fuel = 80"
+            }
+          ],
+          "correctOrder": [
+            "s4",
+            "s3",
+            "s2",
+            "s1"
+          ],
+          "correctExplanation": "Переменные должны получить значения до вычисления, а результат — до вывода.",
+          "incorrectExplanation": "Поставь присваивания перед строкой, которая использует их."
+        },
+        {
+          "id": "python.lesson_06.task_05",
+          "order": 5,
+          "type": "SINGLE_CHOICE",
+          "role": "REINFORCEMENT",
+          "question": "Какой порядок действий посчитает проверки по числу отсеков?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Сначала запустить range(checks), затем присвоить checks = 3"
+            },
+            {
+              "id": "b",
+              "text": "Сначала присвоить checks = 3, затем выполнить for i in range(checks)"
+            },
+            {
+              "id": "c",
+              "text": "Сначала вывести i, затем создать цикл"
+            }
+          ],
+          "correctOptionId": "b",
+          "correctExplanation": "Циклу нужно знать значение checks до начала повторений.",
+          "incorrectExplanation": "Переменную нужно создать до того, как цикл использует её."
+        }
+      ]
     }
   ]
 }

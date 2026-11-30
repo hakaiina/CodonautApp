@@ -28,7 +28,8 @@ data class LessonUiState(
     val answeredTask: TaskContent? = null,
     val explanation: String? = null,
     val xpAwarded: Int = 0,
-    val isSubmitting: Boolean = false
+    val isSubmitting: Boolean = false,
+    val completionError: String? = null
 )
 
 class LessonViewModel(
@@ -102,10 +103,43 @@ class LessonViewModel(
     fun continueAfterAnswer() {
         val state = mutableState.value
         val run = state.run ?: return
+        if (state.isSubmitting) return
         viewModelScope.launch {
-            val updated = learning.continueAfterFeedback(run)
-            mutableState.value = state.copy(run = updated, answerCorrect = null,
-                answeredTask = null, explanation = null, xpAwarded = 0, isSubmitting = false)
+            val task = state.answeredTask
+            val requiredCount = state.lesson?.tasks?.count { it.role == TaskRole.REQUIRED } ?: 0
+            val isFinalCorrectAnswer = state.answerCorrect == true &&
+                task?.role == TaskRole.REQUIRED && requiredCount > 0 &&
+                run.taskOrder == requiredCount - 1
+            if (isFinalCorrectAnswer) {
+                mutableState.value = state.copy(isSubmitting = true, completionError = null)
+                runCatching { learning.completeLesson(run, requiredCount) }
+                    .onSuccess { result ->
+                        mutableState.value = state.copy(
+                            run = result.run,
+                            xpAwarded = result.xpAwarded,
+                            answerCorrect = null,
+                            answeredTask = null,
+                            explanation = null,
+                            isSubmitting = false,
+                            completionError = null
+                        )
+                    }
+                    .onFailure {
+                        mutableState.value = mutableState.value.copy(
+                            isSubmitting = false,
+                            completionError = "Не удалось сохранить завершение урока. Нажми «Продолжить», чтобы повторить попытку."
+                        )
+                    }
+            } else {
+                runCatching { learning.continueAfterFeedback(run) }
+                    .onSuccess { updated -> mutableState.value = state.copy(run = updated,
+                        answerCorrect = null, answeredTask = null, explanation = null,
+                        xpAwarded = 0, isSubmitting = false, completionError = null) }
+                    .onFailure {
+                        mutableState.value = state.copy(isSubmitting = false,
+                            completionError = "Не удалось сохранить прогресс. Нажми «Продолжить», чтобы повторить попытку.")
+                    }
+            }
         }
     }
 

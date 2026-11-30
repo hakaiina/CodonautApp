@@ -53,6 +53,10 @@ class LocalLearningRepository(private val database: CodonautDatabase) {
             return@withTransaction AnswerSaveResult(updated, 0)
         }
 
+        require(requiredTaskCount > 0 && run.taskOrder < requiredTaskCount) {
+            "Все обязательные задания уже выполнены"
+        }
+
         if (!correct) {
             val misses = run.wrongAttempts + 1
             val pending = misses >= 2 && !run.reinforcementOffered
@@ -64,20 +68,12 @@ class LocalLearningRepository(private val database: CodonautDatabase) {
         }
 
         val nextOrder = run.taskOrder + 1
-        if (nextOrder < requiredTaskCount) {
-            val updated = run.copy(taskOrder = nextOrder, wrongAttempts = 0, reinforcementPending = false)
-                .also { runs.update(it) }
-            return@withTransaction AnswerSaveResult(updated, 0)
-        }
-
-        progress.insertIfAbsent(LessonProgressEntity(run.profileId, run.lessonId))
-        val newlyCompleted = progress.completeIfNotCompleted(
-            profileId = run.profileId, lessonId = run.lessonId,
-            completedAt = System.currentTimeMillis(), xpEarned = 50
-        ) == 1
-        val updated = run.copy(phase = "COMPLETE", completedAt = System.currentTimeMillis())
-            .also { runs.update(it) }
-        AnswerSaveResult(updated, LearningProgressRules.completionReward(newlyCompleted))
+        val updated = run.copy(
+            taskOrder = if (nextOrder < requiredTaskCount) nextOrder else run.taskOrder,
+            wrongAttempts = 0,
+            reinforcementPending = false
+        ).also { runs.update(it) }
+        AnswerSaveResult(updated, 0)
     }
 
     suspend fun continueAfterFeedback(run: LessonRunEntity): LessonRunEntity {
@@ -86,5 +82,23 @@ class LocalLearningRepository(private val database: CodonautDatabase) {
             phase = "REINFORCEMENT", reinforcementPending = false,
             reinforcementOffered = true
         ).also { runs.update(it) }
+    }
+
+    /** Completes a run only after the learner confirms the final answer feedback. */
+    suspend fun completeLesson(run: LessonRunEntity, requiredTaskCount: Int): AnswerSaveResult = database.withTransaction {
+        val persistedRun = runs.getById(run.runId) ?: error("Прохождение урока не найдено")
+        if (persistedRun.phase == "COMPLETE") return@withTransaction AnswerSaveResult(persistedRun, 0)
+        require(persistedRun == run && run.phase == "TASK" && requiredTaskCount > 0 &&
+            run.taskOrder == requiredTaskCount - 1) { "Состояние урока изменилось" }
+        progress.insertIfAbsent(LessonProgressEntity(run.profileId, run.lessonId))
+        val newlyCompleted = progress.completeIfNotCompleted(
+            profileId = run.profileId,
+            lessonId = run.lessonId,
+            completedAt = System.currentTimeMillis(),
+            xpEarned = 50
+        ) == 1
+        val completed = run.copy(phase = "COMPLETE", completedAt = System.currentTimeMillis())
+            .also { runs.update(it) }
+        AnswerSaveResult(completed, LearningProgressRules.completionReward(newlyCompleted))
     }
 }
