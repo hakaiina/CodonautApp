@@ -1,5 +1,7 @@
 package ru.codonaut.app.features.auth.login
 
+import ru.codonaut.app.core.ui.theme.scaledAppTextSize
+
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -8,6 +10,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
@@ -78,9 +81,9 @@ private fun LoginContent(
     onRegistrationClick: () -> Unit,
     onPasswordReset: () -> Unit,
 ) {
-    val fieldColor = Color(0xFFC4BFBA)
-    val guestButtonColor = Color(0xFF7D9C98)
-    val registrationColor = Color(0xFF6658F5)
+    val fieldColor = CodonautColors.FieldSurface
+    val guestButtonColor = CodonautColors.GuestButton
+    val registrationColor = CodonautColors.PurpleAccent
 
     BoxWithConstraints(
         modifier = Modifier
@@ -155,7 +158,7 @@ private fun LoginContent(
                     )
                     .padding(vertical = 6.dp),
                 textAlign = TextAlign.End,
-                fontSize = 14.sp,
+                fontSize = 14.sp.scaledAppTextSize(),
                 fontWeight = FontWeight.Medium,
                 color = registrationColor
             )
@@ -166,7 +169,7 @@ private fun LoginContent(
                 Text(
                     text = state.passwordResetMessage,
                     style = MaterialTheme.typography.bodySmall,
-                    color = CodonautColors.DarkCocoa
+                    color = CodonautColors.CardText
                 )
             }
 
@@ -187,17 +190,17 @@ private fun LoginContent(
                 enabled = !state.isLoading,
                 modifier = Modifier
                     .fillMaxWidth()
-                    .height(50.dp),
+                    .heightIn(min = 50.dp),
                 shape = RoundedCornerShape(11.dp),
                 colors = ButtonDefaults.buttonColors(
                     containerColor = CodonautColors.DeepTeal,
-                    contentColor = Color.White
+                    contentColor = CodonautColors.OnTeal
                 )
             ) {
                 if (state.isLoading) {
                     CircularProgressIndicator(
                         modifier = Modifier.size(20.dp),
-                        color = Color.White,
+                        color = CodonautColors.OnTeal,
                         strokeWidth = 2.dp
                     )
                 } else {
@@ -215,11 +218,11 @@ private fun LoginContent(
                 enabled = !state.isLoading,
                 modifier = Modifier
                     .fillMaxWidth()
-                    .height(50.dp),
+                    .heightIn(min = 50.dp),
                 shape = RoundedCornerShape(11.dp),
                 colors = ButtonDefaults.buttonColors(
                     containerColor = guestButtonColor,
-                    contentColor = Color.White
+                    contentColor = CodonautColors.OnGuestButton
                 )
             ) {
                 Text(
@@ -241,7 +244,7 @@ private fun LoginContent(
         ) {
             Text(
                 text = "Нет аккаунта?",
-                fontSize = 14.sp,
+                fontSize = 14.sp.scaledAppTextSize(),
                 color = CodonautColors.EspressoBlack
             )
 
@@ -251,7 +254,7 @@ private fun LoginContent(
                     enabled = !state.isLoading,
                     onClick = onRegistrationClick
                 ),
-                fontSize = 14.sp,
+                fontSize = 14.sp.scaledAppTextSize(),
                 fontWeight = FontWeight.SemiBold,
                 color = registrationColor
             )

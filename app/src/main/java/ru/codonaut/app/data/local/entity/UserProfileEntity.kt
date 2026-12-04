@@ -26,6 +26,9 @@ data class UserProfileEntity(
     @ColumnInfo(name = "nickname")
     val nickname: String? = null,
 
+    @ColumnInfo(name = "avatar_path")
+    val avatarPath: String? = null,
+
     @ColumnInfo(name = "created_at")
     val createdAt: Long
 )

@@ -1,5 +1,7 @@
 package ru.codonaut.app.features.progress
 
+import ru.codonaut.app.core.ui.theme.scaledAppTextSize
+
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -92,8 +94,8 @@ private fun ProgressScreenContent(
             Text(
                 text = "По языкам",
                 fontFamily = Rubik,
-                fontSize = 15.sp,
-                lineHeight = 19.sp,
+                fontSize = 15.sp.scaledAppTextSize(),
+                lineHeight = 19.sp.scaledAppTextSize(),
                 fontWeight = FontWeight.Bold,
                 color = CodonautColors.EspressoBlack
             )
@@ -114,7 +116,7 @@ private fun ProgressScreenContent(
 @Composable
 private fun ProgressHeader() {
     Row(
-        modifier = Modifier.fillMaxWidth().height(117.dp),
+        modifier = Modifier.fillMaxWidth().heightIn(min = 117.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
         Column(
@@ -124,18 +126,18 @@ private fun ProgressHeader() {
             Text(
                 text = "Твой прогресс",
                 fontFamily = Rubik,
-                fontSize = 21.sp,
-                lineHeight = 25.sp,
+                fontSize = 21.sp.scaledAppTextSize(),
+                lineHeight = 25.sp.scaledAppTextSize(),
                 fontWeight = FontWeight.Bold,
                 color = CodonautColors.EspressoBlack,
-                maxLines = 1,
+                maxLines = 2,
                 overflow = TextOverflow.Ellipsis
             )
             Text(
                 text = "Растёшь с каждым решением.\nПродолжай учиться, чтобы становиться лучше — курс на новые языки и орбиты!",
                 fontFamily = Rubik,
-                fontSize = 11.sp,
-                lineHeight = 14.sp,
+                fontSize = 11.sp.scaledAppTextSize(),
+                lineHeight = 14.sp.scaledAppTextSize(),
                 color = CodonautColors.MochaGray
             )
         }
@@ -162,8 +164,8 @@ private fun OverallLevelCard(state: ProgressUiState) {
                 text = "ОБЩИЙ УРОВЕНЬ",
                 modifier = Modifier.weight(1f),
                 fontFamily = Rubik,
-                fontSize = 8.sp,
-                lineHeight = 10.sp,
+                fontSize = 8.sp.scaledAppTextSize(),
+                lineHeight = 10.sp.scaledAppTextSize(),
                 fontWeight = FontWeight.Bold,
                 color = CodonautColors.WarmStone
             )
@@ -173,17 +175,17 @@ private fun OverallLevelCard(state: ProgressUiState) {
                     .background(CodonautColors.Amber)
                     .padding(horizontal = 15.dp, vertical = 5.dp),
                 fontFamily = Rubik,
-                fontSize = 9.sp,
-                lineHeight = 11.sp,
+                fontSize = 9.sp.scaledAppTextSize(),
+                lineHeight = 11.sp.scaledAppTextSize(),
                 fontWeight = FontWeight.Bold,
-                color = CodonautColors.EspressoBlack
+                color = CodonautColors.OnAmber
             )
         }
         Text(
             text = "Уровень ${state.level.toString().padStart(2, '0')}",
             fontFamily = Rubik,
-            fontSize = 16.sp,
-            lineHeight = 19.sp,
+            fontSize = 16.sp.scaledAppTextSize(),
+            lineHeight = 19.sp.scaledAppTextSize(),
             fontWeight = FontWeight.Bold,
             color = CodonautColors.SoftCream
         )
@@ -206,8 +208,8 @@ private fun OverallLevelCard(state: ProgressUiState) {
             text = if (state.totalXp == 0L) "Начни первый урок, чтобы открыть прогресс"
             else "До следующего уровня — ${150 - state.xpIntoLevel} XP",
             fontFamily = Rubik,
-            fontSize = 8.sp,
-            lineHeight = 10.sp,
+            fontSize = 8.sp.scaledAppTextSize(),
+            lineHeight = 10.sp.scaledAppTextSize(),
             color = CodonautColors.WarmStone
         )
     }
@@ -235,12 +237,12 @@ private fun OverallStats(state: ProgressUiState) {
 private fun StatCard(value: String, label: String, valueColor: Color, modifier: Modifier = Modifier) {
     Column(
         modifier = modifier.height(60.dp).clip(RoundedCornerShape(14.dp))
-            .background(CodonautColors.SoftCream).padding(horizontal = 15.dp, vertical = 8.dp),
+            .background(CodonautColors.CardSurface).padding(horizontal = 15.dp, vertical = 8.dp),
         verticalArrangement = Arrangement.spacedBy(2.dp)
     ) {
-        Text(value, fontFamily = Rubik, fontSize = 18.sp, lineHeight = 20.sp,
+        Text(value, fontFamily = Rubik, fontSize = 18.sp.scaledAppTextSize(), lineHeight = 20.sp.scaledAppTextSize(),
             fontWeight = FontWeight.Bold, color = valueColor)
-        Text(label, fontFamily = Rubik, fontSize = 8.sp, lineHeight = 10.sp,
+        Text(label, fontFamily = Rubik, fontSize = 8.sp.scaledAppTextSize(), lineHeight = 10.sp.scaledAppTextSize(),
             color = CodonautColors.MochaGray)
     }
 }
@@ -248,8 +250,8 @@ private fun StatCard(value: String, label: String, valueColor: Color, modifier: 
 @Composable
 private fun LanguageProgressRow(progress: LanguageProgressUiModel) {
     Row(
-        modifier = Modifier.fillMaxWidth().height(54.dp)
-            .clip(RoundedCornerShape(13.dp)).background(CodonautColors.SoftCream)
+        modifier = Modifier.fillMaxWidth().heightIn(min = 54.dp)
+            .clip(RoundedCornerShape(13.dp)).background(CodonautColors.CardSurface)
             .padding(horizontal = 5.dp, vertical = 6.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
@@ -266,8 +268,8 @@ private fun LanguageProgressRow(progress: LanguageProgressUiModel) {
             Text(
                 text = progress.language.displayName,
                 fontFamily = Rubik,
-                fontSize = 11.sp,
-                lineHeight = 13.sp,
+                fontSize = 11.sp.scaledAppTextSize(),
+                lineHeight = 13.sp.scaledAppTextSize(),
                 fontWeight = FontWeight.Bold,
                 color = CodonautColors.EspressoBlack,
                 maxLines = 1,
@@ -276,8 +278,8 @@ private fun LanguageProgressRow(progress: LanguageProgressUiModel) {
             Text(
                 text = "${progress.completedLessons} ${russianLessonWord(progress.completedLessons)} · ${progress.xp} XP",
                 fontFamily = Rubik,
-                fontSize = 8.sp,
-                lineHeight = 10.sp,
+                fontSize = 8.sp.scaledAppTextSize(),
+                lineHeight = 10.sp.scaledAppTextSize(),
                 color = CodonautColors.MochaGray,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis
@@ -309,12 +311,12 @@ private fun LearningTipCard(
     onOpenCourseMap: (String) -> Unit
 ) {
     val enabled = !allLessonsCompleted && nextAvailableLanguage != null
-    val titleColor = if (enabled) CodonautColors.SoftCream else CodonautColors.EspressoBlack
-    val detailColor = if (enabled) CodonautColors.WarmStone else CodonautColors.MochaGray
+    val titleColor = if (enabled) CodonautColors.OnTeal else CodonautColors.EspressoBlack
+    val detailColor = if (enabled) CodonautColors.OnTealSecondary else CodonautColors.MochaGray
     Row(
         modifier = Modifier.fillMaxWidth().heightIn(min = 60.dp)
             .clip(RoundedCornerShape(14.dp))
-            .background(if (enabled) CodonautColors.DeepTeal else CodonautColors.SoftCream)
+            .background(if (enabled) CodonautColors.DeepTeal else CodonautColors.CardSurface)
             .then(if (!enabled) Modifier.border(1.dp, CodonautColors.Outline, RoundedCornerShape(14.dp)) else Modifier)
             .clickable(
                 enabled = enabled,
@@ -332,8 +334,8 @@ private fun LearningTipCard(
             Text(
                 "→",
                 fontFamily = Rubik,
-                fontSize = 16.sp,
-                lineHeight = 17.sp,
+                fontSize = 16.sp.scaledAppTextSize(),
+                lineHeight = 17.sp.scaledAppTextSize(),
                 fontWeight = FontWeight.Bold,
                 color = if (enabled) CodonautColors.EspressoBlack else CodonautColors.MochaGray,
                 modifier = Modifier.offset(y = (-3).dp)
@@ -350,8 +352,8 @@ private fun LearningTipCard(
                     else -> "Начни первый урок"
                 },
                 fontFamily = Rubik,
-                fontSize = 11.sp,
-                lineHeight = 14.sp,
+                fontSize = 11.sp.scaledAppTextSize(),
+                lineHeight = 14.sp.scaledAppTextSize(),
                 fontWeight = FontWeight.Bold,
                 color = titleColor,
                 maxLines = 1,
@@ -364,8 +366,8 @@ private fun LearningTipCard(
                     else -> "Выбери курс и начни обучение."
                 },
                 fontFamily = Rubik,
-                fontSize = 9.sp,
-                lineHeight = 12.sp,
+                fontSize = 9.sp.scaledAppTextSize(),
+                lineHeight = 12.sp.scaledAppTextSize(),
                 color = detailColor,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis
@@ -375,10 +377,10 @@ private fun LearningTipCard(
             Text(
                 text = "›",
                 fontFamily = Rubik,
-                fontSize = 25.sp,
-                lineHeight = 25.sp,
+                fontSize = 25.sp.scaledAppTextSize(),
+                lineHeight = 25.sp.scaledAppTextSize(),
                 fontWeight = FontWeight.Medium,
-                color = CodonautColors.SoftCream
+                color = CodonautColors.OnTeal
             )
         }
     }

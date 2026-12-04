@@ -191,7 +191,7 @@ fun SessionDebugScreen(
 
                 Card(
                     modifier = Modifier.fillMaxWidth(),
-                    colors = CardDefaults.cardColors(containerColor = CodonautColors.SoftCream)
+                    colors = CardDefaults.cardColors(containerColor = CodonautColors.CardSurface)
                 ) {
                     Column(
                         modifier = Modifier.padding(18.dp),

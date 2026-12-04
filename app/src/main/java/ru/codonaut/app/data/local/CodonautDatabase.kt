@@ -25,7 +25,7 @@ import ru.codonaut.app.data.local.entity.LessonRunEntity
         TaskAttemptEntity::class,
         LessonRunEntity::class
     ],
-    version = 2,
+    version = 3,
     exportSchema = true
 )
 

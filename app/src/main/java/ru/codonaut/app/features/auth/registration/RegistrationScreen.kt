@@ -1,5 +1,7 @@
 package ru.codonaut.app.features.auth.registration
 
+import ru.codonaut.app.core.ui.theme.scaledAppTextSize
+
 import android.annotation.SuppressLint
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -12,6 +14,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
@@ -85,8 +88,8 @@ private fun RegistrationContent(
     onRegister: () -> Unit,
     onBackClick: () -> Unit
 ) {
-    val fieldColor = Color(0xFFC4BFBA)
-    val loginLinkColor = Color(0xFF6658F5)
+    val fieldColor = CodonautColors.FieldSurface
+    val loginLinkColor = CodonautColors.PurpleAccent
 
     BoxWithConstraints(
         modifier = Modifier
@@ -186,17 +189,17 @@ private fun RegistrationContent(
                 enabled = !state.isLoading,
                 modifier = Modifier
                     .fillMaxWidth()
-                    .height(52.dp),
+                    .heightIn(min = 52.dp),
                 shape = RoundedCornerShape(11.dp),
                 colors = ButtonDefaults.buttonColors(
                     containerColor = CodonautColors.DeepTeal,
-                    contentColor = Color.White
+                    contentColor = CodonautColors.OnTeal
                 )
             ) {
                 if (state.isLoading) {
                     CircularProgressIndicator(
                         modifier = Modifier.size(20.dp),
-                        color = Color.White,
+                        color = CodonautColors.OnTeal,
                         strokeWidth = 2.dp
                     )
                 } else {
@@ -220,7 +223,7 @@ private fun RegistrationContent(
             ) {
                 Text(
                     text = "Уже есть аккаунт? ",
-                    fontSize = 14.sp,
+                    fontSize = 14.sp.scaledAppTextSize(),
                     color = CodonautColors.EspressoBlack
                 )
 
@@ -230,7 +233,7 @@ private fun RegistrationContent(
                         enabled = !state.isLoading,
                         onClick = onBackClick
                     ),
-                    fontSize = 14.sp,
+                    fontSize = 14.sp.scaledAppTextSize(),
                     fontWeight = FontWeight.SemiBold,
                     color = loginLinkColor
                 )

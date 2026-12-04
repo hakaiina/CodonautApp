@@ -5,7 +5,7 @@
     <string name="onboarding_title_2">Учись, играя</string>
     <string name="onboarding_description_2">Выполняй задания, открывай новые планеты и получай ценные призы</string>
     <string name="onboarding_title_3">Твоя траектория\nобучения</string>
-    <string name="onboarding_description_3">Получай задания по своему уровню и разбирай ошибки с помощью ИИ</string>
+    <string name="onboarding_description_3">Занимайся по своему уровню и мгновенно проверяй решения</string>
     <string name="onboarding_next">Далее</string>
     <string name="onboarding_start">Начать</string>
     <string name="onboarding_skip">Пропустить</string>
@@ -48,6 +48,15 @@
     <string name="home_no_recommendation">Рекомендаций пока нет</string>
     <string name="home_recommendation_coming_soon">Они появятся, когда начнется обучение</string>
     <string name="home_open_recommendation">Открыть рекомендацию</string>
+    <string name="home_recommendation_review">Рекомендуем повторить</string>
+    <string name="home_recommendation_continue">Продолжай обучение</string>
+    <string name="home_recommendation_start">Начни своё путешествие</string>
+    <string name="home_recommendation_complete">Отличный результат!</string>
+    <string name="home_recommendation_choose_language">Выбери направление</string>
+    <string name="home_recommendation_repeat_action">Повторить урок</string>
+    <string name="home_recommendation_start_action">Начать урок</string>
+    <string name="home_recommendation_begin_action">Начать обучение</string>
+    <string name="home_recommendation_choose_action">Выбрать языки</string>
     <string name="home_section_coming_soon">Этот раздел скоро появится</string>
     <string name="home_loading">Загружаем данные профиля…</string>
     <string name="main_nav_learning">Обучение</string>

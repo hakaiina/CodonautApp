@@ -1,6 +1,7 @@
 package ru.codonaut.app.features.home
 
 import ru.codonaut.app.domain.model.ProgrammingLanguage
+import ru.codonaut.app.domain.usecase.RecommendationKind
 
 data class HomeUiState(
     val isLoading: Boolean = true,
@@ -42,6 +43,9 @@ data class CurrentLessonUiModel(
 )
 
 data class RecommendationUiModel(
-    val topic: String,
+    val kind: RecommendationKind,
+    val language: ProgrammingLanguage?,
+    val topic: String?,
+    val lessonId: String?,
     val description: String
 )

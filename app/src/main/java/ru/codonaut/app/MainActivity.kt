@@ -35,6 +35,14 @@ import ru.codonaut.app.features.learning.CourseMapScreen
 import ru.codonaut.app.features.learning.LessonScreen
 import ru.codonaut.app.features.home.MainSection
 import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.produceState
+import androidx.compose.runtime.SideEffect
+import androidx.compose.foundation.isSystemInDarkTheme
+import androidx.core.view.WindowCompat
+import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.collect
+import ru.codonaut.app.data.local.preferences.AppThemeMode
+import ru.codonaut.app.data.local.preferences.LessonTextSize
 
 private data object OnboardingRoute
 private data object LoginRoute
@@ -52,8 +60,34 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
 
         setContent {
-            CodonautTheme {
-                CodonautNavigation()
+            val settings = (application as CodonautApplication).container.appSettingsPreferences
+            val appearance by produceState<Pair<LessonTextSize, AppThemeMode>?>(initialValue = null, settings) {
+                settings.lessonTextSize.combine(settings.themeMode) { textSize, themeMode -> textSize to themeMode }
+                    .collect { value = it }
+            }
+            val systemDark = isSystemInDarkTheme()
+            val resolvedDark = when (appearance?.second ?: AppThemeMode.SYSTEM) {
+                AppThemeMode.LIGHT -> false
+                AppThemeMode.DARK -> true
+                AppThemeMode.SYSTEM -> systemDark
+            }
+            SideEffect {
+                WindowCompat.getInsetsController(window, window.decorView).apply {
+                    isAppearanceLightStatusBars = !resolvedDark
+                    isAppearanceLightNavigationBars = !resolvedDark
+                }
+            }
+            CodonautTheme(
+                textSize = appearance?.first ?: LessonTextSize.MEDIUM,
+                themeMode = appearance?.second ?: AppThemeMode.SYSTEM
+            ) {
+                if (appearance == null) {
+                    Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+                        CircularProgressIndicator()
+                    }
+                } else {
+                    CodonautNavigation()
+                }
             }
         }
     }
@@ -219,6 +253,9 @@ private fun CodonautNavigation() {
                         },
                         onRegisterGuest = {
                             navigateTo(RegistrationRoute)
+                        },
+                        onSignInGuest = {
+                            navigateTo(LoginRoute)
                         },
                         selectedSection = mainSection,
                         onSectionSelected = { mainSection = it },
