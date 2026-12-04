@@ -1,5 +1,7 @@
 package ru.codonaut.app.features.learning
 
+import ru.codonaut.app.core.ui.theme.scaledAppTextSize
+
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
@@ -58,10 +60,15 @@ fun CourseMapScreen(
     val firstAvailable = LessonAccessRules.firstAvailable(state.lessons, completed)
     val defaultSelection = firstAvailable ?: state.lessons.lastOrNull { it.id in completed }
     var selectedId by remember(languageId) { mutableStateOf<String?>(defaultSelection?.id) }
+    var previousAvailableId by remember(languageId) { mutableStateOf(defaultSelection?.id) }
     LaunchedEffect(firstAvailable?.id, state.lessons, completed) {
-        if (selectedId == null || state.lessons.none { it.id == selectedId }) {
+        val availableId = firstAvailable?.id
+        if (selectedId == null || state.lessons.none { it.id == selectedId } ||
+            (availableId != null && previousAvailableId != null && availableId != previousAvailableId)
+        ) {
             selectedId = (firstAvailable ?: state.lessons.lastOrNull { it.id in completed })?.id
         }
+        previousAvailableId = availableId
     }
     val resolvedSelectionId = selectedId ?: defaultSelection?.id
     val selected = state.lessons.firstOrNull { it.id == resolvedSelectionId }
@@ -110,10 +117,11 @@ fun CourseMapScreen(
                 Modifier
                     .align(Alignment.TopStart)
                     .padding(start = 3.dp, top = 3.dp),
-                style = MaterialTheme.typography.labelSmall.copy(fontSize = 9.sp),
+                style = MaterialTheme.typography.labelSmall.copy(fontSize = 9.sp.scaledAppTextSize()),
                 fontWeight = FontWeight.Bold,
                 color = CodonautColors.WarmStone
             )
+            val mapPathColor = CodonautColors.WarmStone
             Canvas(Modifier.fillMaxSize()) {
                 val path = Path().apply {
                     moveTo(points.first().x.toPx(), points.first().y.toPx())
@@ -140,7 +148,7 @@ fun CourseMapScreen(
                 }
                 drawPath(
                     path,
-                    color = CodonautColors.WarmStone,
+                    color = mapPathColor,
                     style = androidx.compose.ui.graphics.drawscope.Stroke(1.5.dp.toPx())
                 )
             }
@@ -234,7 +242,7 @@ fun CourseMapScreen(
                         color = Color.White,
                         fontFamily = Rubik,
                         fontWeight = FontWeight.Bold,
-                        fontSize = 32.sp,
+                        fontSize = 32.sp.scaledAppTextSize(),
                         style = MaterialTheme.typography.displaySmall.copy(
                             shadow = Shadow(
                                 Color.Black.copy(.65f),
@@ -252,7 +260,7 @@ fun CourseMapScreen(
                 .fillMaxWidth()
                 .padding(top = 0.dp, bottom = 0.dp)
                 .shadow(5.dp, RoundedCornerShape(18.dp))
-                .background(CodonautColors.SoftCream, RoundedCornerShape(18.dp))
+                .background(CodonautColors.CardSurface, RoundedCornerShape(18.dp))
                 .padding(horizontal = 14.dp, vertical = 11.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.spacedBy(5.dp)
@@ -270,10 +278,10 @@ fun CourseMapScreen(
             } else if (selected != null) {
                 Text(
                     selected.title,
-                    maxLines = 1,
+                    maxLines = 2,
                     overflow = TextOverflow.Ellipsis,
                     textAlign = TextAlign.Center,
-                    style = MaterialTheme.typography.titleMedium.copy(fontSize = 18.sp),
+                    style = MaterialTheme.typography.titleMedium.copy(fontSize = 18.sp.scaledAppTextSize()),
                     fontFamily = Rubik,
                     fontWeight = FontWeight.Bold,
                     color = CodonautColors.EspressoBlack
@@ -283,7 +291,7 @@ fun CourseMapScreen(
                     enabled = selectedDone || selected.id == firstAvailable?.id,
                     modifier = Modifier
                         .width(205.dp)
-                        .height(41.dp),
+                        .heightIn(min = 48.dp),
                     shape = RoundedCornerShape(13.dp),
                     contentPadding = PaddingValues(0.dp),
                     colors = ButtonDefaults.buttonColors(containerColor = CodonautColors.DeepTeal)
@@ -292,8 +300,8 @@ fun CourseMapScreen(
                         if (selectedDone) "Повторить урок" else "Начать уровень",
                         fontFamily = Rubik,
                         fontWeight = FontWeight.Bold,
-                        fontSize = 14.sp,
-                        color = Color.White
+                        fontSize = 14.sp.scaledAppTextSize(),
+                        color = CodonautColors.OnTeal
                     )
                 }
             } else {

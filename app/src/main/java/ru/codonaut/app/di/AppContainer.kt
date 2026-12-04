@@ -5,7 +5,9 @@ import androidx.room.Room
 import androidx.room.migration.Migration
 import androidx.sqlite.db.SupportSQLiteDatabase
 import ru.codonaut.app.data.local.CodonautDatabase
+import ru.codonaut.app.data.local.ProfileAvatarStorage
 import ru.codonaut.app.data.local.preferences.ProfilePreferences
+import ru.codonaut.app.data.local.preferences.AppSettingsPreferences
 import ru.codonaut.app.data.repository.LocalProfileRepository
 import ru.codonaut.app.data.repository.LocalSessionRepository
 import ru.codonaut.app.domain.repository.ProfileRepository
@@ -30,13 +32,17 @@ import ru.codonaut.app.data.repository.LocalLearningRepository
 class AppContainer(context: Context) {
     private val appContext = context.applicationContext
 
+    val profileAvatarStorage: ProfileAvatarStorage by lazy {
+        ProfileAvatarStorage(appContext.filesDir)
+    }
+
     // by lazy - ленивая инициализация, объект создаётся только при первом обращении к свойству
     val database: CodonautDatabase by lazy {
         Room.databaseBuilder(
             context.applicationContext,
             CodonautDatabase::class.java,
             "codonaut.db"
-        ).addMigrations(MIGRATION_1_2).build()
+        ).addMigrations(MIGRATION_1_2, MIGRATION_2_3).build()
     }
 
     val profileRepository: ProfileRepository by lazy {
@@ -46,6 +52,9 @@ class AppContainer(context: Context) {
     }
     val profilePreferences: ProfilePreferences by lazy {
         ProfilePreferences(appContext)
+    }
+    val appSettingsPreferences: AppSettingsPreferences by lazy {
+        AppSettingsPreferences(appContext)
     }
 
     val sessionRepository: SessionRepository by lazy {
@@ -95,6 +104,12 @@ class AppContainer(context: Context) {
                 db.execSQL("CREATE INDEX IF NOT EXISTS index_task_attempts_run_id_task_id ON task_attempts(run_id, task_id)")
                 db.execSQL("CREATE TABLE IF NOT EXISTS lesson_runs (run_id TEXT NOT NULL, profile_id TEXT NOT NULL, lesson_id TEXT NOT NULL, phase TEXT NOT NULL, theory_index INTEGER NOT NULL, task_order INTEGER NOT NULL, wrong_attempts INTEGER NOT NULL, reinforcement_offered INTEGER NOT NULL, reinforcement_pending INTEGER NOT NULL, created_at INTEGER NOT NULL, completed_at INTEGER, PRIMARY KEY(run_id), FOREIGN KEY(profile_id) REFERENCES user_profiles(profile_id) ON UPDATE NO ACTION ON DELETE CASCADE)")
                 db.execSQL("CREATE INDEX IF NOT EXISTS index_lesson_runs_profile_id_lesson_id_completed_at ON lesson_runs(profile_id, lesson_id, completed_at)")
+            }
+        }
+
+        val MIGRATION_2_3 = object : Migration(2, 3) {
+            override fun migrate(db: SupportSQLiteDatabase) {
+                db.execSQL("ALTER TABLE user_profiles ADD COLUMN avatar_path TEXT")
             }
         }
     }

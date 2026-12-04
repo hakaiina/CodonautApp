@@ -48,7 +48,7 @@ fun TextField(
     isPassword: Boolean = false,
     keyboardType: KeyboardType = KeyboardType.Text,
     imeAction: ImeAction = ImeAction.Next,
-    containerColor: Color = CodonautColors.SoftCream,
+    containerColor: Color = CodonautColors.CardSurface,
 ) {
     var passwordVisible by rememberSaveable {
         mutableStateOf(false)
@@ -143,7 +143,7 @@ fun TextField(
             colors = OutlinedTextFieldDefaults.colors(
                 focusedContainerColor = containerColor,
                 unfocusedContainerColor = containerColor,
-                disabledTextColor = containerColor,
+                disabledTextColor = CodonautColors.MochaGray,
                 errorContainerColor = containerColor,
 
                 focusedBorderColor = CodonautColors.DeepTeal,

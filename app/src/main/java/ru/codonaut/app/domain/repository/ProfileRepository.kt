@@ -33,6 +33,11 @@ interface ProfileRepository {
         nickname: String?
     ): Boolean
 
+    suspend fun updateAvatarPath(
+        profileId: String,
+        avatarPath: String?
+    ): Boolean
+
     // связка профиля с учетной записью
     suspend fun attachAuthUid(
         profileId: String,

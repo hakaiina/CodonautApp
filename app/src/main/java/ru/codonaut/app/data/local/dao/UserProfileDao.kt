@@ -55,4 +55,7 @@ interface UserProfileDao {
         profileId: String,
         nickname: String?
     ): Int
+
+    @Query("UPDATE user_profiles SET avatar_path = :avatarPath WHERE profile_id = :profileId")
+    suspend fun updateAvatarPath(profileId: String, avatarPath: String?): Int
 }

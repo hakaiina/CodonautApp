@@ -163,7 +163,7 @@ private fun LanguageCard(
                 color = if (selected) CodonautColors.DeepTeal else CodonautColors.Outline,
                 shape = RoundedCornerShape(18.dp)
             )
-            .background(CodonautColors.SoftCream, RoundedCornerShape(18.dp))
+            .background(CodonautColors.CardSurface, RoundedCornerShape(18.dp))
             .semantics { this.selected = selected }
             .clickable(enabled = enabled, role = Role.Checkbox, onClick = onClick)
             .padding(horizontal = 24.dp),
@@ -209,7 +209,7 @@ private fun SelectionIndicator(selected: Boolean) {
                 .background(CodonautColors.DeepTeal, CircleShape),
             contentAlignment = Alignment.Center
         ) {
-            Text("✓", color = CodonautColors.SoftCream, style = MaterialTheme.typography.labelSmall)
+                Text("✓", color = CodonautColors.OnTeal, style = MaterialTheme.typography.labelSmall)
         }
     } else {
         Box(

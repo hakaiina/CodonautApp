@@ -9,9 +9,13 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.SharingStarted
+import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import ru.codonaut.app.CodonautApplication
+import ru.codonaut.app.data.local.preferences.AppSettingsPreferences
+import ru.codonaut.app.data.local.preferences.LessonTextSize
 import ru.codonaut.app.data.local.entity.LessonRunEntity
 import ru.codonaut.app.data.repository.LocalLearningRepository
 import ru.codonaut.app.domain.model.content.LessonContent
@@ -37,10 +41,13 @@ class LessonViewModel(
     private val lessonId: String,
     private val sessions: ru.codonaut.app.domain.repository.SessionRepository,
     private val courses: ru.codonaut.app.data.repository.AssetCourseContentRepository,
-    private val learning: LocalLearningRepository
+    private val learning: LocalLearningRepository,
+    preferences: AppSettingsPreferences
 ) : ViewModel() {
     private val mutableState = MutableStateFlow(LessonUiState())
     val uiState = mutableState.asStateFlow()
+    val textSize = preferences.lessonTextSize.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), LessonTextSize.MEDIUM)
+    val confirmLessonExit = preferences.confirmLessonExit.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), true)
 
     init {
         viewModelScope.launch {
@@ -148,7 +155,8 @@ class LessonViewModel(
             initializer {
                 val app = this[ViewModelProvider.AndroidViewModelFactory.APPLICATION_KEY] as CodonautApplication
                 LessonViewModel(languageId, lessonId, app.container.sessionRepository,
-                    app.container.courseContentRepository, app.container.learningRepository)
+                    app.container.courseContentRepository, app.container.learningRepository,
+                    app.container.appSettingsPreferences)
             }
         }
     }

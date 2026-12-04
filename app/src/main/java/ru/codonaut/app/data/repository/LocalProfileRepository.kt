@@ -63,6 +63,9 @@ class LocalProfileRepository(
         ) > 0
     }
 
+    override suspend fun updateAvatarPath(profileId: String, avatarPath: String?): Boolean =
+        dao.updateAvatarPath(profileId, avatarPath) > 0
+
     override suspend fun attachAuthUid(
         profileId: String,
         authUid: String
@@ -89,6 +92,7 @@ class LocalProfileRepository(
             profileId = profileId,
             authUid = authUid,
             nickname = nickname,
+            avatarPath = avatarPath,
             createdAt = createdAt
         )
     }

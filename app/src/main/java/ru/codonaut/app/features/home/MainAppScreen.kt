@@ -1,5 +1,7 @@
 package ru.codonaut.app.features.home
 
+import ru.codonaut.app.core.ui.theme.scaledAppTextSize
+
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -55,8 +57,9 @@ import ru.codonaut.app.R
 import ru.codonaut.app.core.ui.theme.CodonautColors
 import ru.codonaut.app.core.ui.theme.CodonautTheme
 import ru.codonaut.app.domain.model.ProgrammingLanguage
-import ru.codonaut.app.features.debug.SessionDebugScreen
 import ru.codonaut.app.features.progress.ProgressScreen
+import ru.codonaut.app.features.profile.ProfileScreen
+import ru.codonaut.app.features.settings.SettingsScreen
 
 enum class MainSection { Learning, Progress, Profile, Settings }
 
@@ -69,6 +72,7 @@ fun MainAppScreen(
     onSectionSelected: (MainSection) -> Unit,
     onSignedOut: () -> Unit,
     onRegisterGuest: () -> Unit,
+    onSignInGuest: () -> Unit,
     viewModel: HomeViewModel = viewModel(factory = HomeViewModel.Factory)
 ) {
     val homeState by viewModel.uiState.collectAsStateWithLifecycle()
@@ -91,18 +95,28 @@ fun MainAppScreen(
                     onContinueLearning = {
                         homeState.currentLesson?.let { onOpenLesson(it.language.id, it.lessonId) }
                     },
+                    onRecommendationClick = {
+                        val recommendation = homeState.recommendation
+                        if (recommendation?.language != null && recommendation.lessonId != null) {
+                            onOpenLesson(recommendation.language.id, recommendation.lessonId)
+                        } else {
+                            onOpenLanguageSelection()
+                        }
+                    },
                     onOpenCourseMap = onOpenCourseMap
                 )
                 MainSection.Progress -> ProgressScreen(
                     onOpenCourseMap = onOpenCourseMap
                 )
-                MainSection.Profile -> SessionDebugScreen(
-                    onSignedOut = onSignedOut,
-                    onRegisterGuest = onRegisterGuest
+                MainSection.Profile -> ProfileScreen(
+                    onCreateAccount = onRegisterGuest,
+                    onManageLanguages = onOpenLanguageSelection,
+                    onOpenSettings = { onSectionSelected(MainSection.Settings) }
                 )
-                MainSection.Settings -> TemporarySectionScreen(
-                    title = stringResource(R.string.main_nav_settings),
-                    message = stringResource(R.string.home_section_coming_soon)
+                MainSection.Settings -> SettingsScreen(
+                    onCreateAccount = onRegisterGuest,
+                    onSignIn = onSignInGuest,
+                    onSignedOut = onSignedOut
                 )
             }
         }
@@ -123,6 +137,7 @@ private fun HomeScreen(
     state: HomeUiState,
     onAllLanguages: () -> Unit,
     onContinueLearning: () -> Unit,
+    onRecommendationClick: () -> Unit,
     onOpenCourseMap: (String) -> Unit,
     modifier: Modifier = Modifier
 ) {
@@ -136,7 +151,7 @@ private fun HomeScreen(
         Column(verticalArrangement = Arrangement.spacedBy(5.dp)) {
             Text(
                 text = stringResource(R.string.home_greeting),
-                style = MaterialTheme.typography.titleLarge.copy(fontSize = 21.sp),
+                style = MaterialTheme.typography.titleLarge.copy(fontSize = 21.sp.scaledAppTextSize()),
                 fontWeight = FontWeight.Bold,
                 color = CodonautColors.EspressoBlack
             )
@@ -198,7 +213,7 @@ private fun HomeScreen(
 
         Column(verticalArrangement = Arrangement.spacedBy(9.dp)) {
             SectionTitle(text = stringResource(R.string.home_recommendation))
-            RecommendationCard(state.recommendation)
+            RecommendationCard(state.recommendation, onRecommendationClick)
         }
     }
 }
@@ -216,7 +231,7 @@ private fun ProgressCard(state: HomeUiState) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Text(
                 text = stringResource(R.string.home_your_progress),
-                style = MaterialTheme.typography.labelSmall.copy(fontSize = 9.sp),
+                style = MaterialTheme.typography.labelSmall.copy(fontSize = 9.sp.scaledAppTextSize()),
                 fontWeight = FontWeight.Bold,
                 color = CodonautColors.WarmStone,
                 modifier = Modifier.weight(1f)
@@ -225,7 +240,7 @@ private fun ProgressCard(state: HomeUiState) {
                 text = stringResource(R.string.home_xp_value, state.totalXp),
                 style = MaterialTheme.typography.labelSmall,
                 fontWeight = FontWeight.Bold,
-                color = CodonautColors.EspressoBlack,
+                color = CodonautColors.OnAmber,
                 modifier = Modifier
                     .clip(CircleShape)
                     .background(CodonautColors.Amber)
@@ -264,7 +279,7 @@ private fun ProgressCard(state: HomeUiState) {
                     if (state.totalXp == 0L) R.string.home_progress_waiting
                     else R.string.home_progress_unknown_threshold
                 ),
-            style = MaterialTheme.typography.labelSmall.copy(fontSize = 9.sp),
+            style = MaterialTheme.typography.labelSmall.copy(fontSize = 9.sp.scaledAppTextSize()),
             color = CodonautColors.WarmStone
         )
     }
@@ -279,7 +294,7 @@ private fun CurrentLessonCard(
         modifier = Modifier
             .fillMaxWidth()
             .clip(RoundedCornerShape(17.dp))
-            .background(CodonautColors.SoftCream)
+            .background(CodonautColors.CardSurface)
             .padding(horizontal = 13.dp, vertical = 12.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
@@ -299,14 +314,14 @@ private fun CurrentLessonCard(
                     ),
                     style = MaterialTheme.typography.labelLarge,
                     color = CodonautColors.EspressoBlack,
-                    maxLines = 1,
+                    maxLines = 2,
                     overflow = TextOverflow.Ellipsis
                 )
                 Text(
                     text = lesson.topic,
                     style = MaterialTheme.typography.labelSmall,
                     color = CodonautColors.MochaGray,
-                    maxLines = 1,
+                    maxLines = 2,
                     overflow = TextOverflow.Ellipsis
                 )
             }
@@ -359,7 +374,7 @@ private fun LanguageProgressCard(
         modifier = Modifier
             .width(148.dp)
             .clip(RoundedCornerShape(17.dp))
-            .background(CodonautColors.SoftCream)
+            .background(CodonautColors.CardSurface)
             .clickable(onClick = onClick, role = Role.Button)
             .padding(horizontal = 12.dp, vertical = 10.dp),
         verticalArrangement = Arrangement.spacedBy(6.dp)
@@ -382,7 +397,7 @@ private fun LanguageProgressCard(
         }
         Text(
             text = "${progress.completedLessons} из ${progress.totalLessons} уроков",
-            style = MaterialTheme.typography.labelSmall.copy(fontSize = 9.sp),
+            style = MaterialTheme.typography.labelSmall.copy(fontSize = 9.sp.scaledAppTextSize()),
             color = CodonautColors.MochaGray,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis
@@ -413,68 +428,61 @@ private fun EmptyLanguagesCard(onClick: () -> Unit) {
         color = CodonautColors.DeepTeal,
         modifier = Modifier
             .clip(RoundedCornerShape(14.dp))
-            .background(CodonautColors.SoftCream)
+            .background(CodonautColors.CardSurface)
             .clickable(onClick = onClick, role = Role.Button)
             .padding(16.dp)
     )
 }
 
 @Composable
-private fun RecommendationCard(recommendation: RecommendationUiModel?) {
-    Row(
+private fun RecommendationCard(recommendation: RecommendationUiModel?, onClick: () -> Unit) {
+    val accent = when (recommendation?.kind) {
+        ru.codonaut.app.domain.usecase.RecommendationKind.REVIEW -> CodonautColors.Error
+        ru.codonaut.app.domain.usecase.RecommendationKind.COMPLETE -> CodonautColors.Success
+        else -> CodonautColors.DeepTeal
+    }
+    Column(
         modifier = Modifier
             .fillMaxWidth()
-            .border(1.dp, CodonautColors.Outline, RoundedCornerShape(17.dp))
-            .padding(horizontal = 13.dp, vertical = 12.dp),
-        verticalAlignment = Alignment.CenterVertically
+            .clip(RoundedCornerShape(17.dp))
+            .background(CodonautColors.CardSurface)
+            .border(1.dp, accent, RoundedCornerShape(17.dp))
+            .padding(horizontal = 15.dp, vertical = 13.dp),
+        verticalArrangement = Arrangement.spacedBy(7.dp)
     ) {
-        Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-            if (recommendation != null) {
+        if (recommendation != null) {
+            Text(
+                text = stringResource(when (recommendation.kind) {
+                    ru.codonaut.app.domain.usecase.RecommendationKind.REVIEW -> R.string.home_recommendation_review
+                    ru.codonaut.app.domain.usecase.RecommendationKind.CONTINUE -> R.string.home_recommendation_continue
+                    ru.codonaut.app.domain.usecase.RecommendationKind.START -> R.string.home_recommendation_start
+                    ru.codonaut.app.domain.usecase.RecommendationKind.COMPLETE -> R.string.home_recommendation_complete
+                    ru.codonaut.app.domain.usecase.RecommendationKind.CHOOSE_LANGUAGE -> R.string.home_recommendation_choose_language
+                }),
+                style = MaterialTheme.typography.labelLarge,
+                fontWeight = FontWeight.Bold,
+                color = accent
+            )
+            if (recommendation.language != null) {
                 Text(
-                    text = stringResource(R.string.home_next_label),
-                    style = MaterialTheme.typography.labelSmall.copy(fontSize = 9.sp),
-                    fontWeight = FontWeight.Bold,
-                    color = CodonautColors.SoftCream,
-                    modifier = Modifier
-                        .clip(CircleShape)
-                        .background(CodonautColors.DeepTeal)
-                        .padding(horizontal = 13.dp, vertical = 5.dp)
-                )
-                Text(
-                    text = recommendation.topic,
-                    style = MaterialTheme.typography.labelLarge,
+                    text = listOfNotNull(recommendation.language.displayName, recommendation.topic).joinToString(" · "),
+                    style = MaterialTheme.typography.titleSmall,
+                    fontWeight = FontWeight.SemiBold,
                     color = CodonautColors.EspressoBlack
-                )
-                Text(
-                    text = recommendation.description,
-                    style = MaterialTheme.typography.labelSmall,
-                    color = CodonautColors.MochaGray
-                )
-            } else {
-                Text(
-                    text = stringResource(R.string.home_no_recommendation),
-                    style = MaterialTheme.typography.labelLarge,
-                    color = CodonautColors.EspressoBlack
-                )
-                Text(
-                    text = stringResource(R.string.home_recommendation_coming_soon),
-                    style = MaterialTheme.typography.labelSmall,
-                    color = CodonautColors.MochaGray
                 )
             }
-        }
-        if (recommendation != null) {
-            Image(
-                painter = painterResource(R.drawable.forward),
-                contentDescription = stringResource(R.string.home_open_recommendation),
-                colorFilter = ColorFilter.tint(CodonautColors.EspressoBlack),
-                modifier = Modifier
-                    .height(48.dp)
-                    .width(48.dp)
-                    .clip(CircleShape)
-                    .background(CodonautColors.Amber)
-                    .padding(12.dp)
-            )
+            Text(recommendation.description, style = MaterialTheme.typography.bodySmall, color = CodonautColors.MochaGray)
+            Button(onClick = onClick) {
+                Text(stringResource(when (recommendation.kind) {
+                    ru.codonaut.app.domain.usecase.RecommendationKind.REVIEW -> R.string.home_recommendation_repeat_action
+                    ru.codonaut.app.domain.usecase.RecommendationKind.CONTINUE -> R.string.home_recommendation_start_action
+                    ru.codonaut.app.domain.usecase.RecommendationKind.START -> R.string.home_recommendation_begin_action
+                    ru.codonaut.app.domain.usecase.RecommendationKind.COMPLETE -> R.string.home_recommendation_choose_action
+                    ru.codonaut.app.domain.usecase.RecommendationKind.CHOOSE_LANGUAGE -> R.string.home_recommendation_choose_action
+                }))
+            }
+        } else {
+            Text(stringResource(R.string.home_no_recommendation), style = MaterialTheme.typography.labelLarge, color = CodonautColors.EspressoBlack)
         }
     }
 }
@@ -483,7 +491,7 @@ private fun RecommendationCard(recommendation: RecommendationUiModel?) {
 private fun SectionTitle(text: String, modifier: Modifier = Modifier) {
     Text(
         text = text,
-        style = MaterialTheme.typography.titleSmall.copy(fontSize = 15.sp),
+        style = MaterialTheme.typography.titleSmall.copy(fontSize = 15.sp.scaledAppTextSize()),
         fontWeight = FontWeight.Bold,
         color = CodonautColors.EspressoBlack,
         modifier = modifier
@@ -512,7 +520,7 @@ internal fun MainBottomNavigation(
     Row(
         modifier = modifier
             .clip(RoundedCornerShape(18.dp))
-            .background(CodonautColors.SoftCream)
+            .background(CodonautColors.CardSurface)
             .border(1.dp, CodonautColors.Outline, RoundedCornerShape(18.dp))
             .padding(horizontal = 3.dp, vertical = 5.dp),
         verticalAlignment = Alignment.CenterVertically
@@ -558,7 +566,7 @@ internal fun MainBottomNavigation(
                 )
                 Text(
                     text = stringResource(title),
-                    style = MaterialTheme.typography.labelSmall.copy(fontSize = 9.sp),
+                    style = MaterialTheme.typography.labelSmall.copy(fontSize = 9.sp.scaledAppTextSize()),
                     fontWeight = if (selected) FontWeight.SemiBold else FontWeight.Medium,
                     color = if (selected) CodonautColors.DeepTeal else CodonautColors.MochaGray,
                     maxLines = 1
@@ -601,10 +609,14 @@ private fun HomeScreenDesignPreview() {
                 levelProgress = 0.6f,
                 levelProgressLabel = "240 / 400 XP до следующего уровня",
                 currentLesson = CurrentLessonUiModel(ProgrammingLanguage.PYTHON, 4, "Условия и ветвления", "python.lesson_04"),
-                recommendation = RecommendationUiModel("Логические условия", "Подойдёт после текущего урока")
+                recommendation = RecommendationUiModel(
+                    ru.codonaut.app.domain.usecase.RecommendationKind.CONTINUE,
+                    ProgrammingLanguage.PYTHON, "Логические условия", "python.lesson_04", "Подойдёт после текущего урока"
+                )
             ),
             onAllLanguages = {},
             onContinueLearning = {},
+            onRecommendationClick = {},
             onOpenCourseMap = {}
         )
     }
@@ -614,6 +626,6 @@ private fun HomeScreenDesignPreview() {
 @Composable
 private fun NewUserHomeScreenPreview() {
     CodonautTheme {
-        HomeScreen(state = HomeUiState(isLoading = false), onAllLanguages = {}, onContinueLearning = {}, onOpenCourseMap = {})
+        HomeScreen(state = HomeUiState(isLoading = false), onAllLanguages = {}, onContinueLearning = {}, onRecommendationClick = {}, onOpenCourseMap = {})
     }
 }

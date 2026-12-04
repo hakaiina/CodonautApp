@@ -5,10 +5,14 @@ import androidx.room.Insert
 import androidx.room.OnConflictStrategy
 import androidx.room.Query
 import androidx.room.Update
+import kotlinx.coroutines.flow.Flow
 import ru.codonaut.app.data.local.entity.LessonRunEntity
 
 @Dao
 interface LessonRunDao {
+    @Query("SELECT * FROM lesson_runs WHERE profile_id = :profileId ORDER BY created_at DESC")
+    fun observeForProfile(profileId: String): Flow<List<LessonRunEntity>>
+
     @Query("SELECT * FROM lesson_runs WHERE run_id = :runId LIMIT 1")
     suspend fun getById(runId: String): LessonRunEntity?
 
