@@ -109,6 +109,49 @@
           "incorrectExplanation": "Введи слово «Поехали!» с восклицательным знаком внутри одинаковых кавычек."
         },
         {
+          "id": "python.lesson_01.task_03_hard",
+          "order": 3,
+          "type": "OUTPUT_PREDICTION",
+          "question": "Что появится в консоли? Обрати внимание на знаки внутри кавычек.",
+          "correctExplanation": "Каждая команда выводит одну строку. Точки с запятой внутри кавычек — часть текста.",
+          "incorrectExplanation": "Посчитай команды вывода и проверь, какие знаки входят в строку «3; 2; 1».",
+          "role": "ADAPTIVE_VARIANT",
+          "difficulty": "HARD",
+          "codeSnippet": "print(\"Отсчёт:\")\nprint(\"3; 2; 1\")\nprint(\"Пуск!\")",
+          "options": [
+            {
+              "id": "a",
+              "text": "Отсчёт:\n3\n2\n1\nПуск!"
+            },
+            {
+              "id": "b",
+              "text": "Отсчёт:\n3; 2; 1\nПуск!"
+            },
+            {
+              "id": "c",
+              "text": "Отсчёт:\n3 2 1\nПуск!"
+            }
+          ],
+          "correctOptionId": "b"
+        },
+        {
+          "id": "python.lesson_01.task_03_easy",
+          "order": 3,
+          "type": "CODE_COMPLETION",
+          "question": "Вставь строковый литерал, чтобы программа вывела слово «Орбита».",
+          "codeTemplate": "print(____)",
+          "placeholder": "Введи недостающий фрагмент",
+          "acceptedAnswers": [
+            "\"Орбита\"",
+            "'Орбита'"
+          ],
+          "comparisonMode": "TRIM_OUTER_WHITESPACE",
+          "correctExplanation": "Текст для print() нужно заключить в кавычки.",
+          "incorrectExplanation": "Введи только строковый литерал со словом «Орбита».",
+          "role": "ADAPTIVE_VARIANT",
+          "difficulty": "EASY"
+        },
+        {
           "id": "python.lesson_01.task_04",
           "order": 4,
           "type": "ORDER_STEPS",
@@ -276,6 +319,39 @@
           "incorrectExplanation": "Добавь кавычки вокруг текста и не вводи имя переменной повторно."
         },
         {
+          "id": "python.lesson_02.task_03_hard",
+          "order": 3,
+          "type": "CODE_COMPLETION",
+          "question": "Вставь имя одной из двух переменных, чтобы вывести запас топлива до обновления.",
+          "codeTemplate": "fuel = 80\nreserve = fuel\nfuel = 60\nprint(____)",
+          "placeholder": "Введи недостающий фрагмент",
+          "acceptedAnswers": [
+            "reserve"
+          ],
+          "comparisonMode": "TRIM_OUTER_WHITESPACE",
+          "correctExplanation": "Присваивание reserve = fuel сохраняет текущее число 80. Позднее меняется только fuel.",
+          "incorrectExplanation": "Проследи, какое число хранится в каждой переменной к моменту вызова print().",
+          "role": "ADAPTIVE_VARIANT",
+          "difficulty": "HARD"
+        },
+        {
+          "id": "python.lesson_02.task_03_easy",
+          "order": 3,
+          "type": "CODE_COMPLETION",
+          "question": "Вставь строковый литерал, чтобы сохранить название «Луна» в переменной ship.",
+          "codeTemplate": "ship = ____\nprint(ship)",
+          "placeholder": "Введи недостающий фрагмент",
+          "acceptedAnswers": [
+            "\"Луна\"",
+            "'Луна'"
+          ],
+          "comparisonMode": "TRIM_OUTER_WHITESPACE",
+          "correctExplanation": "Строковое значение записывается в кавычках и присваивается переменной ship.",
+          "incorrectExplanation": "Введи только название в одинарных или двойных кавычках.",
+          "role": "ADAPTIVE_VARIANT",
+          "difficulty": "EASY"
+        },
+        {
           "id": "python.lesson_02.task_04",
           "order": 4,
           "type": "ORDER_STEPS",
@@ -431,6 +507,38 @@
           "comparisonMode": "TRIM_OUTER_WHITESPACE",
           "correctExplanation": "Звёздочка * выполняет умножение: 6 × 4 = 24.",
           "incorrectExplanation": "В Python для умножения используют *, а не знак ×."
+        },
+        {
+          "id": "python.lesson_03.task_03_hard",
+          "order": 3,
+          "type": "CODE_COMPLETION",
+          "question": "В каждый из четырёх отсеков положили по 6 батарей, затем поровну добавили ещё несколько. Теперь всего 36 батарей. Вставь целое число: сколько добавили в каждый отсек?",
+          "codeTemplate": "per_module = 6 + ____\ntotal = per_module * 4\nprint(total)",
+          "placeholder": "Введи недостающий фрагмент",
+          "acceptedAnswers": [
+            "3"
+          ],
+          "comparisonMode": "TRIM_OUTER_WHITESPACE",
+          "correctExplanation": "Изначально было 24 батареи. Добавили 12 на четыре отсека, то есть по 3.",
+          "incorrectExplanation": "Пропуск задаёт добавку на один отсек. Проверь, что после умножения получится 36.",
+          "role": "ADAPTIVE_VARIANT",
+          "difficulty": "HARD"
+        },
+        {
+          "id": "python.lesson_03.task_03_easy",
+          "order": 3,
+          "type": "CODE_COMPLETION",
+          "question": "Сложи два количества отсеков.",
+          "codeTemplate": "total = 6 ____ 2\nprint(total)",
+          "placeholder": "Введи недостающий фрагмент",
+          "acceptedAnswers": [
+            "+"
+          ],
+          "comparisonMode": "TRIM_OUTER_WHITESPACE",
+          "correctExplanation": "Знак + складывает числа 6 и 2.",
+          "incorrectExplanation": "Для сложения чисел используй оператор +.",
+          "role": "ADAPTIVE_VARIANT",
+          "difficulty": "EASY"
         },
         {
           "id": "python.lesson_03.task_04",
@@ -594,6 +702,38 @@
           "incorrectExplanation": "Нужна проверка «больше или равно», а не присваивание."
         },
         {
+          "id": "python.lesson_04.task_03_hard",
+          "order": 3,
+          "type": "CODE_COMPLETION",
+          "question": "Пуск разрешён, когда после манёвра остаётся не меньше 40 единиц топлива. Вставь один оператор сравнения: при остатке 40 пуск разрешён, при 39 требуется дозаправка.",
+          "codeTemplate": "fuel = 55\nused = 15\nremaining = fuel - used\nif 40 ____ remaining:\n    print(\"Пуск разрешён\")\nelse:\n    print(\"Нужна дозаправка\")",
+          "placeholder": "Введи недостающий фрагмент",
+          "acceptedAnswers": [
+            "<="
+          ],
+          "comparisonMode": "TRIM_OUTER_WHITESPACE",
+          "correctExplanation": "После манёвра остаётся 40. Условие 40 <= remaining включает ровно 40 и любой больший остаток.",
+          "incorrectExplanation": "Слева записан порог, справа — остаток. Проверь сравнение при остатках 39, 40 и 41.",
+          "role": "ADAPTIVE_VARIANT",
+          "difficulty": "HARD"
+        },
+        {
+          "id": "python.lesson_04.task_03_easy",
+          "order": 3,
+          "type": "CODE_COMPLETION",
+          "question": "Проверь, что топлива больше нуля.",
+          "codeTemplate": "if fuel ____ 0:\n    print(\"Есть запас\")",
+          "placeholder": "Введи недостающий фрагмент",
+          "acceptedAnswers": [
+            ">"
+          ],
+          "comparisonMode": "TRIM_OUTER_WHITESPACE",
+          "correctExplanation": "Оператор > проверяет, что значение fuel больше нуля.",
+          "incorrectExplanation": "Нужен оператор сравнения «больше», а не присваивание.",
+          "role": "ADAPTIVE_VARIANT",
+          "difficulty": "EASY"
+        },
+        {
           "id": "python.lesson_04.task_04",
           "order": 4,
           "type": "ORDER_STEPS",
@@ -602,7 +742,7 @@
           "steps": [
             {
               "id": "s1",
-          "text": "    print(\"Можно лететь\")"
+              "text": "    print(\"Можно лететь\")"
             },
             {
               "id": "s2",
@@ -691,19 +831,19 @@
           "order": 1,
           "type": "SINGLE_CHOICE",
           "role": "REQUIRED",
-          "question": "Как повторить сообщение «Проверка» три раза?",
+          "question": "Как вывести числа 0, 1 и 2, каждое на отдельной строке?",
           "options": [
             {
               "id": "a",
-              "text": "for i in range(3):\n    print(\"Проверка\")"
+              "text": "for i in range(3):\n    print(i)"
             },
             {
               "id": "b",
-              "text": "for i in range(3)\n    print(\"Проверка\")"
+              "text": "for i in range(3)\n    print(i)"
             },
             {
               "id": "c",
-              "text": "for i in range(1):\n    print(\"Проверка\")"
+              "text": "for i in range(1):\n    print(i)"
             }
           ],
           "correctOptionId": "a",
@@ -751,6 +891,38 @@
           "incorrectExplanation": "Укажи первое число, которое не должно попасть в вывод."
         },
         {
+          "id": "python.lesson_05.task_03_hard",
+          "order": 3,
+          "type": "CODE_COMPLETION",
+          "question": "Цикл должен прибавлять к сумме номера отсеков, начиная со второго. Вставь целую границу диапазона, чтобы итоговая сумма равнялась 14.",
+          "codeTemplate": "total = 0\nfor i in range(2, ____):\n    total = total + i\nprint(total)",
+          "placeholder": "Введи недостающий фрагмент",
+          "acceptedAnswers": [
+            "6"
+          ],
+          "comparisonMode": "TRIM_OUTER_WHITESPACE",
+          "correctExplanation": "Сумму 14 дают номера 2, 3, 4 и 5. Конец range() не включается, поэтому граница равна 6.",
+          "incorrectExplanation": "Складывай номера по порядку, начиная с 2. Помни, что range() исключает указанную границу.",
+          "role": "ADAPTIVE_VARIANT",
+          "difficulty": "HARD"
+        },
+        {
+          "id": "python.lesson_05.task_03_easy",
+          "order": 3,
+          "type": "CODE_COMPLETION",
+          "question": "Вставь число, чтобы цикл вывел 0, 1 и 2.",
+          "codeTemplate": "for i in range(____):\n    print(i)",
+          "placeholder": "Введи недостающий фрагмент",
+          "acceptedAnswers": [
+            "3"
+          ],
+          "comparisonMode": "TRIM_OUTER_WHITESPACE",
+          "correctExplanation": "range(3) даёт числа 0, 1 и 2.",
+          "incorrectExplanation": "Счёт в range() с одним аргументом начинается с 0 и не включает верхнюю границу.",
+          "role": "ADAPTIVE_VARIANT",
+          "difficulty": "EASY"
+        },
+        {
           "id": "python.lesson_05.task_04",
           "order": 4,
           "type": "ORDER_STEPS",
@@ -783,7 +955,7 @@
           "order": 5,
           "type": "SINGLE_CHOICE",
           "role": "REINFORCEMENT",
-          "question": "Сколько раз выполнится тело цикла?",
+          "question": "Сколько раз выполнится тело цикла с заголовком for i in range(1, 5)?",
           "options": [
             {
               "id": "a",
@@ -905,6 +1077,38 @@
           "comparisonMode": "TRIM_OUTER_WHITESPACE",
           "correctExplanation": "Чтобы найти остаток после расхода, нужно вычесть использованное количество.",
           "incorrectExplanation": "Выбери операцию, которая уменьшает исходный запас."
+        },
+        {
+          "id": "python.lesson_06.task_03_hard",
+          "order": 3,
+          "type": "CODE_COMPLETION",
+          "question": "Перед каждой проверкой тратится одна единица топлива. Вставь целый порог, чтобы программа вывела 42 и 41, но не вывела 40.",
+          "codeTemplate": "fuel = 43\nfor i in range(3):\n    fuel = fuel - 1\n    if fuel >= ____:\n        print(fuel)",
+          "placeholder": "Введи недостающий фрагмент",
+          "acceptedAnswers": [
+            "41"
+          ],
+          "comparisonMode": "TRIM_OUTER_WHITESPACE",
+          "correctExplanation": "Проверяются остатки 42, 41 и 40. Порог 41 пропускает первые два значения, а 40 исключает.",
+          "incorrectExplanation": "Запиши остаток после каждого расхода. Порог должен включать 41, но исключать 40.",
+          "role": "ADAPTIVE_VARIANT",
+          "difficulty": "HARD"
+        },
+        {
+          "id": "python.lesson_06.task_03_easy",
+          "order": 3,
+          "type": "CODE_COMPLETION",
+          "question": "Найди остаток топлива после расхода.",
+          "codeTemplate": "remaining = fuel ____ used",
+          "placeholder": "Введи недостающий фрагмент",
+          "acceptedAnswers": [
+            "-"
+          ],
+          "comparisonMode": "TRIM_OUTER_WHITESPACE",
+          "correctExplanation": "Остаток находится вычитанием расхода из запаса.",
+          "incorrectExplanation": "Выбери оператор, который уменьшает запас.",
+          "role": "ADAPTIVE_VARIANT",
+          "difficulty": "EASY"
         },
         {
           "id": "python.lesson_06.task_04",

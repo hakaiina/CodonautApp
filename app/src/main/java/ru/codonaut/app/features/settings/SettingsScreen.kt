@@ -36,6 +36,8 @@ import ru.codonaut.app.data.local.preferences.AppThemeMode
 import ru.codonaut.app.data.local.preferences.LessonTextSize
 import ru.codonaut.app.domain.model.ProgrammingLanguage
 
+// SettingsScreen показывает настройки темы, размера текста, языков и аккаунта
+
 private enum class SettingsDialog { LANGUAGES, TEXT_SIZE, THEME, ABOUT, ACCOUNT, LOCAL_DATA, SIGN_OUT }
 private const val REGISTER_ANNOTATION = "register"
 

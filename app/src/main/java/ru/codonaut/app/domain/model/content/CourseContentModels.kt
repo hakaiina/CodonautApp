@@ -1,9 +1,8 @@
 package ru.codonaut.app.domain.model.content
 
-// Проектные доменные модели для учебного контента.
-// Преобразование JSON -> эти модели выполняет отдельный загрузчик.
-// Файл не требует дополнительных зависимостей.
+// CourseContentModels описывает структуру курса, урока, теории и заданий, включая роли и уровни сложности
 
+// CourseContent описывает весь курс
 data class CourseContent(
     val schemaVersion: Int,
     val languageId: String,
@@ -11,6 +10,7 @@ data class CourseContent(
     val lessons: List<LessonContent>
 )
 
+// LessonContent описывает один урок
 data class LessonContent(
     val id: String,
     val order: Int,
@@ -20,6 +20,7 @@ data class LessonContent(
     val tasks: List<TaskContent>
 )
 
+// TheoryBlockContent описывает страницу теории
 data class TheoryBlockContent(
     val id: String,
     val order: Int,
@@ -32,12 +33,14 @@ data class TheoryBlockContent(
     val exampleExplanation: String? = null
 )
 
+// TheoryInfoCardContent описывает дополнительную карточку на странице теории
 data class TheoryInfoCardContent(
     val title: String,
     val text: String,
     val detail: String? = null
 )
 
+// TaskType задаёт формат задания
 enum class TaskType {
     SINGLE_CHOICE,
     OUTPUT_PREDICTION,
@@ -45,25 +48,34 @@ enum class TaskType {
     ORDER_STEPS
 }
 
+// TaskRole определяет роль задания в уроке
 enum class TaskRole {
     REQUIRED,
-    REINFORCEMENT
+    REINFORCEMENT,
+    ADAPTIVE_VARIANT
 }
 
+// AdaptiveDifficulty задаёт уровень сложности задания
+enum class AdaptiveDifficulty { EASY, MEDIUM, HARD }
+
+// CodeComparisonMode задаёт способ сравнения введённого кода с допустимым ответом
 enum class CodeComparisonMode {
     TRIM_OUTER_WHITESPACE
 }
 
+// AnswerOptionContent хранит идентификатор и текст варианта ответа
 data class AnswerOptionContent(
     val id: String,
     val text: String
 )
 
+// StepContent хранит идентификатор и текст шага, который нужно поставить в нужном порядке
 data class StepContent(
     val id: String,
     val text: String
 )
 
+// TaskContent описывает общие поля всех заданий
 sealed interface TaskContent {
     val id: String
     val order: Int
@@ -72,8 +84,11 @@ sealed interface TaskContent {
     val correctExplanation: String
     val incorrectExplanation: String
     val type: TaskType
+    val adaptiveDifficulty: AdaptiveDifficulty?
+        get() = null
 }
 
+// SingleChoiceTaskContent описывает задание с выбором одного правильного ответа
 data class SingleChoiceTaskContent(
     override val id: String,
     override val order: Int,
@@ -82,11 +97,13 @@ data class SingleChoiceTaskContent(
     override val correctExplanation: String,
     override val incorrectExplanation: String,
     val options: List<AnswerOptionContent>,
-    val correctOptionId: String
+    val correctOptionId: String,
+    override val adaptiveDifficulty: AdaptiveDifficulty? = null
 ) : TaskContent {
     override val type: TaskType = TaskType.SINGLE_CHOICE
 }
 
+// OutputPredictionTaskContent описывает задание на предсказание вывода программы
 data class OutputPredictionTaskContent(
     override val id: String,
     override val order: Int,
@@ -96,11 +113,13 @@ data class OutputPredictionTaskContent(
     override val incorrectExplanation: String,
     val codeSnippet: String,
     val options: List<AnswerOptionContent>,
-    val correctOptionId: String
+    val correctOptionId: String,
+    override val adaptiveDifficulty: AdaptiveDifficulty? = null
 ) : TaskContent {
     override val type: TaskType = TaskType.OUTPUT_PREDICTION
 }
 
+// CodeCompletionTaskContent хранит шаблон кода с пропуском и допустимые ответы
 data class CodeCompletionTaskContent(
     override val id: String,
     override val order: Int,
@@ -111,11 +130,13 @@ data class CodeCompletionTaskContent(
     val codeTemplate: String,
     val placeholder: String?,
     val acceptedAnswers: List<String>,
-    val comparisonMode: CodeComparisonMode
+    val comparisonMode: CodeComparisonMode,
+    override val adaptiveDifficulty: AdaptiveDifficulty? = null
 ) : TaskContent {
     override val type: TaskType = TaskType.CODE_COMPLETION
 }
 
+// OrderStepsTaskContent хранит шаги задания и их правильный порядок
 data class OrderStepsTaskContent(
     override val id: String,
     override val order: Int,
@@ -124,7 +145,8 @@ data class OrderStepsTaskContent(
     override val correctExplanation: String,
     override val incorrectExplanation: String,
     val steps: List<StepContent>,
-    val correctOrder: List<String>
+    val correctOrder: List<String>,
+    override val adaptiveDifficulty: AdaptiveDifficulty? = null
 ) : TaskContent {
     override val type: TaskType = TaskType.ORDER_STEPS
 }

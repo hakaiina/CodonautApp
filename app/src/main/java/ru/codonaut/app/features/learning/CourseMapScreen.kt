@@ -40,6 +40,8 @@ import ru.codonaut.app.domain.usecase.LessonAccessRules
 import ru.codonaut.app.features.home.MainBottomNavigation
 import ru.codonaut.app.features.home.MainSection
 
+// CourseMapScreen рисует карту уроков и показывает, какие уровни доступны или пройдены
+
 private enum class PlanetState { DONE, CURRENT, LOCKED }
 private data class MapPoint(val x: androidx.compose.ui.unit.Dp, val y: androidx.compose.ui.unit.Dp)
 

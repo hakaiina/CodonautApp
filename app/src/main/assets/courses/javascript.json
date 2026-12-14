@@ -99,11 +99,56 @@
           "codeTemplate": "console.log(____);",
           "acceptedAnswers": [
             "\"Комета\"",
-            "'Комета'"
+            "'Комета'",
+            "`Комета`"
           ],
           "comparisonMode": "TRIM_OUTER_WHITESPACE",
-          "correctExplanation": "Для вывода строки нужны кавычки; принимаются оба варианта кавычек.",
+          "correctExplanation": "Строковый литерал можно записать в одинарных, двойных или обратных кавычках.",
           "incorrectExplanation": "Без кавычек JavaScript будет искать переменную с именем Комета."
+        },
+        {
+          "id": "javascript.lesson_01.task_03_hard",
+          "order": 3,
+          "type": "OUTPUT_PREDICTION",
+          "question": "Что появится в консоли? Обрати внимание на знаки внутри кавычек.",
+          "correctExplanation": "Каждая команда выводит одну строку. Точки с запятой внутри кавычек — часть текста.",
+          "incorrectExplanation": "Посчитай команды вывода и проверь, какие знаки входят в строку «3; 2; 1».",
+          "role": "ADAPTIVE_VARIANT",
+          "difficulty": "HARD",
+          "codeSnippet": "console.log(\"Отсчёт:\");\nconsole.log(\"3; 2; 1\");\nconsole.log(\"Пуск!\");",
+          "options": [
+            {
+              "id": "a",
+              "text": "Отсчёт:\n3\n2\n1\nПуск!"
+            },
+            {
+              "id": "b",
+              "text": "Отсчёт:\n3; 2; 1\nПуск!"
+            },
+            {
+              "id": "c",
+              "text": "Отсчёт:\n3 2 1\nПуск!"
+            }
+          ],
+          "correctOptionId": "b"
+        },
+        {
+          "id": "javascript.lesson_01.task_03_easy",
+          "order": 3,
+          "type": "CODE_COMPLETION",
+          "question": "Вставь строковый литерал, чтобы программа вывела слово «Орбита».",
+          "codeTemplate": "console.log(____);",
+          "placeholder": "Введи недостающий фрагмент",
+          "acceptedAnswers": [
+            "\"Орбита\"",
+            "'Орбита'",
+            "`Орбита`"
+          ],
+          "comparisonMode": "TRIM_OUTER_WHITESPACE",
+          "correctExplanation": "console.log() выводит строковый аргумент, записанный в кавычках.",
+          "incorrectExplanation": "Введи только строковый литерал со словом «Орбита».",
+          "role": "ADAPTIVE_VARIANT",
+          "difficulty": "EASY"
         },
         {
           "id": "javascript.lesson_01.task_04",
@@ -251,15 +296,48 @@
           "order": 3,
           "type": "CODE_COMPLETION",
           "role": "REQUIRED",
-          "question": "Объяви const crew со строкой «Экипаж».",
-          "codeTemplate": "____",
+          "question": "Каким ключевым словом нужно объявить crew, чтобы его нельзя было переназначить?",
+          "codeTemplate": "____ crew = \"Экипаж\";",
           "acceptedAnswers": [
-            "const crew = \"Экипаж\";",
-            "const crew = 'Экипаж';"
+            "const"
           ],
           "comparisonMode": "TRIM_OUTER_WHITESPACE",
-          "correctExplanation": "const создаёт переменную crew и сразу получает строковое значение в кавычках.",
-          "incorrectExplanation": "Проверь слово const, имя crew, знак = и кавычки вокруг текста."
+          "correctExplanation": "const запрещает повторное присваивание переменной crew.",
+          "incorrectExplanation": "Нужно ключевое слово для переменной, которую нельзя переназначить."
+        },
+        {
+          "id": "javascript.lesson_02.task_03_hard",
+          "order": 3,
+          "type": "CODE_COMPLETION",
+          "question": "Вставь имя одной из двух переменных, чтобы вывести название корабля до смены.",
+          "codeTemplate": "let ship = \"Астра\";\nconst previousShip = ship;\nship = \"Комета\";\nconsole.log(____);",
+          "placeholder": "Введи недостающий фрагмент",
+          "acceptedAnswers": [
+            "previousShip"
+          ],
+          "comparisonMode": "TRIM_OUTER_WHITESPACE",
+          "correctExplanation": "previousShip получает «Астра», пока это текущее значение ship. Позже меняется только ship.",
+          "incorrectExplanation": "Проследи, какое название хранится в каждой переменной к моменту вывода.",
+          "role": "ADAPTIVE_VARIANT",
+          "difficulty": "HARD"
+        },
+        {
+          "id": "javascript.lesson_02.task_03_easy",
+          "order": 3,
+          "type": "CODE_COMPLETION",
+          "question": "Создай постоянную crew со строкой «Экипаж».",
+          "codeTemplate": "const crew = ____;\nconsole.log(crew);",
+          "placeholder": "Введи недостающий фрагмент",
+          "acceptedAnswers": [
+            "\"Экипаж\"",
+            "'Экипаж'",
+            "`Экипаж`"
+          ],
+          "comparisonMode": "TRIM_OUTER_WHITESPACE",
+          "correctExplanation": "Строковое значение записывается в кавычках после знака присваивания.",
+          "incorrectExplanation": "Добавь строку в кавычках; const объявляет постоянную переменную.",
+          "role": "ADAPTIVE_VARIANT",
+          "difficulty": "EASY"
         },
         {
           "id": "javascript.lesson_02.task_04",
@@ -407,7 +485,7 @@
           "order": 3,
           "type": "CODE_COMPLETION",
           "role": "REQUIRED",
-          "question": "Вставь оператор строгого сравнения.",
+          "question": "Вставь оператор, который проверяет строгое равенство чисел.",
           "codeTemplate": "console.log(6 ____ 6);",
           "acceptedAnswers": [
             "==="
@@ -417,11 +495,43 @@
           "incorrectExplanation": "Один знак присваивает, а для строгого сравнения нужны все три."
         },
         {
+          "id": "javascript.lesson_03.task_03_hard",
+          "order": 3,
+          "type": "CODE_COMPLETION",
+          "question": "В каждом отсеке было по 11 батарей, 3 из них израсходовали. Вставь целое число отсеков, чтобы проверка подтвердила, что всего осталось 24 батареи.",
+          "codeTemplate": "let stock = 11;\nlet used = 3;\nlet total = (stock - used) * ____;\nconsole.log(total === 24);",
+          "placeholder": "Введи недостающий фрагмент",
+          "acceptedAnswers": [
+            "3"
+          ],
+          "comparisonMode": "TRIM_OUTER_WHITESPACE",
+          "correctExplanation": "В каждом отсеке остаётся 8 батарей. В трёх отсеках их 24, поэтому проверка даёт true.",
+          "incorrectExplanation": "Сначала вычисли разность в скобках. Затем подбери множитель, который даст ровно 24.",
+          "role": "ADAPTIVE_VARIANT",
+          "difficulty": "HARD"
+        },
+        {
+          "id": "javascript.lesson_03.task_03_easy",
+          "order": 3,
+          "type": "CODE_COMPLETION",
+          "question": "Сложи два количества отсеков.",
+          "codeTemplate": "let total = 6 ____ 2;\nconsole.log(total);",
+          "placeholder": "Введи недостающий фрагмент",
+          "acceptedAnswers": [
+            "+"
+          ],
+          "comparisonMode": "TRIM_OUTER_WHITESPACE",
+          "correctExplanation": "Оператор + складывает два числа.",
+          "incorrectExplanation": "Для сложения нужен оператор +.",
+          "role": "ADAPTIVE_VARIANT",
+          "difficulty": "EASY"
+        },
+        {
           "id": "javascript.lesson_03.task_04",
           "order": 4,
           "type": "ORDER_STEPS",
           "role": "REQUIRED",
-          "question": "Задай расход, вычисли остаток, затем выведи его.",
+          "question": "Сначала задай запас и расход, затем вычисли и выведи остаток.",
           "steps": [
             {
               "id": "s1",
@@ -433,7 +543,7 @@
             },
             {
               "id": "s3",
-              "text": "let used = 20;"
+              "text": "let fuel = 80;\nlet used = 20;"
             }
           ],
           "correctOrder": [
@@ -441,8 +551,8 @@
             "s2",
             "s1"
           ],
-          "correctExplanation": "Сначала известен расход used, затем вычисляется remaining, после чего значение выводится.",
-          "incorrectExplanation": "Не используй remaining до присваивания результата fuel - used."
+          "correctExplanation": "Обе переменные объявляются до вычитания. Вычисленный остаток равен 60.",
+          "incorrectExplanation": "Задай fuel и used до вычитания, а вывод поставь после вычисления."
         },
         {
           "id": "javascript.lesson_03.task_05",
@@ -572,11 +682,43 @@
           "incorrectExplanation": "Строгий оператор > исключил бы случай, когда fuel равен 50."
         },
         {
+          "id": "javascript.lesson_04.task_03_hard",
+          "order": 3,
+          "type": "CODE_COMPLETION",
+          "question": "После выхода в космос сравни остаток кислорода с порогом. Вставь один оператор: при остатке 30 или меньше запас нужно пополнить, при 31 и выше он достаточен.",
+          "codeTemplate": "let oxygen = 45;\nlet used = 15;\nlet left = oxygen - used;\nif (30 ____ left) {\n    console.log(\"Пополнить\");\n} else {\n    console.log(\"Запас достаточен\");\n}",
+          "placeholder": "Введи недостающий фрагмент",
+          "acceptedAnswers": [
+            ">="
+          ],
+          "comparisonMode": "TRIM_OUTER_WHITESPACE",
+          "correctExplanation": "После расхода остаётся 30. Условие 30 >= left включает 30 и меньшие остатки.",
+          "incorrectExplanation": "Слева стоит порог 30. Проверь, что условие истинно при остатках 29 и 30, но ложно при 31.",
+          "role": "ADAPTIVE_VARIANT",
+          "difficulty": "HARD"
+        },
+        {
+          "id": "javascript.lesson_04.task_03_easy",
+          "order": 3,
+          "type": "CODE_COMPLETION",
+          "question": "Проверь, что топлива больше нуля.",
+          "codeTemplate": "if (fuel ____ 0) { console.log(\"Есть запас\"); }",
+          "placeholder": "Введи недостающий фрагмент",
+          "acceptedAnswers": [
+            ">"
+          ],
+          "comparisonMode": "TRIM_OUTER_WHITESPACE",
+          "correctExplanation": "Оператор > проверяет, что fuel больше нуля.",
+          "incorrectExplanation": "Используй оператор сравнения «больше».",
+          "role": "ADAPTIVE_VARIANT",
+          "difficulty": "EASY"
+        },
+        {
           "id": "javascript.lesson_04.task_04",
           "order": 4,
           "type": "ORDER_STEPS",
           "role": "REQUIRED",
-          "question": "Задай топливо, проверь условие, иначе выведи предупреждение.",
+          "question": "Задай запас топлива. Если его не меньше 50, разреши полёт, иначе выведи предупреждение.",
           "steps": [
             {
               "id": "s1",
@@ -588,11 +730,11 @@
             },
             {
               "id": "s3",
-              "text": "if (fuel >= 50) {"
+              "text": "if (fuel >= 50) {\n    console.log(\"Можно лететь\");"
             },
             {
               "id": "s4",
-              "text": "  console.log(\"Заправься\");"
+              "text": "    console.log(\"Заправься\");\n}"
             }
           ],
           "correctOrder": [
@@ -601,8 +743,8 @@
             "s1",
             "s4"
           ],
-          "correctExplanation": "fuel объявляется до if; закрыв фигурный блок if, программа переходит к else.",
-          "incorrectExplanation": "Сохрани порядок объявления, проверки и альтернативной команды."
+          "correctExplanation": "При запасе 20 условие ложно, поэтому выполняется только ветка else.",
+          "incorrectExplanation": "Поставь объявление перед if, а вывод предупреждения — внутрь блока else."
         },
         {
           "id": "javascript.lesson_04.task_05",
@@ -730,6 +872,38 @@
           "comparisonMode": "TRIM_OUTER_WHITESPACE",
           "correctExplanation": "<= включает тройку в диапазон цикла.",
           "incorrectExplanation": "С оператором < цикл остановился бы до вывода 3."
+        },
+        {
+          "id": "javascript.lesson_05.task_03_hard",
+          "order": 3,
+          "type": "CODE_COMPLETION",
+          "question": "Цикл должен прибавлять к сумме номера отсеков, начиная со второго. Вставь целую верхнюю границу, чтобы итоговая сумма равнялась 14.",
+          "codeTemplate": "let total = 0;\nfor (let i = 2; i < ____; i++) {\n    total = total + i;\n}\nconsole.log(total);",
+          "placeholder": "Введи недостающий фрагмент",
+          "acceptedAnswers": [
+            "6"
+          ],
+          "comparisonMode": "TRIM_OUTER_WHITESPACE",
+          "correctExplanation": "Сумму 14 дают номера 2, 3, 4 и 5. Условие i < 6 останавливает цикл перед шестёркой.",
+          "incorrectExplanation": "Складывай номера по порядку и помни, что строгое условие i < граница исключает саму границу.",
+          "role": "ADAPTIVE_VARIANT",
+          "difficulty": "HARD"
+        },
+        {
+          "id": "javascript.lesson_05.task_03_easy",
+          "order": 3,
+          "type": "CODE_COMPLETION",
+          "question": "Выведи числа 0, 1 и 2 в цикле.",
+          "codeTemplate": "for (let i = 0; i < ____; i++) { console.log(i); }",
+          "placeholder": "Введи недостающий фрагмент",
+          "acceptedAnswers": [
+            "3"
+          ],
+          "comparisonMode": "TRIM_OUTER_WHITESPACE",
+          "correctExplanation": "При i < 3 цикл выполняется для 0, 1 и 2.",
+          "incorrectExplanation": "Укажи верхнюю границу, которая остановит цикл после 2.",
+          "role": "ADAPTIVE_VARIANT",
+          "difficulty": "EASY"
         },
         {
           "id": "javascript.lesson_05.task_04",
@@ -887,11 +1061,43 @@
           "incorrectExplanation": "Оператор > не включил бы ровно 30."
         },
         {
+          "id": "javascript.lesson_06.task_03_hard",
+          "order": 3,
+          "type": "CODE_COMPLETION",
+          "question": "Перед каждой проверкой тратится одна единица топлива. Вставь целый порог, чтобы программа вывела 42 и 41, но не вывела 40.",
+          "codeTemplate": "let fuel = 43;\nfor (let i = 0; i < 3; i++) {\n    fuel = fuel - 1;\n    if (fuel >= ____) {\n        console.log(fuel);\n    }\n}",
+          "placeholder": "Введи недостающий фрагмент",
+          "acceptedAnswers": [
+            "41"
+          ],
+          "comparisonMode": "TRIM_OUTER_WHITESPACE",
+          "correctExplanation": "Проверяются остатки 42, 41 и 40. Порог 41 пропускает первые два значения, а 40 исключает.",
+          "incorrectExplanation": "Запиши остаток после каждого расхода. Порог должен включать 41, но исключать 40.",
+          "role": "ADAPTIVE_VARIANT",
+          "difficulty": "HARD"
+        },
+        {
+          "id": "javascript.lesson_06.task_03_easy",
+          "order": 3,
+          "type": "CODE_COMPLETION",
+          "question": "Найди остаток топлива после расхода.",
+          "codeTemplate": "let left = fuel ____ used;",
+          "placeholder": "Введи недостающий фрагмент",
+          "acceptedAnswers": [
+            "-"
+          ],
+          "comparisonMode": "TRIM_OUTER_WHITESPACE",
+          "correctExplanation": "Остаток находится вычитанием расхода из запаса.",
+          "incorrectExplanation": "Выбери оператор, который уменьшает исходный запас.",
+          "role": "ADAPTIVE_VARIANT",
+          "difficulty": "EASY"
+        },
+        {
           "id": "javascript.lesson_06.task_04",
           "order": 4,
           "type": "ORDER_STEPS",
           "role": "REQUIRED",
-          "question": "Задай данные, вычисли остаток, проверь условие и выведи значение.",
+          "question": "Задай запас и расход, вычисли остаток, проверь порог и в самом конце выведи сам остаток независимо от результата проверки.",
           "steps": [
             {
               "id": "s1",

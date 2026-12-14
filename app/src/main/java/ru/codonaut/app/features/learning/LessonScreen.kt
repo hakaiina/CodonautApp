@@ -65,6 +65,8 @@ import ru.codonaut.app.core.ui.theme.Rubik
 import ru.codonaut.app.domain.model.ProgrammingLanguage
 import ru.codonaut.app.domain.model.content.*
 
+// LessonScreen	показывает теорию, блоки кода, четыре типа заданий и обратную связь по ответу
+
 @Composable
 fun LessonScreen(
     languageId: String,

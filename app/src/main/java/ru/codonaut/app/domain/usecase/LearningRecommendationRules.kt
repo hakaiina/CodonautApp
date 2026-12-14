@@ -3,6 +3,9 @@ package ru.codonaut.app.domain.usecase
 import ru.codonaut.app.domain.model.ProgrammingLanguage
 import ru.codonaut.app.domain.model.content.LessonContent
 
+// LearningRecommendationRules решает, что предложить на главной:
+// начать, продолжить, повторить урок или выбрать язык
+
 data class RecommendationCourse(val language: ProgrammingLanguage, val lessons: List<LessonContent>)
 data class RecommendationRun(val runId: String, val lessonId: String, val createdAt: Long)
 data class RecommendationAttempt(
@@ -20,7 +23,6 @@ data class LearningRecommendation(
     val wrongAnswers: Int = 0
 )
 
-/** Deterministic rules for the home recommendation. Only the newest run for each lesson is scored. */
 object LearningRecommendationRules {
     fun choose(
         courses: List<RecommendationCourse>,

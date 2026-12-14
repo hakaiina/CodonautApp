@@ -27,6 +27,8 @@ import ru.codonaut.app.domain.repository.SessionRepository
 import ru.codonaut.app.domain.usecase.LessonAccessRules
 import ru.codonaut.app.domain.usecase.LearningProgressRules
 
+// ProgressViewModel объединяет данные курсов и Room, считает XP, завершённые уроки и уникальные решённые задания
+
 @OptIn(ExperimentalCoroutinesApi::class)
 class ProgressViewModel(
     private val sessions: SessionRepository,

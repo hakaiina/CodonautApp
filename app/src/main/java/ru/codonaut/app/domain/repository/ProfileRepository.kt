@@ -3,7 +3,6 @@ package ru.codonaut.app.domain.repository
 import kotlinx.coroutines.flow.Flow
 import ru.codonaut.app.domain.model.UserProfile
 
-
 // это интерфейс для управления данными профиля
 interface ProfileRepository {
 

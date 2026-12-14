@@ -15,6 +15,8 @@ import ru.codonaut.app.domain.model.ProgrammingLanguage
 import ru.codonaut.app.domain.repository.SelectedLanguageRepository
 import ru.codonaut.app.domain.repository.SessionRepository
 
+// LanguageSelectionViewModel загружает выбор текущего профиля, обрабатывает нажатия и сохраняет изменения
+
 class LanguageSelectionViewModel(
     private val sessionRepository: SessionRepository,
     private val selectedLanguageRepository: SelectedLanguageRepository

@@ -32,6 +32,8 @@ import ru.codonaut.app.domain.repository.ProfileRepository
 import ru.codonaut.app.domain.repository.SessionRepository
 import ru.codonaut.app.domain.usecase.LearningProgressRules
 
+// ProfileViewModel	собирает данные профиля, рассчитывает достижения и обрабатывает смену аватара
+
 @OptIn(ExperimentalCoroutinesApi::class)
 class ProfileViewModel(
     private val sessions: SessionRepository,

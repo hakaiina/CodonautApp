@@ -19,6 +19,8 @@ import ru.codonaut.app.domain.model.ProgrammingLanguage
 import ru.codonaut.app.domain.usecase.LessonAccessRules
 import ru.codonaut.app.domain.usecase.LearningProgressRules
 
+// HomeViewModel Собирает XP, прогресс языков, текущий урок и рекомендацию для активного профиля
+
 @OptIn(ExperimentalCoroutinesApi::class)
 class HomeViewModel(
     activeProfileId: kotlinx.coroutines.flow.Flow<String?>,

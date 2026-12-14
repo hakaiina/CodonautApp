@@ -2,6 +2,8 @@ package ru.codonaut.app.domain.usecase
 
 import ru.codonaut.app.domain.model.content.LessonContent
 
+// LearningRules определяет доступность уроков, награду за первое прохождение и уровень по XP
+
 object LessonAccessRules {
     fun firstAvailable(lessons: List<LessonContent>, completedIds: Set<String>): LessonContent? =
         lessons.sortedBy { it.order }.firstOrNull { candidate ->

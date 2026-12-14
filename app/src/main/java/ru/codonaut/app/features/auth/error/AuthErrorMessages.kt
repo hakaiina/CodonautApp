@@ -3,8 +3,7 @@ package ru.codonaut.app.features.auth.error
 import ru.codonaut.app.domain.model.AuthFailureReason
 import ru.codonaut.app.domain.model.AuthOperationException
 
-// храним сообщения об ошибках
-
+// AuthErrorMessages превращает причины ошибок авторизации в понятные сообщения
 fun Throwable.toAuthErrorMessage(): String {
     val reason = (this as? AuthOperationException)?.reason
 
