@@ -16,7 +16,7 @@ import ru.codonaut.app.domain.model.AuthFailureReason
 import ru.codonaut.app.domain.model.AuthOperationException
 import ru.codonaut.app.features.auth.error.toAuthErrorMessage
 
-// RegistrationViewModel управляет состоянием экрана регистрации и координирует процесс регистрации
+// RegistrationViewModel проверяет форму и запускает регистрацию через координатор сессии
 
 class RegistrationViewModel(
     private val accountSessionCoordinator: AccountSessionCoordinator

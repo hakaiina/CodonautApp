@@ -63,6 +63,8 @@ import ru.codonaut.app.R
 import ru.codonaut.app.core.ui.theme.CodonautColors
 import ru.codonaut.app.core.ui.theme.Rubik
 
+// ProfileScreen показывает аватар, данные профиля, статистику и достижения
+
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun ProfileScreen(

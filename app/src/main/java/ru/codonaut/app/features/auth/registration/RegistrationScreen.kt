@@ -48,6 +48,8 @@ import ru.codonaut.app.core.ui.theme.CodonautColors
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.isImeVisible
 
+// RegistrationScreen показывает форму регистрации
+
 @Composable
 fun RegistrationScreen(
     onBackClick: () -> Unit,

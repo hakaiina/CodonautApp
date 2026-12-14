@@ -2,6 +2,8 @@ package ru.codonaut.app.features.progress
 
 import ru.codonaut.app.domain.model.ProgrammingLanguage
 
+// ProgressUiState описывает данные экрана и статистику языка. Содержит склонение слова «урок»
+
 data class ProgressUiState(
     val isLoading: Boolean = true,
     val error: String? = null,

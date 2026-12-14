@@ -47,6 +47,8 @@ import ru.codonaut.app.core.ui.theme.CodonautTheme
 import ru.codonaut.app.core.ui.theme.Rubik
 import ru.codonaut.app.domain.model.ProgrammingLanguage
 
+// ProgressScreen показывает уровень, XP, статистику, полосы по языкам и кнопку перехода к обучению
+
 @Composable
 fun ProgressScreen(
     onOpenCourseMap: (String) -> Unit,

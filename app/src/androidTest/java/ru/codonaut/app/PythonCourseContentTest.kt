@@ -56,6 +56,12 @@ class PythonCourseContentTest {
             assertEquals((1..3).toList(), lesson.theoryBlocks.map { it.order })
             assertEquals(4, lesson.tasks.count { it.role == TaskRole.REQUIRED })
             assertEquals(1, lesson.tasks.count { it.role == TaskRole.REINFORCEMENT })
+            assertEquals(2, lesson.tasks.count { it.role == TaskRole.ADAPTIVE_VARIANT })
+            assertEquals(
+                setOf(AdaptiveDifficulty.EASY, AdaptiveDifficulty.HARD),
+                lesson.tasks.filter { it.role == TaskRole.ADAPTIVE_VARIANT }.mapNotNull { it.adaptiveDifficulty }.toSet()
+            )
+            assertEquals(7, lesson.tasks.size)
             assertEquals(
                 setOf(TaskType.SINGLE_CHOICE, TaskType.OUTPUT_PREDICTION,
                     TaskType.CODE_COMPLETION, TaskType.ORDER_STEPS),
@@ -105,6 +111,12 @@ class PythonCourseContentTest {
                 assertEquals((1..3).toList(), lesson.theoryBlocks.map { it.order })
                 assertEquals(4, lesson.tasks.count { it.role == TaskRole.REQUIRED })
                 assertEquals(1, lesson.tasks.count { it.role == TaskRole.REINFORCEMENT })
+                assertEquals(2, lesson.tasks.count { it.role == TaskRole.ADAPTIVE_VARIANT })
+                assertEquals(
+                    setOf(AdaptiveDifficulty.EASY, AdaptiveDifficulty.HARD),
+                    lesson.tasks.filter { it.role == TaskRole.ADAPTIVE_VARIANT }.mapNotNull { it.adaptiveDifficulty }.toSet()
+                )
+                assertEquals(7, lesson.tasks.size)
                 assertEquals(
                     setOf(TaskType.SINGLE_CHOICE, TaskType.OUTPUT_PREDICTION,
                         TaskType.CODE_COMPLETION, TaskType.ORDER_STEPS),

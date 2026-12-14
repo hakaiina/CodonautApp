@@ -1,6 +1,7 @@
 package ru.codonaut.app.domain.model
 
-// UserProfile модель предметной области
+// UserProfile модель локального профиля с ником, аватаром и привязкой к аккаунту
+
 data class UserProfile(
     val profileId: String,
     val authUid: String?,

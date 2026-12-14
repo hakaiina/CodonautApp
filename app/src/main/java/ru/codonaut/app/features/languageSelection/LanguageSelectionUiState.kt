@@ -1,5 +1,6 @@
 package ru.codonaut.app.features.languageSelection
 
+// LanguageSelectionUiState описывает выбранные языки, загрузку и доступность кнопки
 data class LanguageSelectionUiState(
     val selectedLanguageIds: Set<String> = emptySet(),
     val isLoading: Boolean = true,

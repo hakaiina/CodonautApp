@@ -7,6 +7,8 @@ import androidx.room.Query
 import kotlinx.coroutines.flow.Flow
 import ru.codonaut.app.data.local.entity.SelectedLanguageEntity
 
+// Запросы для чтения и изменения выбранных языков
+
 @Dao
 interface SelectedLanguageDao {
 

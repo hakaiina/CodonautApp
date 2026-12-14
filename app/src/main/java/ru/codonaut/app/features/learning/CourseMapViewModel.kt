@@ -20,6 +20,8 @@ import ru.codonaut.app.data.repository.AssetCourseContentRepository
 import ru.codonaut.app.domain.model.content.LessonContent
 import ru.codonaut.app.domain.repository.SessionRepository
 
+// CourseMapViewModel загружает уроки языка и наблюдает за завершениями текущего профиля
+
 data class CourseMapUiState(
     val lessons: List<LessonContent> = emptyList(),
     val completedLessonIds: Set<String> = emptySet(),

@@ -7,7 +7,6 @@ import android.net.Uri
 import java.io.File
 import java.util.UUID
 
-/** Stores one resized avatar per local profile in app-private storage. */
 class ProfileAvatarStorage(private val filesDir: File) {
     fun import(resolver: ContentResolver, uri: Uri, profileId: String): String {
         require(profileId.isNotBlank())

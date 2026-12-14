@@ -61,6 +61,8 @@ import ru.codonaut.app.features.progress.ProgressScreen
 import ru.codonaut.app.features.profile.ProfileScreen
 import ru.codonaut.app.features.settings.SettingsScreen
 
+// MainAppScreen показывает главную, переключает вкладки и содержит общую нижнюю навигацию
+
 enum class MainSection { Learning, Progress, Profile, Settings }
 
 @Composable

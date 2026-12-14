@@ -27,6 +27,8 @@ import ru.codonaut.app.domain.repository.SelectedLanguageRepository
 import ru.codonaut.app.domain.repository.SessionRepository
 import ru.codonaut.app.domain.usecase.AccountSessionCoordinator
 
+// SettingsUiState загружает и сохраняет настройки, обновляет выбранные языки и выполняет выход
+
 data class SettingsUiState(
     val isLoading: Boolean = true,
     val isGuest: Boolean? = null,

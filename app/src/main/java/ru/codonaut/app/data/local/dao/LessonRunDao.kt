@@ -8,6 +8,8 @@ import androidx.room.Update
 import kotlinx.coroutines.flow.Flow
 import ru.codonaut.app.data.local.entity.LessonRunEntity
 
+// Создаёт, находит и обновляет прохождения уроков
+
 @Dao
 interface LessonRunDao {
     @Query("SELECT * FROM lesson_runs WHERE profile_id = :profileId ORDER BY created_at DESC")

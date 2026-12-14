@@ -42,6 +42,8 @@ import ru.codonaut.app.core.ui.theme.CodonautColors
 import ru.codonaut.app.core.ui.theme.CodonautTheme
 import ru.codonaut.app.domain.model.ProgrammingLanguage
 
+// LanguageSelectionScreen показывает карточки языков и кнопку продолжения
+
 private data class LanguageOption(
     val language: ProgrammingLanguage,
     val iconRes: Int,

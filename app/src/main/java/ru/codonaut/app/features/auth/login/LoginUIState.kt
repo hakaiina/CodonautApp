@@ -1,6 +1,6 @@
 package ru.codonaut.app.features.auth.login
 
-// это состояние экрана авторизации
+// LoginUiState	описывает поля формы, ошибки и состояние загрузки
 
 data class LoginUiState(
     // текущие значения полей

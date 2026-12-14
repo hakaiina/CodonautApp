@@ -2,7 +2,7 @@ package ru.codonaut.app.features.auth.validation
 
 import android.util.Patterns
 
-// валидатор для авторизации и регистрации
+// AuthInputValidator проверяет данные, которые пользователь вводит при входе и регистрации
 
 object AuthInputValidator {
 

@@ -3,6 +3,8 @@ package ru.codonaut.app.features.home
 import ru.codonaut.app.domain.model.ProgrammingLanguage
 import ru.codonaut.app.domain.usecase.RecommendationKind
 
+// HomeUiState хранит данные карточек и вспомогательный расчёт доли пройденных уроков
+
 data class HomeUiState(
     val isLoading: Boolean = true,
     val profileId: String? = null,

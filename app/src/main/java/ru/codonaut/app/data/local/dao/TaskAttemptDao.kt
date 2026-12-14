@@ -7,6 +7,8 @@ import androidx.room.Query
 import kotlinx.coroutines.flow.Flow
 import ru.codonaut.app.data.local.entity.TaskAttemptEntity
 
+// Сохраняет попытки и читает историю для адаптации, рекомендаций и статистики
+
 @Dao
 interface TaskAttemptDao {
 
@@ -53,6 +55,21 @@ interface TaskAttemptDao {
 
     @Query("SELECT COUNT(*) FROM task_attempts WHERE run_id = :runId AND task_id = :taskId AND is_correct = 0 AND is_reinforcement = 0")
     suspend fun countIncorrectForRun(runId: String, taskId: String): Int
+
+    @Query(
+        """
+        SELECT * FROM task_attempts
+        WHERE profile_id = :profileId
+          AND run_id = :runId
+          AND task_id IN (:taskIds)
+          AND is_reinforcement = 0
+        """
+    )
+    suspend fun getAttemptsForTasksInRun(
+        profileId: String,
+        runId: String,
+        taskIds: List<String>
+    ): List<TaskAttemptEntity>
 
     @Query(
         """

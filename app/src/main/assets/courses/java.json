@@ -105,6 +105,48 @@
           "incorrectExplanation": "Не меняй регистр в имени метода: в Java он важен."
         },
         {
+          "id": "java.lesson_01.task_03_hard",
+          "order": 3,
+          "type": "OUTPUT_PREDICTION",
+          "question": "Что появится в консоли? Обрати внимание на знаки внутри кавычек.",
+          "correctExplanation": "Каждая команда выводит одну строку. Точки с запятой внутри кавычек — часть текста.",
+          "incorrectExplanation": "Посчитай команды вывода и проверь, какие знаки входят в строку «3; 2; 1».",
+          "role": "ADAPTIVE_VARIANT",
+          "difficulty": "HARD",
+          "codeSnippet": "System.out.println(\"Отсчёт:\");\nSystem.out.println(\"3; 2; 1\");\nSystem.out.println(\"Пуск!\");",
+          "options": [
+            {
+              "id": "a",
+              "text": "Отсчёт:\n3\n2\n1\nПуск!"
+            },
+            {
+              "id": "b",
+              "text": "Отсчёт:\n3; 2; 1\nПуск!"
+            },
+            {
+              "id": "c",
+              "text": "Отсчёт:\n3 2 1\nПуск!"
+            }
+          ],
+          "correctOptionId": "b"
+        },
+        {
+          "id": "java.lesson_01.task_03_easy",
+          "order": 3,
+          "type": "CODE_COMPLETION",
+          "question": "Вставь строковый литерал, чтобы программа вывела слово «Орбита».",
+          "codeTemplate": "System.out.println(____);",
+          "placeholder": "Введи недостающий фрагмент",
+          "acceptedAnswers": [
+            "\"Орбита\""
+          ],
+          "comparisonMode": "TRIM_OUTER_WHITESPACE",
+          "correctExplanation": "Строка для println() записывается в кавычках.",
+          "incorrectExplanation": "Впиши строку в кавычках внутрь скобок.",
+          "role": "ADAPTIVE_VARIANT",
+          "difficulty": "EASY"
+        },
+        {
           "id": "java.lesson_01.task_04",
           "order": 4,
           "type": "ORDER_STEPS",
@@ -250,14 +292,46 @@
           "order": 3,
           "type": "CODE_COMPLETION",
           "role": "REQUIRED",
-          "question": "Объяви логическую переменную ready со значением true.",
-          "codeTemplate": "____",
+          "question": "Вставь тип переменной ready, которая хранит логическое значение true.",
+          "codeTemplate": "____ ready = true;",
           "acceptedAnswers": [
-            "boolean ready = true;"
+            "boolean"
           ],
           "comparisonMode": "TRIM_OUTER_WHITESPACE",
           "correctExplanation": "boolean хранит логическое true или false.",
-          "incorrectExplanation": "Запиши тип boolean, имя ready, знак = и точку с запятой."
+          "incorrectExplanation": "Выбери тип, который хранит true и false."
+        },
+        {
+          "id": "java.lesson_02.task_03_hard",
+          "order": 3,
+          "type": "CODE_COMPLETION",
+          "question": "Вставь имя одной из двух переменных, чтобы вывести состояние готовности до обновления.",
+          "codeTemplate": "boolean ready = false;\nboolean previousReady = ready;\nready = true;\nSystem.out.println(____);",
+          "placeholder": "Введи недостающий фрагмент",
+          "acceptedAnswers": [
+            "previousReady"
+          ],
+          "comparisonMode": "TRIM_OUTER_WHITESPACE",
+          "correctExplanation": "previousReady получает false. Последующее присваивание меняет только ready.",
+          "incorrectExplanation": "Проследи, где осталось прежнее значение false после присваивания true.",
+          "role": "ADAPTIVE_VARIANT",
+          "difficulty": "HARD"
+        },
+        {
+          "id": "java.lesson_02.task_03_easy",
+          "order": 3,
+          "type": "CODE_COMPLETION",
+          "question": "Объяви целую переменную fuel и сохрани число 80.",
+          "codeTemplate": "int fuel = ____;\nSystem.out.println(fuel);",
+          "placeholder": "Введи недостающий фрагмент",
+          "acceptedAnswers": [
+            "80"
+          ],
+          "comparisonMode": "TRIM_OUTER_WHITESPACE",
+          "correctExplanation": "Тип int используется для целых чисел.",
+          "incorrectExplanation": "После знака = укажи целое число.",
+          "role": "ADAPTIVE_VARIANT",
+          "difficulty": "EASY"
         },
         {
           "id": "java.lesson_02.task_04",
@@ -412,7 +486,39 @@
           ],
           "comparisonMode": "TRIM_OUTER_WHITESPACE",
           "correctExplanation": "Для сравнения числовых значений Java использует два знака ==.",
-          "incorrectExplanation": "Один знак = изменил бы значение вместо проверки."
+          "incorrectExplanation": "Не путай проверку равенства с присваиванием, которое записывается одним знаком =."
+        },
+        {
+          "id": "java.lesson_03.task_03_hard",
+          "order": 3,
+          "type": "CODE_COMPLETION",
+          "question": "17 деталей делят поровну между четырьмя отсеками. Остаток не используют. В каждый отсек добавляют ещё одинаковое число деталей из резерва. Вставь это целое число, чтобы в одном отсеке стало 7 деталей.",
+          "codeTemplate": "int perModule = 17 / 4;\nint total = perModule + ____;\nSystem.out.println(total);",
+          "placeholder": "Введи недостающий фрагмент",
+          "acceptedAnswers": [
+            "3"
+          ],
+          "comparisonMode": "TRIM_OUTER_WHITESPACE",
+          "correctExplanation": "Целочисленное деление 17 / 4 даёт 4. Чтобы получить 7 деталей, добавь ещё 3.",
+          "incorrectExplanation": "Оба числа в делении имеют тип int. Дробная часть отбрасывается до сложения.",
+          "role": "ADAPTIVE_VARIANT",
+          "difficulty": "HARD"
+        },
+        {
+          "id": "java.lesson_03.task_03_easy",
+          "order": 3,
+          "type": "CODE_COMPLETION",
+          "question": "Вычти расход из запаса топлива.",
+          "codeTemplate": "int left = fuel ____ used;",
+          "placeholder": "Введи недостающий фрагмент",
+          "acceptedAnswers": [
+            "-"
+          ],
+          "comparisonMode": "TRIM_OUTER_WHITESPACE",
+          "correctExplanation": "Оператор - вычисляет остаток после расхода.",
+          "incorrectExplanation": "Выбери оператор вычитания.",
+          "role": "ADAPTIVE_VARIANT",
+          "difficulty": "EASY"
         },
         {
           "id": "java.lesson_03.task_04",
@@ -568,6 +674,38 @@
           "comparisonMode": "TRIM_OUTER_WHITESPACE",
           "correctExplanation": ">= включает порог 50.",
           "incorrectExplanation": "Оператор > не срабатывает при значении ровно 50."
+        },
+        {
+          "id": "java.lesson_04.task_03_hard",
+          "order": 3,
+          "type": "CODE_COMPLETION",
+          "question": "Новый груз можно принять, если свободно не меньше 4 мест. Вставь один оператор сравнения: при 4 местах груз принимают, при 3 отправляют в другой отсек.",
+          "codeTemplate": "int capacity = 12;\nint occupied = 8;\nint free = capacity - occupied;\nif (4 ____ free) {\n    System.out.println(\"Груз принят\");\n} else {\n    System.out.println(\"Другой отсек\");\n}",
+          "placeholder": "Введи недостающий фрагмент",
+          "acceptedAnswers": [
+            "<="
+          ],
+          "comparisonMode": "TRIM_OUTER_WHITESPACE",
+          "correctExplanation": "Свободно 4 места. Условие 4 <= free включает 4 и больше свободных мест.",
+          "incorrectExplanation": "Слева стоит необходимое число мест. Проверь условие при 3, 4 и 5 свободных местах.",
+          "role": "ADAPTIVE_VARIANT",
+          "difficulty": "HARD"
+        },
+        {
+          "id": "java.lesson_04.task_03_easy",
+          "order": 3,
+          "type": "CODE_COMPLETION",
+          "question": "Проверь, что cargo больше нуля.",
+          "codeTemplate": "if (cargo ____ 0) { System.out.println(\"Есть груз\"); }",
+          "placeholder": "Введи недостающий фрагмент",
+          "acceptedAnswers": [
+            ">"
+          ],
+          "comparisonMode": "TRIM_OUTER_WHITESPACE",
+          "correctExplanation": "Оператор > проверяет, что cargo больше нуля.",
+          "incorrectExplanation": "Нужен оператор сравнения «больше».",
+          "role": "ADAPTIVE_VARIANT",
+          "difficulty": "EASY"
         },
         {
           "id": "java.lesson_04.task_04",
@@ -730,6 +868,38 @@
           "incorrectExplanation": "С оператором < значение 3 не было бы выведено."
         },
         {
+          "id": "java.lesson_05.task_03_hard",
+          "order": 3,
+          "type": "CODE_COMPLETION",
+          "question": "Цикл должен прибавлять к сумме номера отсеков, начиная со второго. Вставь целую верхнюю границу, чтобы итоговая сумма равнялась 14.",
+          "codeTemplate": "int total = 0;\nfor (int i = 2; i <= ____; i++) {\n    total = total + i;\n}\nSystem.out.println(total);",
+          "placeholder": "Введи недостающий фрагмент",
+          "acceptedAnswers": [
+            "5"
+          ],
+          "comparisonMode": "TRIM_OUTER_WHITESPACE",
+          "correctExplanation": "Сумму 14 дают номера 2, 3, 4 и 5. Оператор <= включает последнюю пятёрку.",
+          "incorrectExplanation": "Складывай номера по порядку и помни, что <= включает верхнюю границу.",
+          "role": "ADAPTIVE_VARIANT",
+          "difficulty": "HARD"
+        },
+        {
+          "id": "java.lesson_05.task_03_easy",
+          "order": 3,
+          "type": "CODE_COMPLETION",
+          "question": "Вставь оператор, который проверяет, что i строго меньше 3. Цикл должен вывести 1 и 2.",
+          "codeTemplate": "for (int i = 1; i ____ 3; i++) { System.out.println(i); }",
+          "placeholder": "Введи недостающий фрагмент",
+          "acceptedAnswers": [
+            "<"
+          ],
+          "comparisonMode": "TRIM_OUTER_WHITESPACE",
+          "correctExplanation": "При условии i < 3 цикл выведет 1 и 2.",
+          "incorrectExplanation": "Конец цикла не должен включать число 3.",
+          "role": "ADAPTIVE_VARIANT",
+          "difficulty": "EASY"
+        },
+        {
           "id": "java.lesson_05.task_04",
           "order": 4,
           "type": "ORDER_STEPS",
@@ -762,7 +932,7 @@
           "order": 5,
           "type": "SINGLE_CHOICE",
           "role": "REINFORCEMENT",
-          "question": "Сколько проходов будет от i = 1 до i <= 4?",
+          "question": "Сколько проходов будет у цикла for (int i = 1; i <= 4; i++)?",
           "options": [
             {
               "id": "a",
@@ -885,6 +1055,38 @@
           "incorrectExplanation": "Строгий > исключил бы граничное значение 25."
         },
         {
+          "id": "java.lesson_06.task_03_hard",
+          "order": 3,
+          "type": "CODE_COMPLETION",
+          "question": "Перед каждой проверкой тратится одна единица топлива. Вставь целый порог, чтобы программа вывела 42 и 41, но не вывела 40.",
+          "codeTemplate": "int fuel = 43;\nfor (int i = 0; i < 3; i++) {\n    fuel = fuel - 1;\n    if (fuel >= ____) {\n        System.out.println(fuel);\n    }\n}",
+          "placeholder": "Введи недостающий фрагмент",
+          "acceptedAnswers": [
+            "41"
+          ],
+          "comparisonMode": "TRIM_OUTER_WHITESPACE",
+          "correctExplanation": "Проверяются остатки 42, 41 и 40. Порог 41 пропускает первые два значения, а 40 исключает.",
+          "incorrectExplanation": "Запиши остаток после каждого расхода. Порог должен включать 41, но исключать 40.",
+          "role": "ADAPTIVE_VARIANT",
+          "difficulty": "HARD"
+        },
+        {
+          "id": "java.lesson_06.task_03_easy",
+          "order": 3,
+          "type": "CODE_COMPLETION",
+          "question": "Найди остаток топлива после расхода.",
+          "codeTemplate": "int left = fuel ____ used;",
+          "placeholder": "Введи недостающий фрагмент",
+          "acceptedAnswers": [
+            "-"
+          ],
+          "comparisonMode": "TRIM_OUTER_WHITESPACE",
+          "correctExplanation": "Остаток находится вычитанием расхода из запаса.",
+          "incorrectExplanation": "Выбери оператор вычитания.",
+          "role": "ADAPTIVE_VARIANT",
+          "difficulty": "EASY"
+        },
+        {
           "id": "java.lesson_06.task_04",
           "order": 4,
           "type": "ORDER_STEPS",
@@ -905,7 +1107,7 @@
             },
             {
               "id": "s4",
-              "text": "if (left >= 25) { System.out.println(\"Продолжаем\"); }"
+              "text": "if (left >= 25) {\n    System.out.println(\"Продолжаем\");"
             },
             {
               "id": "s5",

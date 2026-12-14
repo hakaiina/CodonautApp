@@ -1,6 +1,6 @@
 package ru.codonaut.app.features.auth.registration
 
-// это состояние экрана регистрации
+// RegistrationUiState описывает поля регистрации, ошибки и состояние отправки
 
 data class RegistrationUiState(
     // данные формы

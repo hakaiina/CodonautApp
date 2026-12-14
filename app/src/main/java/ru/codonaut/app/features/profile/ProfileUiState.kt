@@ -1,5 +1,7 @@
 package ru.codonaut.app.features.profile
 
+// ProfileUiState описывает состояние профиля и модели достижений
+
 data class ProfileUiState(
     val isLoading: Boolean = true,
     val profileId: String? = null,

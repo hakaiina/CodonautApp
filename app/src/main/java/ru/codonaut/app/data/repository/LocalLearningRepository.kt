@@ -8,6 +8,9 @@ import ru.codonaut.app.data.local.entity.TaskAttemptEntity
 import java.util.UUID
 import ru.codonaut.app.domain.usecase.LearningProgressRules
 
+// LocalLearningRepository начинает или возобновляет урок,
+// сохраняет попытки и завершает прохождение с начислением XP
+
 data class AnswerSaveResult(val run: LessonRunEntity, val xpAwarded: Int)
 
 class LocalLearningRepository(private val database: CodonautDatabase) {
@@ -15,22 +18,30 @@ class LocalLearningRepository(private val database: CodonautDatabase) {
     private val runs get() = database.lessonRunDao()
     private val attempts get() = database.taskAttemptDao()
 
-    suspend fun startOrResume(profileId: String, lessonId: String): LessonRunEntity = database.withTransaction {
-        val progressRow = progress.getByLessonId(profileId, lessonId)
-        if (progressRow?.completedAt == null) {
-            runs.getActive(profileId, lessonId)?.let { return@withTransaction it }
+    suspend fun getAttemptsForTasksInRun(
+        profileId: String,
+        runId: String,
+        taskIds: List<String>
+    ): List<TaskAttemptEntity> = attempts.getAttemptsForTasksInRun(profileId, runId, taskIds)
+
+    suspend fun startOrResume(profileId: String, lessonId: String): LessonRunEntity =
+        database.withTransaction {
+            val progressRow = progress.getByLessonId(profileId, lessonId)
+            if (progressRow?.completedAt == null) {
+                runs.getActive(profileId, lessonId)?.let { return@withTransaction it }
+            }
+            LessonRunEntity(
+                runId = UUID.randomUUID().toString(), profileId = profileId,
+                lessonId = lessonId, createdAt = System.currentTimeMillis()
+            ).also { runs.insert(it) }
         }
-        LessonRunEntity(
-            runId = UUID.randomUUID().toString(), profileId = profileId,
-            lessonId = lessonId, createdAt = System.currentTimeMillis()
-        ).also { runs.insert(it) }
-    }
 
     suspend fun saveTheory(run: LessonRunEntity, index: Int): LessonRunEntity = run.copy(
         phase = "THEORY", theoryIndex = index.coerceAtLeast(0)
     ).also { runs.update(it) }
 
-    suspend fun finishTheory(run: LessonRunEntity): LessonRunEntity = run.copy(phase = "TASK").also { runs.update(it) }
+    suspend fun finishTheory(run: LessonRunEntity): LessonRunEntity =
+        run.copy(phase = "TASK").also { runs.update(it) }
 
     suspend fun submitAnswer(
         run: LessonRunEntity,
@@ -39,7 +50,8 @@ class LocalLearningRepository(private val database: CodonautDatabase) {
         isReinforcement: Boolean,
         requiredTaskCount: Int
     ): AnswerSaveResult = database.withTransaction {
-        val persistedRun = runs.getById(run.runId) ?: return@withTransaction AnswerSaveResult(run, 0)
+        val persistedRun =
+            runs.getById(run.runId) ?: return@withTransaction AnswerSaveResult(run, 0)
         if (persistedRun != run) return@withTransaction AnswerSaveResult(persistedRun, 0)
         attempts.insert(
             TaskAttemptEntity(
@@ -49,7 +61,8 @@ class LocalLearningRepository(private val database: CodonautDatabase) {
             )
         )
         if (isReinforcement) {
-            val updated = run.copy(phase = "TASK", reinforcementPending = false).also { runs.update(it) }
+            val updated =
+                run.copy(phase = "TASK", reinforcementPending = false).also { runs.update(it) }
             return@withTransaction AnswerSaveResult(updated, 0)
         }
 
@@ -85,20 +98,26 @@ class LocalLearningRepository(private val database: CodonautDatabase) {
     }
 
     /** Completes a run only after the learner confirms the final answer feedback. */
-    suspend fun completeLesson(run: LessonRunEntity, requiredTaskCount: Int): AnswerSaveResult = database.withTransaction {
-        val persistedRun = runs.getById(run.runId) ?: error("Прохождение урока не найдено")
-        if (persistedRun.phase == "COMPLETE") return@withTransaction AnswerSaveResult(persistedRun, 0)
-        require(persistedRun == run && run.phase == "TASK" && requiredTaskCount > 0 &&
-            run.taskOrder == requiredTaskCount - 1) { "Состояние урока изменилось" }
-        progress.insertIfAbsent(LessonProgressEntity(run.profileId, run.lessonId))
-        val newlyCompleted = progress.completeIfNotCompleted(
-            profileId = run.profileId,
-            lessonId = run.lessonId,
-            completedAt = System.currentTimeMillis(),
-            xpEarned = 50
-        ) == 1
-        val completed = run.copy(phase = "COMPLETE", completedAt = System.currentTimeMillis())
-            .also { runs.update(it) }
-        AnswerSaveResult(completed, LearningProgressRules.completionReward(newlyCompleted))
-    }
+    suspend fun completeLesson(run: LessonRunEntity, requiredTaskCount: Int): AnswerSaveResult =
+        database.withTransaction {
+            val persistedRun = runs.getById(run.runId) ?: error("Прохождение урока не найдено")
+            if (persistedRun.phase == "COMPLETE") return@withTransaction AnswerSaveResult(
+                persistedRun,
+                0
+            )
+            require(
+                persistedRun == run && run.phase == "TASK" && requiredTaskCount > 0 &&
+                        run.taskOrder == requiredTaskCount - 1
+            ) { "Состояние урока изменилось" }
+            progress.insertIfAbsent(LessonProgressEntity(run.profileId, run.lessonId))
+            val newlyCompleted = progress.completeIfNotCompleted(
+                profileId = run.profileId,
+                lessonId = run.lessonId,
+                completedAt = System.currentTimeMillis(),
+                xpEarned = 50
+            ) == 1
+            val completed = run.copy(phase = "COMPLETE", completedAt = System.currentTimeMillis())
+                .also { runs.update(it) }
+            AnswerSaveResult(completed, LearningProgressRules.completionReward(newlyCompleted))
+        }
 }

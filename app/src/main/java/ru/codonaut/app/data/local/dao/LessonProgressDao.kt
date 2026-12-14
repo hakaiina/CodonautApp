@@ -7,6 +7,8 @@ import androidx.room.Query
 import kotlinx.coroutines.flow.Flow
 import ru.codonaut.app.data.local.entity.LessonProgressEntity
 
+// Читает прогресс, отмечает первое завершение и подсчитывает XP
+
 @Dao
 interface LessonProgressDao {
 

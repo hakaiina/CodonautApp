@@ -1,6 +1,7 @@
 package ru.codonaut.app.domain.model
 
-/** Stable identifiers are persisted; display names may change independently. */
+// ProgrammingLanguage перечисляет Python, JavaScript и Java и задаёт их постоянные идентификаторы
+
 enum class ProgrammingLanguage(
     val id: String,
     val displayName: String

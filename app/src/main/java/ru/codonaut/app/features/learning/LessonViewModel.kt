@@ -18,14 +18,19 @@ import ru.codonaut.app.data.local.preferences.AppSettingsPreferences
 import ru.codonaut.app.data.local.preferences.LessonTextSize
 import ru.codonaut.app.data.local.entity.LessonRunEntity
 import ru.codonaut.app.data.repository.LocalLearningRepository
+import ru.codonaut.app.domain.model.content.AdaptiveDifficulty
 import ru.codonaut.app.domain.model.content.LessonContent
 import ru.codonaut.app.domain.model.content.TaskContent
 import ru.codonaut.app.domain.model.content.TaskRole
+import ru.codonaut.app.domain.usecase.AdaptiveDifficultyRules
 import ru.codonaut.app.domain.usecase.TaskAnswerChecker
+
+// LessonViewModel ведёт урок от теории до завершения, проверяет ответы и выбирает сложность третьего задания
 
 data class LessonUiState(
     val lesson: LessonContent? = null,
     val run: LessonRunEntity? = null,
+    val selectedDifficulty: AdaptiveDifficulty? = null,
     val isLoading: Boolean = true,
     val error: String? = null,
     val answerCorrect: Boolean? = null,
@@ -58,7 +63,8 @@ class LessonViewModel(
                     ?: error("Урок недоступен")
                 val savedRun = learning.startOrResume(profileId, lessonId)
                 val run = if (savedRun.reinforcementPending) learning.continueAfterFeedback(savedRun) else savedRun
-                LessonUiState(lesson = lesson, run = run, isLoading = false)
+                val selectedDifficulty = if (run.taskOrder >= 2) chooseThirdTaskDifficulty(lesson, run) else null
+                LessonUiState(lesson = lesson, run = run, selectedDifficulty = selectedDifficulty, isLoading = false)
             }.onSuccess { mutableState.value = it }
                 .onFailure { mutableState.value = LessonUiState(isLoading = false, error = "Не удалось открыть урок: ${it.message ?: "ошибка данных"}") }
         }
@@ -69,8 +75,14 @@ class LessonViewModel(
             val state = mutableState.value
             val lesson = state.lesson ?: return null
             val run = state.run ?: return null
-            return state.answeredTask ?: if (run.phase == "REINFORCEMENT") lesson.tasks.firstOrNull { it.role == TaskRole.REINFORCEMENT }
-            else lesson.tasks.filter { it.role == TaskRole.REQUIRED }.sortedBy { it.order }.getOrNull(run.taskOrder)
+            if (state.answeredTask != null) return state.answeredTask
+            if (run.phase == "REINFORCEMENT") return lesson.tasks.firstOrNull { it.role == TaskRole.REINFORCEMENT }
+            val requiredTasks = lesson.tasks.filter { it.role == TaskRole.REQUIRED }.sortedBy { it.order }
+            if (run.taskOrder == 2) {
+                val difficulty = state.selectedDifficulty ?: AdaptiveDifficulty.MEDIUM
+                return AdaptiveDifficultyRules.selectThirdTask(lesson, difficulty)
+            }
+            return requiredTasks.getOrNull(run.taskOrder)
         }
 
     fun nextTheory() {
@@ -97,7 +109,11 @@ class LessonViewModel(
                 val reinforcement = run.phase == "REINFORCEMENT"
                 val result = learning.submitAnswer(run, task.id, correct, reinforcement,
                     state.lesson!!.tasks.count { it.role == TaskRole.REQUIRED })
-                mutableState.value = state.copy(run = result.run, answerCorrect = correct, answeredTask = task,
+                val selectedDifficulty = if (result.run.taskOrder >= 2 && state.selectedDifficulty == null) {
+                    chooseThirdTaskDifficulty(state.lesson!!, result.run)
+                } else state.selectedDifficulty
+                mutableState.value = state.copy(run = result.run, selectedDifficulty = selectedDifficulty,
+                    answerCorrect = correct, answeredTask = task,
                     explanation = if (correct) task.correctExplanation else task.incorrectExplanation,
                     xpAwarded = result.xpAwarded, isSubmitting = false)
             } catch (_: Exception) {
@@ -148,6 +164,21 @@ class LessonViewModel(
                     }
             }
         }
+    }
+
+    private suspend fun chooseThirdTaskDifficulty(lesson: LessonContent, run: LessonRunEntity): AdaptiveDifficulty {
+        val firstTasks = lesson.tasks.filter { it.role == TaskRole.REQUIRED }
+            .sortedBy { it.order }
+            .take(2)
+        if (firstTasks.size < 2) return AdaptiveDifficulty.MEDIUM
+
+        val firstTaskIds = firstTasks.map { it.id }
+        val attempts = learning.getAttemptsForTasksInRun(run.profileId, run.runId, firstTaskIds)
+        val answeredTaskCount = firstTaskIds.count { taskId -> attempts.any { it.taskId == taskId } }
+        val incorrectAttempts = if (answeredTaskCount == firstTaskIds.size) {
+            attempts.count { !it.isCorrect && !it.isReinforcement }
+        } else null
+        return AdaptiveDifficultyRules.choose(incorrectAttempts, answeredTaskCount)
     }
 
     companion object {

@@ -14,7 +14,7 @@ import ru.codonaut.app.domain.usecase.AccountSessionCoordinator
 import ru.codonaut.app.features.auth.validation.AuthInputValidator
 import ru.codonaut.app.features.auth.error.toAuthErrorMessage
 
-// LoginViewModel управляет состоянием экрана логина и координирует процесс аутентификации
+// LoginViewModel проверяет ввод, запускает вход, гостевой режим и отправку письма для сброса пароля
 
 class LoginViewModel(
     private val accountSessionCoordinator: AccountSessionCoordinator

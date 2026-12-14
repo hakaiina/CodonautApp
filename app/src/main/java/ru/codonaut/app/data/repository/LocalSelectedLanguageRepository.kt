@@ -9,6 +9,8 @@ import ru.codonaut.app.data.local.entity.SelectedLanguageEntity
 import ru.codonaut.app.domain.model.ProgrammingLanguage
 import ru.codonaut.app.domain.repository.SelectedLanguageRepository
 
+// Читает и сохраняет выбранные языки профиля через Room
+
 class LocalSelectedLanguageRepository(
     private val database: CodonautDatabase,
     private val dao: SelectedLanguageDao
